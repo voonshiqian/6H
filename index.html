@@ -9,23 +9,19 @@
         * {margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", "PingFang SC", sans-serif;}
         html, body {height: 100%; overflow-x: hidden;}
         
-        /* 页面基础 */
         .page {display: none; min-height: 100vh; width: 100%; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.5s ease; padding: 20px;}
         .page.active {display: flex; flex-direction: column; opacity: 1; z-index: 10;}
         .center {flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px;}
         
-        /* 导航按钮 */
         .bottom-nav {position: fixed; bottom: 30px; right: 30px; z-index: 100; display: flex; gap: 15px;}
         .bottom-nav.left {right: auto; left: 30px;}
         .next-btn, .prev-btn {padding: 14px 28px; font-size: 1rem; font-weight: bold; background: #FFD700; color: #000; border: none; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(255,215,0,0.35); opacity: 0; transition: opacity 0.8s ease;}
         .next-btn.show, .prev-btn.show {opacity: 1;}
         .next-btn:hover, .prev-btn:hover {transform: scale(1.05);}
         
-        /* 管理员按钮 — 仅首页可见 */
         .admin-btn {position: fixed; top: 15px; right: 15px; z-index: 9999; padding: 10px 18px; background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 6px; cursor: pointer; display: none;}
         body.show-admin-btn .admin-btn {display: block;}
         
-        /* 管理员弹窗 */
         .admin-modal {position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 10000;}
         .admin-modal.show {display: flex;}
         .admin-box {background: #fff; padding: 30px; border-radius: 12px; text-align: center; max-width: 360px; width: 90%;}
@@ -33,23 +29,19 @@
         .admin-box button {padding: 8px 20px; background: #0057b8; color: #fff; border: none; border-radius: 6px; cursor: pointer; margin: 4px;}
         .admin-box button.cancel {background: #888;}
         
-        /* 音乐播放器 */
         .music-player {position: fixed; top: 15px; left: 15px; z-index: 9999; background: rgba(0,0,0,0.6); color: #fff; padding: 8px 15px; border-radius: 6px; display: none; align-items: center; gap: 8px;}
         .music-player.show {display: flex;}
         .music-player button {background: none; color: #fff; border: none; cursor: pointer; font-size: 1rem;}
         
-        /* 滑入打字效果 */
         .slide-text {font-size: clamp(1.1rem, 3.5vw, 1.8rem); color: #fff; line-height: 2; white-space: pre-wrap; text-align: center; max-width: 700px; opacity: 0; transition: all 1s ease; position: relative;}
         .slide-text.from-left {transform: translateX(-50px);}
         .slide-text.from-right {transform: translateX(50px);}
         .slide-text.show {opacity: 1; transform: translateX(0);}
         
-        /* 逐字打字效果 — 最后一页专用 */
         .final-typing {font-size: clamp(1.5rem, 4vw, 2.2rem); color: #fff; line-height: 2; text-align: center; max-width: 800px; min-height: 200px;}
         .cursor {display: inline-block; width: 3px; height: 1.2em; background: #fff; margin-left: 3px; animation: blink 0.8s infinite; vertical-align: text-bottom;}
         @keyframes blink {0%,50%{opacity:1;} 51%,100%{opacity:0;}}
         
-        /* 页面背景 */
         #page-device {background: linear-gradient(135deg, #e8f5e9, #a5d6a7);}
         #page-lang {background: linear-gradient(135deg, #e3f2fd, #bbdefb);}
         #page-text-zh, #page-text-en {background: linear-gradient(180deg, #111 0%, #444 50%, #f0f0f0 100%);}
@@ -63,20 +55,17 @@
         #page-msgboard {background: linear-gradient(135deg, #E3F2FD, #BBDEFB, #90CAF9); padding-bottom: 120px;}
         #page-end {background: linear-gradient(135deg, #0f0f23, #1a1a3e, #2c1854);}
         
-        /* 设备选择页 */
         .device-title {font-size: clamp(1.5rem, 5vw, 2.5rem); color: #2E7D32; margin-bottom: 50px; font-weight: bold;}
         .device-buttons {display: flex; flex-wrap: wrap; flex-direction: row; gap: 30px; width: 100%; max-width: 500px; justify-content: center;}
         .device-btn {padding: 30px 50px; font-size: 1.2rem; font-weight: bold; background: #fff; color: #2E7D32; border: 3px solid #4CAF50; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px;}
         .device-btn:hover {background: #4CAF50; color: #fff;}
         .device-btn span.icon {font-size: 2.5rem;}
         
-        /* 语言选择页 */
         .lang-title {font-size: clamp(1.5rem, 5vw, 2.5rem); color: #1565C0; margin-bottom: 50px; font-weight: bold;}
         .lang-buttons {display: flex; flex-direction: column; gap: 30px; width: 100%; max-width: 320px;}
         .lang-btn {padding: 25px 40px; font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: bold; background: #fff; color: #006064; border: 3px solid #00bcd4; border-radius: 12px; cursor: pointer;}
         .lang-btn:hover {background: #00bcd4; color: #fff;}
         
-        /* 相册 */
         .gallery-title {text-align: center; color: #006064; font-size: clamp(1.4rem, 4vw, 2rem); margin: 25px 0;}
         .upload-area {border: 3px dashed #00bcd4; border-radius: 10px; padding: 25px; text-align: center; margin: 20px auto; background: rgba(255,255,255,0.5); display: none; cursor: pointer; max-width: 400px;}
         .admin-mode .upload-area.show {display: block;}
@@ -88,13 +77,11 @@
         .photo-card .del-btn {position: absolute; top: 6px; right: 6px; background: #ef5350; color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; display: none;}
         .admin-mode .del-btn {display: flex; align-items: center; justify-content: center; font-size: 0.8rem;}
         
-        /* 灯箱 */
         .lightbox {position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; z-index: 1000;}
         .lightbox.show {display: flex;}
         .lightbox img {max-width: 95%; max-height: 85vh;}
         .lightbox .close {position: absolute; top: 15px; right: 25px; color: #fff; font-size: 2rem; cursor: pointer;}
         
-        /* 视频库 */
         .video-title {text-align: center; color: #2E7D32; font-size: clamp(1.4rem, 4vw, 2rem); margin: 25px 0;}
         .video-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; padding: 0 10px;}
         .video-card {background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1); position: relative;}
@@ -105,16 +92,13 @@
         .add-video {border: 3px dashed #4CAF50; border-radius: 10px; padding: 30px; text-align: center; margin: 20px auto; background: rgba(255,255,255,0.5); display: none; cursor: pointer; max-width: 400px;}
         .admin-mode .add-video.show {display: block;}
         
-        /* 金色寄语页 */
         .gold-text {color: #FFD700; font-weight: bold; text-align: center; text-shadow: 0 0 20px rgba(255,215,0,0.4); opacity: 0; transform: translateY(30px); transition: all 2s ease; margin-bottom: 40px; line-height: 1.8; font-size: clamp(1rem, 3vw, 1.4rem);}
         .gold-text.show {opacity: 1; transform: translateY(0);}
         .final-line {font-size: clamp(1.3rem, 4vw, 1.8rem); margin-top: 20px;}
         
-        /* 留言区入口 */
         .msg-link {margin-top: 40px; padding: 15px 35px; font-size: 1.1rem; background: #1976D2; color: #fff; border: none; border-radius: 8px; cursor: pointer;}
         .msg-link:hover {background: #1565C0;}
         
-        /* 留言板 */
         .msg-title {text-align: center; color: #1565C0; font-size: clamp(1.4rem, 4vw, 2rem); margin: 25px 0;}
         .msg-form {background: #fff; padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 600px; margin-left: auto; margin-right: auto;}
         .msg-form input, .msg-form textarea {width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #BBDEFB; border-radius: 8px; font-size: 1rem;}
@@ -131,22 +115,18 @@
         .del-comment {background: #ef5350; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; display: none;}
         .admin-mode .del-comment {display: inline-block; margin-top: 8px;}
         
-        /* 烟花画布 */
         .fireworks {position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;}
     </style>
 </head>
 <body>
 
-<!-- 管理员按钮 — 只在首页显示 -->
 <button class="admin-btn" id="adminBtn" onclick="openAdmin()">🔐 管理员</button>
 
-<!-- 音乐播放器 -->
 <div class="music-player" id="musicPlayer">
     <button onclick="toggleMusic()" id="playBtn">▶</button>
     <span id="musicName">背景音乐</span>
 </div>
 
-<!-- 管理员弹窗 -->
 <div class="admin-modal" id="adminModal">
     <div class="admin-box">
         <h3>管理员入口</h3>
@@ -189,7 +169,7 @@
 <div class="page" id="page-text-zh">
     <div class="center" id="textContainerZh"></div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-lang')">← 上一页</button>
+        <button class="prev-btn show" onclick="goPage('page-lang')">← 上一页</button>
     </div>
     <div class="bottom-nav">
         <button class="next-btn" id="textNextZh" onclick="goPage('page-intro-zh')">下一页 <span class="arrow">→</span></button>
@@ -199,7 +179,7 @@
 <div class="page" id="page-text-en">
     <div class="center" id="textContainerEn"></div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-lang')">← Previous</button>
+        <button class="prev-btn show" onclick="goPage('page-lang')">← Previous</button>
     </div>
     <div class="bottom-nav">
         <button class="next-btn" id="textNextEn" onclick="goPage('page-intro-en')">Next Page <span class="arrow">→</span></button>
@@ -212,10 +192,10 @@
         <p class="intro-text">各位家长，老师们以及亲爱的同学们<br>接下来我们一起看看我们之前的时光吧</p>
     </div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-text-zh')">← 上一页</button>
+        <button class="prev-btn show" onclick="goPage('page-text-zh')">← 上一页</button>
     </div>
     <div class="bottom-nav">
-        <button class="next-btn" onclick="goPage('page-photos')">📷 照片库 <span class="arrow">→</span></button>
+        <button class="next-btn show" onclick="goPage('page-photos')">📷 照片库 <span class="arrow">→</span></button>
     </div>
 </div>
 
@@ -224,10 +204,10 @@
         <p class="intro-text">Dear parents, teachers, and dear classmates<br>Let's look back at our wonderful memories together</p>
     </div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-text-en')">← Previous</button>
+        <button class="prev-btn show" onclick="goPage('page-text-en')">← Previous</button>
     </div>
     <div class="bottom-nav">
-        <button class="next-btn" onclick="goPage('page-photos')">📷 Photo Gallery <span class="arrow">→</span></button>
+        <button class="next-btn show" onclick="goPage('page-photos')">📷 Photo Gallery <span class="arrow">→</span></button>
     </div>
 </div>
 
@@ -238,17 +218,17 @@
         📤 点击上传照片<br>（可多选）
     </div>
     <input type="file" id="photoInput" accept="image/*" multiple onchange="addPhotos(event)" style="display:none;">
-    <div class="gallery" id="photoGallery"></div>
+    <div class
+    class="gallery" id="photoGallery"></div>
     
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage(currentLang === 'en' ? 'page-intro-en' : 'page-intro-zh')">← 上一页</button>
+        <button class="prev-btn show" onclick="goPage(currentLang === 'en' ? 'page-intro-en' : 'page-intro-zh')">← 上一页</button>
     </div>
     <div class="bottom-nav">
-        <button class="next-btn" onclick="goPage(currentLang === 'en' ? 'page-video-intro-en' : 'page-video-intro-zh')">🎬 下一页 <span class="arrow">→</span></button>
+        <button class="next-btn show" onclick="goPage(currentLang === 'en' ? 'page-video-intro-en' : 'page-video-intro-zh')">🎬 下一页 <span class="arrow">→</span></button>
     </div>
 </div>
 
-<!-- 照片灯箱 -->
 <div class="lightbox" id="photoLightbox" onclick="closeLightbox()">
     <span class="close">&times;</span>
     <img id="lightboxImg">
@@ -261,7 +241,7 @@
         <div class="slide-text from-right" id="vIntroZh2"></div>
     </div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-photos')">← 上一页</button>
+        <button class="prev-btn show" onclick="goPage('page-photos')">← 上一页</button>
     </div>
     <div class="bottom-nav">
         <button class="next-btn" id="vIntroNextZh" onclick="goPage('page-videos')">🎬 视频库 <span class="arrow">→</span></button>
@@ -274,7 +254,7 @@
         <div class="slide-text from-right" id="vIntroEn2"></div>
     </div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-photos')">← Previous</button>
+        <button class="prev-btn show" onclick="goPage('page-photos')">← Previous</button>
     </div>
     <div class="bottom-nav">
         <button class="next-btn" id="vIntroNextEn" onclick="goPage('page-videos')">🎬 Video Gallery <span class="arrow">→</span></button>
@@ -291,10 +271,10 @@
     <div class="video-grid" id="videoGrid"></div>
     
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage(currentLang === 'en' ? 'page-video-intro-en' : 'page-video-intro-zh')">← 上一页</button>
+        <button class="prev-btn show" onclick="goPage(currentLang === 'en' ? 'page-video-intro-en' : 'page-video-intro-zh')">← 上一页</button>
     </div>
     <div class="bottom-nav">
-        <button class="next-btn" onclick="goPage(currentLang === 'en' ? 'page-farewell-en' : 'page-farewell-zh')">💌 寄语 <span class="arrow">→</span></button>
+        <button class="next-btn show" onclick="goPage(currentLang === 'en' ? 'page-farewell-en' : 'page-farewell-zh')">💌 寄语 <span class="arrow">→</span></button>
     </div>
 </div>
 
@@ -302,7 +282,7 @@
 <div class="page" id="page-farewell-zh">
     <div class="center" id="farewellContainerZh"></div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-videos')">← 上一页</button>
+        <button class="prev-btn show" onclick="goPage('page-videos')">← 上一页</button>
     </div>
     <div class="bottom-nav">
         <button class="next-btn" id="farewellNextZh" onclick="goPage('page-msg-intro-zh')">✍️ 留言区 <span class="arrow">→</span></button>
@@ -312,7 +292,7 @@
 <div class="page" id="page-farewell-en">
     <div class="center" id="farewellContainerEn"></div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-videos')">← Previous</button>
+        <button class="prev-btn show" onclick="goPage('page-videos')">← Previous</button>
     </div>
     <div class="bottom-nav">
         <button class="next-btn" id="farewellNextEn" onclick="goPage('page-msg-intro-en')">✍️ Messages <span class="arrow">→</span></button>
@@ -326,7 +306,7 @@
         <button class="msg-link" onclick="goPage('page-msgboard')">✍️ 进入留言区</button>
     </div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-farewell-zh')">← 上一页</button>
+        <button class="prev-btn show" onclick="goPage('page-farewell-zh')">← 上一页</button>
     </div>
 </div>
 
@@ -336,7 +316,7 @@
         <button class="msg-link" onclick="goPage('page-msgboard')">✍️ Leave a Message</button>
     </div>
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage('page-farewell-en')">← Previous</button>
+        <button class="prev-btn show" onclick="goPage('page-farewell-en')">← Previous</button>
     </div>
 </div>
 
@@ -352,10 +332,10 @@
     <div id="msgList"></div>
     
     <div class="bottom-nav left">
-        <button class="prev-btn" onclick="goPage(currentLang === 'en' ? 'page-msg-intro-en' : 'page-msg-intro-zh')">← 上一页</button>
+        <button class="prev-btn show" onclick="goPage(currentLang === 'en' ? 'page-msg-intro-en' : 'page-msg-intro-zh')">← 上一页</button>
     </div>
     <div class="bottom-nav">
-        <button class="next-btn" onclick="goPage('page-end')">🎉 最后一页 <span class="arrow">→</span></button>
+        <button class="next-btn show" onclick="goPage('page-end')">🎉 最后一页 <span class="arrow">→</span></button>
     </div>
 </div>
 
@@ -368,7 +348,6 @@
 </div>
 
 <script>
-// ========== 全局变量 ==========
 let currentLang = null;
 let isAdmin = false;
 const ADMIN_PWD = 'VSQian6H';
@@ -376,26 +355,21 @@ let photos = JSON.parse(localStorage.getItem('photos') || '[]');
 let videos = JSON.parse(localStorage.getItem('videos') || '[]');
 let messages = JSON.parse(localStorage.getItem('messages') || '[]');
 let currentPage = 'page-device';
-let fireworksStarted = false;
+let fireworksTriggered = false;
 
-// ========== 页面切换 ==========
 function goPage(pageId) {
-    // 隐藏管理员按钮：只在首页显示
     document.getElementById('adminBtn').style.display = (pageId === 'page-device') ? 'block' : 'none';
     document.body.classList.remove('show-admin-btn');
     if (pageId === 'page-device') document.body.classList.add('show-admin-btn');
     
-    // 退出当前页
     document.getElementById(currentPage).classList.remove('active');
     document.getElementById(currentPage).style.opacity = 0;
     
-    // 进入新页
     setTimeout(() => {
         currentPage = pageId;
         document.getElementById(pageId).classList.add('active');
         document.getElementById(pageId).style.opacity = 1;
         
-        // 触发页面动画
         if (pageId === 'page-text-zh') initSlideText('zh');
         if (pageId === 'page-text-en') initSlideText('en');
         if (pageId === 'page-video-intro-zh') initVideoIntro('zh');
@@ -404,23 +378,17 @@ function goPage(pageId) {
         if (pageId === 'page-farewell-en') initFarewell('en');
         if (pageId === 'page-end') initFinalPage();
         
-        // 渲染数据
         if (pageId === 'page-photos') renderGallery();
         if (pageId === 'page-videos') renderVideos();
         if (pageId === 'page-msgboard') renderMessages();
     }, 300);
 }
 
-// ========== 设备选择后直接到语言页 ==========
-// 已在HTML按钮 onclick 处理
-
-// ========== 语言选择 ==========
 function selectLang(lang) {
     currentLang = lang;
     goPage('page-text-' + lang);
 }
 
-// ========== 开篇文字 — 左右滑入动画 ==========
 const slideTextZh = [
     { text: '熟悉的铃声，', from: 'left' },
     { text: '熟悉的身影', from: 'right' },
@@ -442,9 +410,11 @@ const slideTextEn = [
 ];
 
 function initSlideText(lang) {
-    const container = document.getElementById('textContainer' + (lang === 'zh' ? 'Zh' : 'En'));
+    const containerId = 'textContainer' + (lang === 'zh' ? 'Zh' : 'En');
+    const nextBtnId = 'textNext' + (lang === 'zh' ? 'Zh' : 'En');
+    const container = document.getElementById(containerId);
     const texts = lang === 'zh' ? slideTextZh : slideTextEn;
-    const nextBtn = document.getElementById('textNext' + (lang === 'zh' ? 'Zh' : 'En'));
+    const nextBtn = document.getElementById(nextBtnId);
     container.innerHTML = '';
     nextBtn.classList.remove('show');
     
@@ -456,7 +426,6 @@ function initSlideText(lang) {
         
         setTimeout(() => {
             p.classList.add('show');
-            // 最后一行显示后显示下一页按钮
             if (i === texts.length - 1) {
                 setTimeout(() => nextBtn.classList.add('show'), 800);
             }
@@ -464,13 +433,11 @@ function initSlideText(lang) {
     });
 }
 
-// ========== 视频引言页 ==========
 const videoIntroZh = { line1: '时光匆匆，转眼间我们已经毕业了', line2: '让我们一起看看老师和同学们的视频吧' };
 const videoIntroEn = { line1: 'Time flies, and we have graduated', line2: 'Let\'s watch videos from our teachers and classmates' };
 
 function initVideoIntro(lang) {
     const data = lang === 'zh' ? videoIntroZh : videoIntroEn;
-    const n1 = document.getElementById('vIntroNextZh') || document.getElementById('vIntroNextEn');
     document.getElementById('vIntroZh1').textContent = data.line1;
     document.getElementById('vIntroZh2').textContent = data.line2;
     document.getElementById('vIntroEn1').textContent = data.line1;
@@ -483,16 +450,20 @@ function initVideoIntro(lang) {
     setTimeout(() => {
         document.getElementById('vIntroZh2').classList.add('show');
         document.getElementById('vIntroEn2').classList.add('show');
-        setTimeout(() => { if(n1) n1.classList.add('show'); }, 800);
+        setTimeout(() => {
+            const nzh = document.getElementById('vIntroNextZh');
+            const nen = document.getElementById('vIntroNextEn');
+            if(nzh) nzh.classList.add('show');
+            if(nen) nen.classList.add('show');
+        }, 800);
     }, 1700);
 }
 
-// ========== 毕业寄语页 ==========
 const farewellZh = [
     '祝大家學業有成，我們頂峰相見。',
     'To：所有人\n时间过得好快，转眼我们就要说再见。\n很开心能和大家一起走过这段时光。\n愿我们前程似锦，未来可期！毕业快乐！💛',
     '愿大家以梦为马，不负韶华，\n在未来的日子里闪闪发光，做自己人生的主角！',
-    '祝所有同学好运！我们很快就会再见面！努力学习！💪🏼🙌🏻\n爱你们！🫶🏼'
+    '祝所有同学好运！我们很快就会再见面！加油！💪🏼🙌🏻\n爱你们！🫶🏼'
 ];
 
 const farewellEn = [
@@ -503,9 +474,11 @@ const farewellEn = [
 ];
 
 function initFarewell(lang) {
-    const container = document.getElementById('farewellContainer' + (lang === 'zh' ? 'Zh' : 'En'));
+    const containerId = 'farewellContainer' + (lang === 'zh' ? 'Zh' : 'En');
+    const nextBtnId = 'farewellNext' + (lang === 'zh' ? 'Zh' : 'En');
+    const container = document.getElementById(containerId);
     const texts = lang === 'zh' ? farewellZh : farewellEn;
-    const nextBtn = document.getElementById('farewellNext' + (lang === 'zh' ? 'Zh' : 'En'));
+    const nextBtn = document.getElementById(nextBtnId);
     container.innerHTML = '';
     nextBtn.classList.remove('show');
     
@@ -524,7 +497,6 @@ function initFarewell(lang) {
     });
 }
 
-// ========== 管理员功能 ==========
 function openAdmin() {
     document.getElementById('adminModal').classList.add('show');
     document.getElementById('adminPwd').value = '';
@@ -547,10 +519,10 @@ function checkAdmin() {
     }
 }
 
-// ========== 照片库功能 ==========
 function addPhotos(e) {
     const files = e.target.files;
-    for (let file of files) {
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
         const reader = new FileReader();
         reader.onload = function(event) {
             photos.unshift({ id: Date.now() + Math.random(), name: file.name, data: event.target.result });
@@ -601,14 +573,13 @@ function savePhoto(data, name) {
     link.click();
 }
 
-// ========== 视频库功能 ==========
 function addVideos(e) {
     const files = e.target.files;
-    for (let file of files) {
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
         const reader = new FileReader();
         reader.onload = function(event) {
             videos.unshift({ id: Date.now() + Math.random(), name: file.name, data: event.target.result });
-            localStorage.setItem('videos',
             localStorage.setItem('videos', JSON.stringify(videos));
             renderVideos();
         };
@@ -639,16 +610,15 @@ function deleteVideo(index) {
     }
 }
 
-// ========== 留言板功能 ==========
 function addMessage() {
     const name = document.getElementById('msgName').value.trim();
     const content = document.getElementById('msgContent').value.trim();
+    if (!name ||
     if (!name || !content) {
         alert('请填写姓名和留言内容！');
         return;
     }
     
-    // 处理图片链接
     let processedContent = content;
     const imgRegex = /(https?:\/\/.*\.(?:png|jpg|jpeg|gif|webp|svg))/gi;
     processedContent = processedContent.replace(imgRegex, '<br><img src="$1" alt="留言图片">');
@@ -657,7 +627,6 @@ function addMessage() {
         id: Date.now(),
         name: name,
         content: processedContent,
-        originalContent: content,
         replies: []
     });
     
@@ -717,9 +686,7 @@ function deleteMessage(index) {
     }
 }
 
-// ========== 最后一页：逐字打字 + 烟花 ==========
 const finalTextContent = '感谢大家一路相伴\n祝我们毕业快乐！\n前程似锦，未来可期 🎓✨';
-let fireworksTriggered = false;
 
 function initFinalPage() {
     fireworksTriggered = false;
@@ -732,8 +699,7 @@ function initFinalPage() {
             const char = finalTextContent[charIndex];
             container.innerHTML += char === '\n' ? '<br>' : char;
             
-            // 检测到"祝"字，开始放烟花
-            if (!fireworksTriggered && finalTextContent.substring(charIndex).startsWith('祝')) {
+            if (!fireworksTriggered && char === '祝') {
                 fireworksTriggered = true;
                 setTimeout(startFireworks, 200);
             }
@@ -741,14 +707,12 @@ function initFinalPage() {
             charIndex++;
             setTimeout(typeChar, 150);
         } else {
-            // 整段文字结束后也再放一次烟花
             if (!fireworksTriggered) startFireworks();
         }
     }
     typeChar();
 }
 
-// ========== 烟花动画 ==========
 function startFireworks() {
     const canvas = document.getElementById('fireworksCanvas');
     const ctx = canvas.getContext('2d');
@@ -808,16 +772,13 @@ function startFireworks() {
     setInterval(createFirework, 1200);
 }
 
-// ========== 音乐播放器占位 ==========
 let isPlayingMusic = false;
 function toggleMusic() {
     isPlayingMusic = !isPlayingMusic;
     document.getElementById('playBtn').textContent = isPlayingMusic ? '⏸' : '▶';
 }
 
-// ========== 页面加载时渲染已有数据 ==========
 window.onload = function() {
-    // 确保数据加载
     photos = JSON.parse(localStorage.getItem('photos') || '[]');
     videos = JSON.parse(localStorage.getItem('videos') || '[]');
     messages = JSON.parse(localStorage.getItem('messages') || '[]');
