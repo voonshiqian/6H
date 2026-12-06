@@ -18,7 +18,6 @@
             box-shadow: 2px 0 12px rgba(0,0,0,0.15);
             z-index: 100001;
             transition: left 0.3s ease;
-            overflow-y: auto;
         }
         #adminSidebar.open {left: 0;}
         #adminOverlay {
@@ -44,10 +43,7 @@
             cursor: pointer;
         }
         .admin-sidebar-body {padding: 12px 0;}
-        .admin-menu-item {
-            padding: 14px 22px;
-            cursor: pointer;
-        }
+        .admin-menu-item {padding: 14px 22px; cursor: pointer;}
         .admin-menu-item:hover {background: #e0f2f1;}
 
         .admin-top {
@@ -75,16 +71,9 @@
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             width: 200px;
-            z-index: 1000000;
         }
         .admin-box.show {display: block;}
-        .admin-box input {
-            width: 100%;
-            padding: 8px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
+        .admin-box input {width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px;}
         .admin-box button {
             padding: 6px 12px;
             background: #00838f;
@@ -104,12 +93,7 @@
             gap: 40px;
             flex-wrap: wrap;
         }
-        .cover-left img {max-width: 100%; height: auto; max-height: 85vh;}
-        .cover-right {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
+        .cover-right {display: flex; flex-direction: column; gap: 24px;}
         .device-btn {
             padding: 16px 32px;
             font-size: 18px;
@@ -119,93 +103,9 @@
             color: #fff;
             cursor: pointer;
         }
-
-        .inner-page {
-            display: none;
-            min-height: 100vh;
-        }
-        .inner-page.active {display: flex;}
-        .sidebar {
-            width: 240px;
-            background: #f5f5f5;
-            padding: 20px 0;
-        }
-        .sidebar h2 {
-            font-size: 18px;
-            padding: 0 20px 16px;
-            border-bottom: 1px solid #ddd;
-            margin-bottom: 8px;
-        }
-        .sidebar-item {
-            padding: 12px 20px;
-            cursor: pointer;
-        }
-        .sidebar-item.active, .sidebar-item:hover {background: #e0f2f1;}
-        .back-btn {margin-top: 20px; color: #00838f;}
-        .main-area {flex: 1; padding: 24px;}
-        .hidden-section {display: none;}
-        .hidden-section.active {display: block;}
-        .section-title {font-size: 20px; margin-bottom: 16px;}
-
-        .add-form {
-            background: #f9f9f9;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .add-btn {
-            padding: 8px 16px;
-            background: #00838f;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        .del-btn {
-            padding: 4px 10px;
-            background: #e57373;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-        table {width: 100%; border-collapse: collapse;}
-        table th, table td {
-            padding: 10px 12px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-        }
-        .photo-preview {max-width: 80px; height: auto;}
-        .music-bar {
-            background: #f9f9f9;
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .volume-slider {width: 100px;}
-
-        @media (max-width: 768px) {
-            .inner-page {flex-direction: column;}
-            .sidebar {width: 100%;}
-            .add-form {flex-direction: column;}
-        }
     </style>
 </head>
 <body>
-
-<div id="floating-music-bar" style="position: fixed; top: 15px; right: 20px; z-index: 999999; background: #e0f2f1; padding: 8px 16px; border-radius: 6px; display: flex; align-items: center; gap: 10px;">
-    <button id="float-play-btn" style="padding: 5px 12px; background: #00838f; color: #fff; border: none; border-radius: 4px; cursor: pointer;">播放</button>
-    <span id="float-song-name" style="font-size: 14px;">未播放</span>
-    <span>🔊</span>
-    <input type="range" id="float-volume-slider" min="0" max="100" value="50" style="width: 80px;">
-    <span id="float-volume-percent" style="font-size: 13px;">50%</span>
-</div>
 
 <div id="adminOverlay"></div>
 <div id="adminSidebar">
@@ -214,21 +114,18 @@
         <button class="close-admin-sidebar" id="closeAdminSidebar">&times;</button>
     </div>
     <div class="admin-sidebar-body">
-        <div class="admin-menu-item" data-page="photos">📷 照片管理</div>
-        <div class="admin-menu-item" data-page="videos">🎬 视频管理</div>
-        <div class="admin-menu-item" data-page="messages">💬 留言管理</div>
-        <div class="admin-menu-item" data-page="music">🎵 音乐管理</div>
+        <div class="admin-menu-item">📷 照片管理</div>
+        <div class="admin-menu-item">🎬 视频管理</div>
+        <div class="admin-menu-item">💬 留言管理</div>
+        <div class="admin-menu-item">🎵 音乐管理</div>
     </div>
 </div>
 
 <div id="page-cover">
-    <div class="cover-left">
-        <img src="poster.png" alt="毕业典礼海报">
-    </div>
     <div class="cover-right">
-    <button class="device-btn" id="btn-computer">电脑版 Computer</button>
-    <button class="device-btn" id="btn-phone">手机版 Phone</button>
-</div>
+        <button class="device-btn" id="btn-computer">电脑版 Computer</button>
+        <button class="device-btn" id="btn-phone">手机版 Phone</button>
+    </div>
     <div class="admin-top">
         <button class="admin-btn" id="admin-toggle-btn">🔒 管理员</button>
         <div class="admin-box" id="adminBox">
@@ -239,103 +136,9 @@
     </div>
 </div>
 
-<div id="page-computer" class="inner-page">
-    <div class="sidebar">
-        <h2>管理菜单</h2>
-        <div class="sidebar-item active" data-tab="photos">📷 照片库</div>
-        <div class="sidebar-item" data-tab="videos">🎬 视频库</div>
-        <div class="sidebar-item" data-tab="messages">💬 留言区</div>
-        <div class="sidebar-item" data-tab="music">🎵 音乐</div>
-        <div class="sidebar-item back-btn" id="back-btn-c">← 返回</div>
-    </div>
-    <div class="main-area">
-        <div id="sec-photos" class="hidden-section active">
-            <h3 class="section-title">📷 照片库</h3>
-            <div class="add-form">
-                <input type="text" id="photoName" placeholder="照片名称">
-                <input type="file" id="photoFile" accept="image/*">
-                <button class="add-btn" id="add-photo-btn">添加照片</button>
-            </div>
-            <table><thead><tr><th>预览</th><th style="width:80px;">操作</th></tr></thead><tbody id="photos-body"></tbody></table>
-        </div>
-        <div id="sec-videos" class="hidden-section">
-            <h3 class="section-title">🎬 视频库</h3>
-            <div class="add-form">
-                <input type="text" id="videoName" placeholder="视频名称">
-                <input type="file" id="videoFile" accept="video/*">
-                <button class="add-btn" id="add-video-btn">添加视频</button>
-            </div>
-            <table><thead><tr><th>名称</th><th style="width:80px;">操作</th></tr></thead><tbody id="videos-body"></tbody></table>
-        </div>
-        <div id="sec-messages" class="hidden-section">
-            <h3 class="section-title">💬 留言区</h3>
-            <div class="add-form">
-                <input type="text" id="msgName" placeholder="你的名字">
-                <input type="text" id="msgText" placeholder="留言内容">
-                <button class="add-btn" id="add-msg-btn">发送留言</button>
-            </div>
-            <table><thead><tr><th>内容</th><th style="width:80px;">操作</th></tr></thead><tbody id="msgs-body"></tbody></table>
-        </div>
-        <div id="sec-music" class="hidden-section">
-            <h3 class="section-title">🎵 音乐管理</h3>
-            <div class="music-bar">
-                <button class="add-btn" id="play-btn">播放</button>
-                <span>🔊 音量</span>
-                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
-                <span id="volume-percent">50%</span>
-            </div>
-            <div class="add-form">
-                <input type="text" id="musicName" placeholder="歌曲名称">
-                <input type="file" id="musicFile" accept="audio/*">
-                <button class="add-btn" id="add-music-btn">添加音乐</button>
-            </div>
-            <table><thead><tr><th>名称</th><th style="width:80px;">操作</th></tr></thead><tbody id="music-body"></tbody></table>
-        </div>
-    </div>
-</div>
-
-<div id="page-phone" class="inner-page">
-    <div class="sidebar">
-        <h2>访客浏览</h2>
-        <div class="sidebar-item active" data-tabp="photos">📷 照片库</div>
-        <div class="sidebar-item" data-tabp="videos">🎬 视频库</div>
-        <div class="sidebar-item" data-tabp="messages">💬 留言区</div>
-        <div class="sidebar-item back-btn" id="back-btn-p">← 返回</div>
-    </div>
-    <div class="main-area">
-        <div id="secp-photos" class="hidden-section active">
-            <h3 class="section-title">📷 照片库</h3>
-            <p style="color:#666; margin-bottom:15px;">长按图片可保存</p>
-            <div id="p-photos-list" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;"></div>
-        </div>
-        <div id="secp-videos" class="hidden-section">
-            <h3 class="section-title">🎬 视频库</h3>
-            <div id="p-videos-list"></div>
-        </div>
-        <div id="secp-messages" class="hidden-section">
-            <h3 class="section-title">💬 留言区</h3>
-            <div class="add-form">
-                <input type="text" id="msgNameP" placeholder="你的名字">
-                <input type="text" id="msgTextP" placeholder="留言内容">
-                <button class="add-btn" id="add-msgp-btn">发送留言</button>
-            </div>
-            <div id="p-msgs-list"></div>
-        </div>
-    </div>
-</div>
-
-<audio id="audioPlayer">
-
 <script>
 const ADMIN_KEY = 'VSQian6H';
 let isAdmin = false;
-let photos = [];
-let videos = [];
-let messages = [];
-let musicList = [];
-let currentMusicIndex = 0;
-let isPlaying = false;
-const audio = document.getElementById('audioPlayer');
 
 function openAdminSidebar() {
     document.getElementById('adminSidebar').classList.add('open');
@@ -345,24 +148,18 @@ function closeAdminSidebar() {
     document.getElementById('adminSidebar').classList.remove('open');
     document.getElementById('adminOverlay').style.display = 'none';
 }
-function goBack() {
-    document.querySelectorAll('.inner-page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-cover').style.display = 'flex';
-}
 
+// 页面加载完成后绑定事件
 document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('adminSidebar').classList.remove('open');
-    document.getElementById('adminOverlay').style.display = 'none';
-
+    // 设备按钮 - 只弹提示不跳转
     document.getElementById('btn-computer').onclick = function() {
-    alert('🚧 正在开发中，敬请期待！');
-};
-document.getElementById('btn-phone').onclick = function() {
-    alert('🚧 正在开发中，敬请期待！');
-};
+        alert('🚧 电脑版正在开发中，敬请期待！');
+    };
+    document.getElementById('btn-phone').onclick = function() {
+        alert('🚧 手机版正在开发中，敬请期待！');
+    };
 
-    });
-
+    // 管理员按钮
     document.getElementById('admin-toggle-btn').onclick = function() {
         if (!isAdmin) {
             document.getElementById('adminBox').classList.toggle('show');
@@ -371,22 +168,11 @@ document.getElementById('btn-phone').onclick = function() {
         }
     };
 
+    // 关闭管理菜单
     document.getElementById('closeAdminSidebar').onclick = closeAdminSidebar;
     document.getElementById('adminOverlay').onclick = closeAdminSidebar;
 
-    document.querySelectorAll('#adminSidebar .admin-menu-item').forEach(item => {
-        item.onclick = function() {
-            const page = this.getAttribute('data-page');
-            closeAdminSidebar();
-            document.getElementById('page-cover').style.display = 'none';
-            document.getElementById('page-computer').classList.add('active');
-            document.querySelectorAll('#page-computer .sidebar-item').forEach(i => i.classList.remove('active'));
-            document.querySelectorAll('#page-computer .hidden-section').forEach(s => s.classList.remove('active'));
-            document.querySelector(`#page-computer .sidebar-item[data-tab="${page}"]`).classList.add('active');
-            document.getElementById('sec-' + page).classList.add('active');
-        };
-    });
-
+    // 管理员确认
     document.getElementById('admin-confirm-btn').onclick = function() {
         const input = document.getElementById('adminKeyInput').value;
         if (input === ADMIN_KEY) {
@@ -399,199 +185,6 @@ document.getElementById('btn-phone').onclick = function() {
             alert('❌ 密钥错误');
         }
     };
-
-    document.getElementById('back-btn-c').onclick = goBack;
-    document.getElementById('back-btn-p').onclick = goBack;
-
-    document.querySelectorAll('#page-computer .sidebar-item[data-tab]').forEach(item => {
-        item.onclick =
-function() {
-            const name = this.getAttribute('data-tab');
-            document.querySelectorAll('#page-computer .sidebar-item').forEach(i => i.classList.remove('active'));
-            document.querySelectorAll('#page-computer .hidden-section').forEach(s => s.classList.remove('active'));
-            this.classList.add('active');
-            document.getElementById('sec-' + name).classList.add('active');
-        };
-    });
-
-    document.querySelectorAll('#page-phone .sidebar-item[data-tabp]').forEach(item => {
-        item.onclick = function() {
-            const name = this.getAttribute('data-tabp');
-            document.querySelectorAll('#page-phone .sidebar-item').forEach(i => i.classList.remove('active'));
-            document.querySelectorAll('#page-phone .hidden-section').forEach(s => s.classList.remove('active'));
-            this.classList.add('active');
-            document.getElementById('secp-' + name).classList.add('active');
-        };
-    });
-
-    const updateVolume = function(val) {
-        audio.volume = val / 100;
-        document.getElementById('volumeSlider').value = val;
-        document.getElementById('volume-percent').textContent = val + '%';
-        document.getElementById('float-volume-slider').value = val;
-        document.getElementById('float-volume-percent').textContent = val + '%';
-    };
-    document.getElementById('volumeSlider').oninput = function() { updateVolume(this.value); };
-    document.getElementById('float-volume-slider').oninput = function() { updateVolume(this.value); };
-    audio.volume = 0.5;
-
-    const updatePlayUI = function() {
-        const name = musicList.length > 0 ? musicList[currentMusicIndex].name : '未播放';
-        document.getElementById('float-song-name').textContent = name;
-        if (isPlaying) {
-            document.getElementById('play-btn').textContent = '暂停';
-            document.getElementById('float-play-btn').textContent = '暂停';
-        } else {
-            document.getElementById('play-btn').textContent = '播放';
-            document.getElementById('float-play-btn').textContent = '播放';
-        }
-    };
-    document.getElementById('play-btn').onclick = togglePlay;
-    document.getElementById('float-play-btn').onclick = togglePlay;
-
-    document.getElementById('add-photo-btn').onclick = addPhoto;
-    document.getElementById('add-video-btn').onclick = addVideo;
-    document.getElementById('add-msg-btn').onclick = addMessage;
-    document.getElementById('add-msgp-btn').onclick = addMessageP;
-    document.getElementById('add-music-btn').onclick = addMusic;
-});
-
-function addPhoto() {
-    const name = document.getElementById('photoName').value.trim();
-    const fileInput = document.getElementById('photoFile');
-    const file = fileInput.files[0];
-    if (!name || !file) return alert('请填写照片名称并选择文件');
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        photos.push({id: Date.now(), name: name, url: e.target.result});
-        document.getElementById('photoName').value = '';
-        fileInput.value = '';
-        renderPhotos();
-    };
-    reader.readAsDataURL(file);
-}
-window.confirmDeletePhoto = function(id) {
-    if (confirm('确定删除？')) { photos = photos.filter(p=>p.id!==id); renderPhotos(); }
-};
-function renderPhotos() {
-    document.getElementById('photos-body').innerHTML = photos.map(p=>`<tr><td><strong>${p.name}</strong><br><img src="${p.url}" class="photo-preview"></td><td><button class="del-btn" onclick="confirmDeletePhoto(${p.id})">删除</button></td></tr>`).join('');
-    document.getElementById('p-photos-list').innerHTML = photos.map(p=>`<div><p style="text-align:center;margin-bottom:5px;">${p.name}</p><img src="${p.url}" style="width:100%;border-radius:6px;"></div>`).join('');
-}
-
-function addVideo() {
-    const name = document.getElementById('videoName').value.trim();
-    const fileInput = document.getElementById('videoFile');
-    const file = fileInput.files[0];
-    if (!name || !file) return alert('请填写视频名称并选择文件');
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        videos.push({id: Date.now(), name: name, url: e.target.result});
-        document.getElementById('videoName').value = '';
-        fileInput.value = '';
-        renderVideos();
-    };
-    reader.readAsDataURL(file);
-}
-window.confirmDeleteVideo = function(id) {
-    if (confirm('确定删除？')) { videos = videos.filter(v=>v.id!==id); renderVideos(); }
-};
-function renderVideos() {
-    document.getElementById('videos-body').innerHTML = videos.map(v=>`<tr><td>${v.name}</td><td><button class="del-btn" onclick="confirmDeleteVideo(${v.id})">删除</button></td></tr>`).join('');
-    document.getElementById('p-videos-list').innerHTML = videos.map(v=>`<div style="background:#fff;padding:12px;border-radius:6px;margin-bottom:10px;"><p><strong>${v.name}</strong></p><video src="${v.url}" controls style="width:100%;max-width:400px;margin-top:8px;"></video></div>`).join('');
-}
-
-function addMessage() {
-    const name = document.getElementById('msgName').value.trim();
-    const text = document.getElementById('msgText').value.trim();
-    if (!name||!text) return alert('请填写完整信息');
-    messages.push({id:Date.now(), name, text});
-    document.getElementById('msgName').value = '';
-    document.getElementById('msgText').value = '';
-    renderMessages();
-}
-function addMessageP() {
-    const name = document.getElementById('msgNameP').value.trim();
-    const text = document.getElementById('msgTextP').value.trim();
-    if (!name||!text) return alert('请填写完整信息');
-    messages.push({id:Date.now(), name, text});
-    document.getElementById('msgNameP').value = '';
-    document.getElementById('msgTextP').value = '';
-    renderMessages();
-}
-window.confirmDeleteMsg = function(id) {
-    if (confirm('确定删除这条留言？')) { messages = messages.filter(m=>m.id!==id); renderMessages(); }
-};
-function renderMessages() {
-    document.getElementById('msgs-body').innerHTML = messages.map(m=>`<tr><td><strong>${m.name}：</strong>${m.text}</td><td><button class="del-btn" onclick="confirmDeleteMsg(${m.id})">删除</button></td></tr>`).join('');
-    document.getElementById('p-msgs-list').innerHTML = messages.map(m=>`<div style="background:#fff;padding:12px;border-radius:6px;margin-bottom:10px;border-left:3px solid #00838f;"><strong>${m.name}</strong><p style="margin-top:5px;">${m.text}</p></div>`).join('');
-}
-
-function addMusic() {
-    const name = document.getElementById('musicName').value.trim();
-    const fileInput = document.getElementById('musicFile');
-    const file = fileInput.files[0];
-    if (!name || !file) return alert('请填写歌曲名称并选择文件');
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        musicList.push({id: Date.now(), name: name, url: e.target.result});
-        document.getElementById('musicName').value = '';
-        fileInput.value = '';
-        renderMusic();
-        if (musicList.length === 1 && !isPlaying) {
-            currentMusicIndex = 0;
-            audio.src = musicList[0].url;
-            audio.play();
-            isPlaying = true;
-            updatePlayUI();
-        }
-    };
-    reader.readAsDataURL(file);
-}
-window.confirmDeleteMusic = function(id) {
-    if (confirm('确定删除？')) {
-        musicList = musicList.filter(m=>m.id!==id);
-        if (currentMusicIndex >= musicList.length) currentMusicIndex = 0;
-        if (musicList.length === 0) {
-            audio.pause();
-            isPlaying = false;
-        }
-        renderMusic();
-        updatePlayUI();
-    }
-};
-function renderMusic() {
-    document.getElementById('music-body').innerHTML = musicList.map(m=>`<tr><td>${m.name}</td><td><button class="del-btn" onclick="confirmDeleteMusic(${m.id})">删除</button></td></tr>`).join('');
-}
-function updatePlayUI() {
-    const name = musicList.length > 0 ? musicList[currentMusicIndex].name : '未播放';
-    document.getElementById('float-song-name').textContent = name;
-    if (isPlaying) {
-        document.getElementById('play-btn').textContent = '暂停';
-        document.getElementById('float-play-btn').textContent = '暂停';
-    } else {
-        document.getElementById('play-btn').textContent = '播放';
-        document.getElementById('float-play-btn').textContent = '播放';
-    }
-}
-function togglePlay() {
-    if (musicList.length === 0) return alert('请先添加音乐');
-    if (!isPlaying) {
-        audio.src = musicList[currentMusicIndex].url;
-        audio.play();
-        isPlaying = true;
-    } else {
-        audio.pause();
-        isPlaying = false;
-    }
-    updatePlayUI();
-}
-audio.addEventListener('ended', () => {
-    currentMusicIndex = (currentMusicIndex + 1) % musicList.length;
-    if (musicList.length > 0 && isPlaying) {
-        audio.src = musicList[currentMusicIndex].url;
-        audio.play();
-        updatePlayUI();
-    }
 });
 </script>
 
