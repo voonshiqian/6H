@@ -50,6 +50,54 @@
             font-size: 14px;
         }
         .del-btn:hover { background: #c62828; }
+        
+        /* 右侧弹出管理菜单 */
+        #adminSidebar {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 280px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: -2px 0 8px rgba(0,0,0,0.15);
+            z-index: 100001;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+        #adminSidebar.open { right: 0; }
+        .admin-sidebar-header {
+            padding: 18px 20px;
+            background: #00838f;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-sidebar-header h3 { font-size: 18px; }
+        .close-admin-sidebar {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+        .admin-sidebar-body { padding: 15px; }
+        .admin-menu-item {
+            padding: 14px 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+        .admin-menu-item:hover { background: #e0f2f1; }
+        #adminOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 100000;
+            display: none;
+        }
 
     </style>
 </head>
@@ -171,29 +219,39 @@ let isPlaying = false;
 const audio = document.getElementById('audioPlayer');
 
 document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('admin-toggle-btn').onclick = function() {
-        document.getElementById('adminBox').classList.toggle('show');
+        document.getElementById('admin-toggle-btn').onclick = function() {
+        if (!isAdmin) {
+            document.getElementById('adminBox').classList.toggle('show');
+        } else {
+            openAdminSidebar();
+        }
     };
-    document.getElementById('admin-confirm-btn').onclick = function() {
+    document.getElementById('closeAdminSidebar').onclick = closeAdminSidebar;
+    document.getElementById('adminOverlay').onclick = closeAdminSidebar;
+
+    };
+        document.getElementById('admin-confirm-btn').onclick = function() {
         const input = document.getElementById('adminKeyInput').value;
         if (input === ADMIN_KEY) {
             isAdmin = true;
             document.getElementById('adminBox').classList.remove('show');
+            document.getElementById('admin-toggle-btn').textContent = '⚙️ 管理菜单';
             alert('✅ 验证成功！');
+            openAdminSidebar();
         } else {
             alert('❌ 密钥错误');
         }
     };
-    document.getElementById('btn-computer').onclick = function() {
-        if (!isAdmin) return alert('⚠️ 先点右上角管理员输入密钥');
-        document.getElementById('page-cover').style.display = 'none';
-        document.getElementById('page-computer').classList.add('active');
-        renderAll();
+
+        }
+    };
+        document.getElementById('btn-computer').onclick = function() {
+        alert('页面开发中...');
     };
     document.getElementById('btn-phone').onclick = function() {
-        document.getElementById('page-cover').style.display = 'none';
-        document.getElementById('page-phone').classList.add('active');
-        renderAll();
+        alert('页面开发中...');
+    };
+
     };
     document.getElementById('back-btn-c').onclick = goBack;
     document.getElementById('back-btn-p').onclick = goBack;
