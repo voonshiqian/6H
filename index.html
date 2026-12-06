@@ -103,6 +103,22 @@
 </head>
 <body>
 
+<!-- 右侧弹出管理菜单 -->
+<div id="adminOverlay"></div>
+<div id="adminSidebar">
+    <div class="admin-sidebar-header">
+        <h3>🔐 管理菜单</h3>
+        <button class="close-admin-sidebar" id="closeAdminSidebar">&times;</button>
+    </div>
+    <div class="admin-sidebar-body">
+        <div class="admin-menu-item">📷 照片管理</div>
+        <div class="admin-menu-item">🎬 视频管理</div>
+        <div class="admin-menu-item">💬 留言管理</div>
+        <div class="admin-menu-item">🎵 音乐管理</div>
+    </div>
+</div>
+
+    
 <div id="page-cover">
     <div class="cover-left">
         <img src="poster.png" alt="毕业典礼海报">
@@ -120,7 +136,7 @@
         </div>
     </div>
 </div>
-
+    
 <div id="page-computer" class="inner-page">
     <div class="sidebar">
         <h2>管理中心</h2>
@@ -218,19 +234,32 @@ let currentMusicIndex = 0;
 let isPlaying = false;
 const audio = document.getElementById('audioPlayer');
 
+// 打开/关闭右侧菜单
+function openAdminSidebar() {
+    document.getElementById('adminSidebar').classList.add('open');
+    document.getElementById('adminOverlay').style.display = 'block';
+}
+function closeAdminSidebar() {
+    document.getElementById('adminSidebar').classList.remove('open');
+    document.getElementById('adminOverlay').style.display = 'none';
+}
+
 document.addEventListener('DOMContentLoaded', function() {
-        document.getElementById('admin-toggle-btn').onclick = function() {
+    // 管理员按钮点击
+    document.getElementById('admin-toggle-btn').onclick = function() {
         if (!isAdmin) {
             document.getElementById('adminBox').classList.toggle('show');
         } else {
             openAdminSidebar();
         }
     };
+
+    // 关闭菜单
     document.getElementById('closeAdminSidebar').onclick = closeAdminSidebar;
     document.getElementById('adminOverlay').onclick = closeAdminSidebar;
 
-    };
-        document.getElementById('admin-confirm-btn').onclick = function() {
+    // 密码验证
+    document.getElementById('admin-confirm-btn').onclick = function() {
         const input = document.getElementById('adminKeyInput').value;
         if (input === ADMIN_KEY) {
             isAdmin = true;
@@ -243,18 +272,17 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     };
 
-        }
-    };
-        document.getElementById('btn-computer').onclick = function() {
+    // 页面按钮
+    document.getElementById('btn-computer').onclick = function() {
         alert('页面开发中...');
     };
     document.getElementById('btn-phone').onclick = function() {
         alert('页面开发中...');
     };
 
-    };
     document.getElementById('back-btn-c').onclick = goBack;
     document.getElementById('back-btn-p').onclick = goBack;
+    
     document.querySelectorAll('#page-computer .sidebar-item[data-tab]').forEach(item => {
         item.onclick = function() {
             const name = this.getAttribute('data-tab');
@@ -346,8 +374,7 @@ function addMusic() {
     const name = document.getElementById('musicName').value.trim();
     const url = document.getElementById('musicUrl').value.trim();
     if (!name||!url) return alert('请填写完整信息');
-    musicList.push({id:Date.now(), name
-, url});
+    musicList.push({id:Date.now(), name, url});
     document.getElementById('musicName').value = '';
     document.getElementById('musicUrl').value = '';
     renderMusic();
