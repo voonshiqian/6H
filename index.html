@@ -11,23 +11,29 @@
         /* 首页布局 - 保持原样 */
         #home-page {
     display: flex;
-    align-items: center;
-    justify-content: center;  /* 改这个：居中 */
+    align-items: flex-start;
+    justify-content: center;
     height: 100vh;
-    padding: 20px 40px;
+    padding: 30px 40px;
+    padding-top: 40px;
     gap: 60px;
 }
- gap: 50px;
-        }
         .photo-area {
     width: 33.33%;
     height: 85vh;
+    min-height: 600px;
     background: #e9e9e9;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     border-radius: 8px;
-    overflow: hidden;
+    overflow: visible;
+}
+.photo-area img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
         overflow: hidden;
         }
