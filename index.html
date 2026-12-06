@@ -6,26 +6,29 @@
     <title>毕业回忆录</title>
     <style>
         * {margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif;}
-        body {height: 100vh;}
+        html, body {height: 100%;}
 
-        /* 首页布局 */
+        /* ========== 首页布局 - 真正自适应 ========== */
         #home-page {
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100vh;
-            padding: 20px 40px;
-            gap: 60px;
+            min-height: 100vh;
+            padding: 30px 40px;
+            gap: 50px;
         }
         .photo-area {
             width: 33.33%;
+            min-width: 320px;
             height: 85vh;
+            max-height: 750px;
             background: #e9e9e9;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 8px;
+            border-radius: 12px;
             overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         }
         .photo-area img {
             width: 100%;
@@ -38,16 +41,38 @@
             gap: 30px;
         }
         .page-btn {
-            padding: 20px 40px;
+            padding: 22px 50px;
             font-size: 22px;
             border: none;
-            border-radius: 8px;
-            background: #00838f;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #00838f, #00aab8);
             color: #fff;
             cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,131,143,0.25);
+            transition: all 0.3s ease;
+        }
+        .page-btn:hover {transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,131,143,0.35);}
+
+        /* ========== 手机适配 ========== */
+        @media (max-width: 900px) {
+            #home-page {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                gap: 30px;
+            }
+            .photo-area {
+                width: 90%;
+                max-width: 400px;
+                height: auto;
+                min-height: auto;
+                aspect-ratio: 3/4;
+            }
+            .btns-area {width: 90%; align-items: center; gap: 20px;}
+            .page-btn {width: 100%; max-width: 280px; padding: 18px 30px; font-size: 20px;}
         }
 
-        /* 右上角音乐控制 */
+        /* 右上角音乐控制 - 保持原样 */
         #music-control {
             position: fixed;
             top: 15px;
@@ -82,7 +107,7 @@
         #volume-bar {flex: 1; height: 5px; -webkit-appearance: none; background: #ddd; border-radius: 2px;}
         #volume-bar::-webkit-slider-thumb {-webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #00838f;}
 
-        /* 右下角管理员入口 */
+        /* 右下角管理员入口 - 保持原样 */
         #admin-btn-wrap {
             position: fixed;
             bottom: 20px;
@@ -92,7 +117,7 @@
         #admin-btn {
             padding: 10px 18px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             background: #444;
             color: #fff;
             cursor: pointer;
@@ -105,30 +130,31 @@
             right: 0;
             background: #fff;
             padding: 16px;
-            border-radius: 6px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-            width: 220px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 240px;
         }
         #admin-login-box.show {display: block;}
         #admin-login-box input {
             width: 100%;
-            padding: 8px;
+            padding: 10px;
             margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
         }
         #admin-login-box button {
             width: 100%;
-            padding: 7px;
+            padding: 9px;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             background: #00838f;
             color: #fff;
             cursor: pointer;
             font-size: 14px;
         }
 
-        /* ========== 管理面板 - 宽松舒服版 ✨ ========== */
+        /* ========== 管理面板 - 宽松舒服版 + 美化上传按钮 ✨ ========== */
         #admin-panel {
             position: fixed;
             top: 0;
@@ -222,18 +248,61 @@
             box-shadow: 0 4px 16px rgba(0,0,0,0.06);
             border: 1px solid #e2e8f0;
         }
-        .add-form input {
+        .add-form input[type="text"] {
             padding: 12px 16px;
             border: 2px solid #e2e8f0;
             border-radius: 10px;
             font-size: 15px;
             transition: border-color 0.25s, box-shadow 0.25s;
         }
-        .add-form input:focus {
+        .add-form input[type="text"]:focus {
             outline: none;
             border-color: #00838f;
             box-shadow: 0 0 0 4px rgba(0,131,143,0.1);
         }
+
+        /* ========== ✨ 美化文件上传按钮 - 隐藏默认丑按钮 ========== */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .file-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+            color: #00695c;
+            border: 2px solid #80cbc4;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .file-btn:hover {
+            background: linear-gradient(135deg, #b2dfdb, #80cbc4);
+            border-color: #009688;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,131,143,0.15);
+        }
+        .file-name-display {
+            font-size: 14px;
+            color: #546e7a;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
         .add-btn {
             padding: 12px 28px;
             border: none;
@@ -345,7 +414,11 @@
         <h3>🖼️ 照片库管理</h3>
         <div class="add-form">
             <input type="text" id="photo-name" placeholder="📝 输入照片名称">
-            <input type="file" id="photo-file" accept="image/*">
+            <div class="file-input-wrapper">
+                <button class="file-btn" id="photo-file-btn">📁 选择文件</button>
+                <input type="file" id="photo-file" accept="image/*" onchange="updateFileName(this, 'photo-file-name')">
+            </div>
+            <span class="file-name-display" id="photo-file-name">未选择文件</span>
             <button class="add-btn" id="add-photo">➕ 添加照片</button>
         </div>
         <table>
@@ -359,7 +432,11 @@
         <h3>🎬 视频库管理</h3>
         <div class="add-form">
             <input type="text" id="video-name" placeholder="📝 输入视频名称">
-            <input type="file" id="video-file" accept="video/*">
+            <div class="file-input-wrapper">
+                <button class="file-btn" id="video-file-btn">📁 选择文件</button>
+                <input type="file" id="video-file" accept="video/*" onchange="updateFileName(this, 'video-file-name')">
+            </div>
+            <span class="file-name-display" id="video-file-name">未选择文件</span>
             <button class="add-btn" id="add-video">➕ 添加视频</button>
         </div>
         <table>
@@ -382,7 +459,11 @@
         <h3>🎵 音乐库管理</h3>
         <div class="add-form">
             <input type="text" id="music-name" placeholder="📝 输入歌曲名称">
-            <input type="file" id="music-file" accept="audio/*">
+            <div class="file-input-wrapper">
+                <button class="file-btn" id="music-file-btn">📁 选择文件</button>
+                <input type="file" id="music-file" accept="audio/*" onchange="updateFileName(this, 'music-file-name')">
+            </div>
+            <span class="file-name-display" id="music-file-name">未选择文件</span>
             <button class="add-btn" id="add-music">➕ 添加音乐</button>
         </div>
         <table>
@@ -395,6 +476,18 @@
 <audio id="audio-player">
 
 <script>
+// 更新文件名显示
+function updateFileName(input, displayId) {
+    const display = document.getElementById(displayId);
+    if (input.files && input.files[0]) {
+        display.textContent = input.files[0].name;
+        display.style.color = '#00695c';
+    } else {
+        display.textContent = '未选择文件';
+        display.style.color = '#546e7a';
+    }
+}
+
 const ADMIN_KEY = 'VSQian6H';
 let isAdmin = false;
 let photos = [];
@@ -454,6 +547,8 @@ document.getElementById('add-photo').onclick = function() {
         photos.push({id: Date.now(), name: name, url: e.target.result});
         document.getElementById('photo-name').value = '';
         document.getElementById('photo-file').value = '';
+        document.getElementById('photo-file-name').textContent = '未选择文件';
+        document.getElementById('photo-file-name').style.color = '#546e7a';
         renderPhotos();
     };
     reader.readAsDataURL(file);
@@ -480,6 +575,8 @@ document.getElementById('add-video').onclick = function() {
         videos.push({id: Date.now(), name: name, url: e.target.result});
         document.getElementById('video-name').value = '';
         document.getElementById('video-file').value = '';
+        document.getElementById('video-file-name').textContent = '未选择文件';
+        document.getElementById('video-file-name').style.color = '#546e7a';
         renderVideos();
     };
     reader.readAsDataURL(file);
@@ -519,6 +616,8 @@ document.getElementById('add-music').onclick = function() {
         musicList.push({id: Date.now(), name: name, url: e.target.result});
         document.getElementById('music-name').value = '';
         document.getElementById('music-file').value = '';
+        document.getElementById('music-file-name').textContent = '未选择文件';
+        document.getElementById('music-file-name').style.color = '#546e7a';
         renderMusic();
     };
     reader.readAsDataURL(file);
