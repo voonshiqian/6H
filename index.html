@@ -13,7 +13,7 @@
         }
         html, body {height: 100%; overflow: hidden; font-family: 'JueJiangHei', "Microsoft YaHei", sans-serif;}
 
-        /* 第1页：设备选择 */
+        /* ===== 第1页：设备选择 ===== */
         #page-device {
             display: flex;
             align-items: center;
@@ -23,9 +23,13 @@
             background: url("https://p3-flow-image-sign.douyinpic.com/ocean-cloud-tos/38d71038399940319d7d49d49d19d963~tplv-vm5rns2888-image.image") no-repeat center center;
             background-size: cover;
             position: relative;
+            transition: margin-left 0.3s ease;
+        }
+        body.sidebar-open #page-device {
+            margin-left: 260px;
         }
 
-        /* 左侧插画区域：占1/3宽度 */
+        /* 左侧插画区域：1/3宽度 */
         .illustration-area {
             width: 33.333%;
             height: 100vh;
@@ -85,12 +89,105 @@
             border: none;
             border-radius: 6px;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
         .admin-btn:hover {
             background: rgba(0,0,0,0.8);
         }
 
-        /* 管理员弹窗 */
+        /* ===== 侧边导航栏 ===== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+            transition: transform 0.3s ease, width 0.3s ease;
+        }
+        .sidebar.collapsed {
+            transform: translateX(-230px);
+            width: 260px;
+        }
+        .sidebar.collapsed .sidebar-title,
+        .sidebar.collapsed .sidebar-item span,
+        .sidebar.collapsed .music-link span {
+            opacity: 0;
+            width: 0;
+            overflow: hidden;
+        }
+        .sidebar.collapsed .toggle-btn {
+            transform: rotate(180deg);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .sidebar-title {
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 1.2rem;
+            color: #333;
+            transition: opacity 0.2s ease;
+        }
+        .toggle-btn {
+            background: #e3f2fd;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        .toggle-btn:hover {
+            background: #bbdefb;
+        }
+
+        .sidebar-item {
+            padding: 15px 25px;
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 1rem;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        .sidebar-item:hover {
+            background: #f0f8ff;
+        }
+        .music-link {
+            margin-top: auto;
+            padding: 15px 25px;
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 1rem;
+            color: #1976D2;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #eee;
+        }
+        .music-link:hover {
+            background: #e3f2fd;
+        }
+
+        /* ===== 管理员弹窗 ===== */
         .admin-modal {
             position: fixed;
             top: 0;
@@ -147,63 +244,264 @@
             color: #fff;
         }
 
-        /* 侧边导航栏（管理员登录后显示） */
-        .sidebar {
+        /* ===== 音乐管理界面（弹窗）===== */
+        .music-modal {
             position: fixed;
             top: 0;
             left: 0;
-            width: 260px;
-            height: 100vh;
-            background: #fff;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-            z-index: 999;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
             display: none;
-            flex-direction: column;
-            padding-top: 60px;
+            align-items: center;
+            justify-content: center;
+            z-index: 10001;
         }
-        .sidebar.show {
+        .music-modal.show {
             display: flex;
         }
-        .sidebar-title {
+        .music-modal-box {
+            background: #fff;
+            width: 90%;
+            max-width: 600px;
+            max-height: 85vh;
+            border-radius: 12px;
+            padding: 25px;
+            overflow-y: auto;
+        }
+        .music-modal-box h2 {
             font-family: 'JueJiangHei', sans-serif;
-            font-size: 1.2rem;
             text-align: center;
             color: #333;
-            margin-bottom: 30px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
         }
-        .sidebar-item {
-            padding: 15px 25px;
-            font-family: 'JueJiangHei', sans-serif;
-            font-size: 1rem;
-            color: #333;
+        .close-music {
+            float: right;
+            background: #ef5350;
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: background 0.2s;
-        }
-        .sidebar-item:hover {
-            background: #f0f8ff;
+            font-size: 0.9rem;
+            margin-top: -5px;
         }
 
-        /* 音乐播放器 */
-        .music-player {
+        /* 添加音乐区域 */
+        .add-music-area {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .add-music-area h3 {
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        .add-music-area input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .add-btn {
+            background: #4CAF50;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'JueJiangHei', sans-serif;
+        }
+        .add-btn:hover {
+            background: #43a047;
+        }
+
+        /* 音量控制 */
+        .volume-area {
+            margin-bottom: 20px;
+        }
+        .volume-label {
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .volume-bar {
+            width: 100%;
+            height: 8px;
+            background: #ddd;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+        }
+        .volume-fill {
+            height: 100%;
+            width: 50%;
+            background: #1976D2;
+            border-radius: 4px;
+            transition: width 0.1s;
+        }
+
+        /* 歌曲列表表格 */
+        .music-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .music-table th,
+        .music-table td {
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-family: 'JueJiangHei', sans-serif;
+        }
+        .music-table th {
+            background: #f5f5f5;
+            color: #333;
+        }
+        .del-select {
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-family: 'JueJiangHei', sans-serif;
+        }
+        .del-row-btn {
+            background: #ef5350;
+            color: #fff;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* ===== 照片库页面 ===== */
+        .page-container {
+            display: none;
             position: fixed;
-            bottom: 20px;
-            left: 20px;
-            z-index: 100;
-            background: rgba(255,255,255,0.9);
-            padding: 10px 18px;
-            border-radius: 50px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            z-index: 500;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .page-container.active {
+            display: block;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .page-header h2 {
+            font-family: 'JueJiangHei', sans-serif;
+            color: #006064;
+            font-size: 1.8rem;
+        }
+        .back-btn {
+            padding: 8px 20px;
+            background: #fff;
+            color: #006064;
+            border: 2px solid #006064;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'JueJiangHei', sans-serif;
+        }
+        .upload-area {
+            border: 3px dashed #00bcd4;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px auto;
+            background: rgba(255,255,255,0.6);
+            cursor: pointer;
+            max-width: 400px;
+            display: none;
+        }
+        body.is-admin .upload-area {
+            display: block;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .photo-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .photo-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            display: block;
+        }
+        .photo-card .name {
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            color: #006064;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .photo-card .del-btn {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: #ef5350;
+            color: #fff;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+        }
+        body.is-admin .photo-card .del-btn {
             display: flex;
             align-items: center;
-            gap: 10px;
+            justify-content: center;
+            font-size: 0.8rem;
         }
-        .music-player button {
-            background: #0057b8;
+        .empty-hint {
+            text-align: center;
+            color: #666;
+            padding: 40px;
+            font-family: 'JueJiangHei', sans-serif;
+        }
+
+        /* ===== 底部音乐播放器 ===== */
+        .music-player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.95);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 200;
+        }
+        .music-player-bar button {
+            background: #1976D2;
             color: #fff;
             border: none;
             width: 36px;
@@ -215,173 +513,24 @@
             align-items: center;
             justify-content: center;
         }
-        .music-name {
-            font-family: 'JueJiangHei', sans-serif;
-            font-size: 0.9rem;
-            color: #333;
-            max-width: 150px;
+        .music-player-bar .song-info {
+            max-width: 200px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 0.9rem;
+            color: #333;
         }
-    </style>
-</head>
-<body>
-
-<!-- 第1页：设备选择 -->
-<div id="page-device">
-    <!-- 左侧插画 1/3 -->
-    <div class="illustration-area">
-        <img src="https://p3-flow-image-sign.douyinpic.com/ocean-cloud-tos/38d71038399940319d7d49d49d19d963~tplv-vm5rns2888-image.image" alt="沐恩成长 筑梦未来">
-    </div>
-
-    <!-- 右侧按钮 2/3 -->
-    <div class="button-area">
-        <button class="device-btn" onclick="goToPhone()">手机版phone</button>
-        <button class="device-btn" onclick="goToComputer()">电脑版computer</button>
-    </div>
-
-    <!-- 右上角管理员入口 -->
-    <div class="admin-corner">
-        <button class="admin-btn" onclick="openAdmin()">🔐 管理员</button>
-    </div>
-</div>
-
-<!-- 侧边导航栏（管理员登录后） -->
-<div class="sidebar" id="adminSidebar">
-    <div class="sidebar-title">管理中心</div>
-    <div class="sidebar-item" onclick="goTo('photo')">📷 照片库</div>
-    <div class="sidebar-item" onclick="goTo('video')">🎬 视频库</div>
-    <div class="sidebar-item" onclick="goTo('message')">💬 留言板</div>
-</div>
-
-<!-- 管理员弹窗 -->
-<div class="admin-modal" id="adminModal">
-    <div class="admin-box">
-        <h3>管理员入口</h3>
-        <input type="password" id="adminPwd" placeholder="输入管理员密码">
-        <br>
-        <button class="confirm" onclick="checkAdmin()">确认</button>
-        <button class="cancel" onclick="closeAdmin()">取消</button>
-    </div>
-</div>
-
-<!-- 音乐播放器 -->
-<div class="music-player">
-    <button id="musicBtn" onclick="toggleMusic()">▶</button>
-    <span class="music-name" id="musicName">暂无音乐</span>
-    <audio id="bgMusic" loop>
-</div>
-
-<script>
-const ADMIN_PWD = 'VSQian6H';
-let isAdmin = false;
-let musicList = [];
-let currentMusicIndex = 0;
-let isPlaying = false;
-const bgMusic = document.getElementById('bgMusic');
-
-// 打开管理员弹窗
-function openAdmin() {
-    document.getElementById('adminModal').classList.add('show');
-    document.getElementById('adminPwd').value = '';
-}
-
-function closeAdmin() {
-    document.getElementById('adminModal').classList.remove('show');
-}
-
-// 验证管理员密码
-function checkAdmin() {
-    const pwd = document.getElementById('adminPwd').value;
-    if (pwd === ADMIN_PWD) {
-        isAdmin = true;
-        document.getElementById('adminSidebar').classList.add('show');
-        closeAdmin();
-        alert('✅ 管理员登录成功！侧边栏已开启');
-    } else {
-        alert('❌ 密码错误');
-    }
-}
-
-// 页面跳转
-function goToPhone() {
-    alert('📱 进入手机版页面');
-}
-
-function goToComputer() {
-    alert('💻 进入电脑版页面');
-}
-
-function goTo(page) {
-    alert('前往：' + page);
-}
-
-// ===== 音乐播放管理 =====
-// 添加歌曲（后续你只需在这里添加/替换歌曲链接）
-// 用法：musicList.push({name: "歌曲名", url: "歌曲链接"})
-function setMusicList(songs) {
-    musicList = songs;
-    currentMusicIndex = 0;
-    updateMusicDisplay();
-}
-
-function updateMusicDisplay() {
-    const nameEl = document.getElementById('musicName');
-    if (musicList.length > 0) {
-        nameEl.textContent = musicList[currentMusicIndex].name;
-    } else {
-        nameEl.textContent = '暂无音乐';
-    }
-}
-
-function toggleMusic() {
-    if (musicList.length === 0) {
-        alert('请先添加音乐！');
-        return;
-    }
-    if (isPlaying) {
-        bgMusic.pause();
-        document.getElementById('musicBtn').textContent = '▶';
-        isPlaying = false;
-    } else {
-        playMusic(currentMusicIndex);
-    }
-}
-
-function playMusic(index) {
-    if (index >= musicList.length) index = 0; // 播放完循环
-    currentMusicIndex = index;
-    bgMusic.src = musicList[currentMusicIndex].url;
-    bgMusic.play();
-    document.getElementById('musicBtn').textContent = '⏸';
-    isPlaying = true;
-    updateMusicDisplay();
-}
-
-// 监听歌曲结束 → 播放下一首 → 最后一首循环第一首
-bgMusic.addEventListener('ended', function() {
-    currentMusicIndex++;
-    if (currentMusicIndex >= musicList.length) {
-        currentMusicIndex = 0;
-    }
-    playMusic(currentMusicIndex);
-});
-
-// ===== 后续添加5首歌在这里示范 =====
-// setMusicList([
-//     {name: "歌曲1", url: "你的链接1.mp3"},
-//     {name: "歌曲2", url: "你的链接2.mp3"},
-//     {name: "歌曲3", url: "你的链接3.mp3"},
-//     {name: "歌曲4", url: "你的链接4.mp3"},
-//     {name: "歌曲5", url: "你的链接5.mp3"}
-// ]);
-</script>
-
-</body>
-</html>
-
-
-';
-L K,DMMMMM878888888888888888888
- ；
+        .music-player-bar .time-info {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        .progress-bar {
+            width: 100px;
+            height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+        .progress-fill
