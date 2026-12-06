@@ -245,8 +245,25 @@ function closeAdminSidebar() {
     document.getElementById('adminOverlay').style.display = 'none';
 }
 
+function goBack() {
+    document.querySelectorAll('.inner-page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-cover').style.display = 'flex';
+}
+
 document.addEventListener('DOMContentLoaded', function() {
-    // 管理员按钮点击
+    // ===== 电脑版、手机版按钮 —— 最优先绑定 =====
+    document.getElementById('btn-computer').onclick = function() {
+        console.log('进入电脑版'); // 调试用
+        document.getElementById('page-cover').style.display = 'none';
+        document.getElementById('page-computer').classList.add('active');
+    };
+    document.getElementById('btn-phone').onclick = function() {
+        console.log('进入手机版'); // 调试用
+        document.getElementById('page-cover').style.display = 'none';
+        document.getElementById('page-phone').classList.add('active');
+    };
+
+    // 管理员按钮
     document.getElementById('admin-toggle-btn').onclick = function() {
         if (!isAdmin) {
             document.getElementById('adminBox').classList.toggle('show');
@@ -258,7 +275,8 @@ document.addEventListener('DOMContentLoaded', function() {
     // 关闭菜单
     document.getElementById('closeAdminSidebar').onclick = closeAdminSidebar;
     document.getElementById('adminOverlay').onclick = closeAdminSidebar;
-        // ✅ 左侧菜单项跳转
+
+    // 左侧菜单项跳转
     document.querySelectorAll('#adminSidebar .admin-menu-item').forEach(item => {
         item.onclick = function() {
             const page = this.getAttribute('data-page');
@@ -286,19 +304,11 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     };
 
-    // 页面按钮
-        // ✅ 直接进入页面
-    document.getElementById('btn-computer').onclick = function() {
-        document.getElementById('page-cover').style.display = 'none';
-        document.getElementById('page-computer').classList.add('active');
-    };
-    document.getElementById('btn-phone').onclick = function() {
-        document.getElementById('page-cover').style.display = 'none';
-        document.getElementById('page-phone').classList.add('active');
-    };
+    // 返回按钮
     document.getElementById('back-btn-c').onclick = goBack;
     document.getElementById('back-btn-p').onclick = goBack;
     
+    // 电脑版侧边栏切换
     document.querySelectorAll('#page-computer .sidebar-item[data-tab]').forEach(item => {
         item.onclick = function() {
             const name = this.getAttribute('data-tab');
@@ -308,6 +318,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('sec-'+name).classList.add('active');
         };
     });
+    // 手机版侧边栏切换
     document.querySelectorAll('#page-phone .sidebar-item[data-tabp]').forEach(item => {
         item.onclick = function() {
             const name = this.getAttribute('data-tabp');
@@ -317,6 +328,8 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('secp-'+name).classList.add('active');
         };
     });
+
+    // 绑定添加/删除事件
     document.getElementById('add-photo-btn').onclick = addPhoto;
     document.getElementById('add-video-btn').onclick = addVideo;
     document.getElementById('add-msg-btn').onclick = addMessage;
@@ -327,10 +340,6 @@ document.addEventListener('DOMContentLoaded', function() {
     audio.volume = 0.5;
 });
 
-function goBack() {
-    document.querySelectorAll('.inner-page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-cover').style.display = 'flex';
-}
 function addPhoto() {
     const url = document.getElementById('photoUrl').value.trim();
     if (!url) return alert('请输入图片链接');
