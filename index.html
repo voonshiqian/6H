@@ -52,19 +52,19 @@
         .del-btn:hover { background: #c62828; }
         
         /* 右侧弹出管理菜单 */
-        #adminSidebar {
-            position: fixed;
-            top: 0;
-            right: -300px;
-            width: 280px;
-            height: 100vh;
-            background: #fff;
-            box-shadow: -2px 0 8px rgba(0,0,0,0.15);
-            z-index: 100001;
-            transition: right 0.3s ease;
-            overflow-y: auto;
-        }
-        #adminSidebar.open { right: 0; }
+#adminSidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 260px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+    z-index: 100001;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+}
+#adminSidebar.open { left: 0; }
         .admin-sidebar-header {
             padding: 18px 20px;
             background: #00838f;
@@ -103,7 +103,7 @@
 </head>
 <body>
 
-<!-- 右侧弹出管理菜单 -->
+<!-- 左侧弹出管理菜单 -->
 <div id="adminOverlay"></div>
 <div id="adminSidebar">
     <div class="admin-sidebar-header">
@@ -111,10 +111,11 @@
         <button class="close-admin-sidebar" id="closeAdminSidebar">&times;</button>
     </div>
     <div class="admin-sidebar-body">
-        <div class="admin-menu-item">📷 照片管理</div>
-        <div class="admin-menu-item">🎬 视频管理</div>
-        <div class="admin-menu-item">💬 留言管理</div>
-        <div class="admin-menu-item">🎵 音乐管理</div>
+        <div class="admin-menu-item" data-page="photos">📷 照片管理</div>
+<div class="admin-menu-item" data-page="videos">🎬 视频管理</div>
+<div class="admin-menu-item" data-page="messages">💬 留言管理</div>
+<div class="admin-menu-item" data-page="music">🎵 音乐管理</div>
+
     </div>
 </div>
 
@@ -234,7 +235,7 @@ let currentMusicIndex = 0;
 let isPlaying = false;
 const audio = document.getElementById('audioPlayer');
 
-// 打开/关闭右侧菜单
+// 打开/关闭左侧菜单
 function openAdminSidebar() {
     document.getElementById('adminSidebar').classList.add('open');
     document.getElementById('adminOverlay').style.display = 'block';
@@ -257,6 +258,19 @@ document.addEventListener('DOMContentLoaded', function() {
     // 关闭菜单
     document.getElementById('closeAdminSidebar').onclick = closeAdminSidebar;
     document.getElementById('adminOverlay').onclick = closeAdminSidebar;
+        // ✅ 左侧菜单项跳转
+    document.querySelectorAll('#adminSidebar .admin-menu-item').forEach(item => {
+        item.onclick = function() {
+            const page = this.getAttribute('data-page');
+            closeAdminSidebar();
+            document.getElementById('page-cover').style.display = 'none';
+            document.getElementById('page-computer').classList.add('active');
+            document.querySelectorAll('#page-computer .sidebar-item').forEach(i => i.classList.remove('active'));
+            document.querySelectorAll('#page-computer .hidden-section').forEach(s => s.classList.remove('active'));
+            document.querySelector(`#page-computer .sidebar-item[data-tab="${page}"]`).classList.add('active');
+            document.getElementById('sec-' + page).classList.add('active');
+        };
+    });
 
     // 密码验证
     document.getElementById('admin-confirm-btn').onclick = function() {
@@ -273,13 +287,15 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     // 页面按钮
+        // ✅ 直接进入页面
     document.getElementById('btn-computer').onclick = function() {
-        alert('页面开发中...');
+        document.getElementById('page-cover').style.display = 'none';
+        document.getElementById('page-computer').classList.add('active');
     };
     document.getElementById('btn-phone').onclick = function() {
-        alert('页面开发中...');
+        document.getElementById('page-cover').style.display = 'none';
+        document.getElementById('page-phone').classList.add('active');
     };
-
     document.getElementById('back-btn-c').onclick = goBack;
     document.getElementById('back-btn-p').onclick = goBack;
     
