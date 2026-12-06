@@ -7,165 +7,36 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", sans-serif; }
         body { min-height: 100vh; }
-
-        #page-cover {
-            display: flex;
-            min-height: 100vh;
-            align-items: center;
-            padding: 20px;
-            position: relative;
-        }
-        .cover-left {
-            width: 33.333%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 10px;
-        }
-        .cover-left img {
-            width: 100%;
-            max-width: 350px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-        .cover-right {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 60px;
-        }
-        .device-btn {
-            width: 280px;
-            padding: 22px;
-            font-size: 24px;
-            text-align: center;
-            border: 2px solid #000;
-            border-radius: 10px;
-            background: #fff;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .device-btn:hover { background: #f0f0f0; }
-
-        .admin-top {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 99999;
-        }
-        .admin-btn {
-            background: #444;
-            color: #fff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-size: 15px;
-            cursor: pointer;
-        }
-        .admin-btn:hover { background: #333; }
-        .admin-box {
-            display: none;
-            position: absolute;
-            top: 45px;
-            right: 0;
-            background: #fff;
-            padding: 16px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            width: 200px;
-            z-index: 100000;
-        }
+        #page-cover { display: flex; min-height: 100vh; align-items: center; padding: 20px; position: relative; }
+        .cover-left { width: 33.333%; display: flex; justify-content: center; align-items: center; padding: 10px; }
+        .cover-left img { width: 100%; max-width: 350px; border-radius: 8px; }
+        .cover-right { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 60px; }
+        .device-btn { width: 280px; padding: 22px; font-size: 24px; border: 2px solid #000; border-radius: 10px; background: #fff; cursor: pointer; }
+        .admin-top { position: fixed; top: 20px; right: 20px; z-index: 99999; }
+        .admin-btn { background: #444; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 15px; cursor: pointer; }
+        .admin-box { display: none; position: absolute; top: 45px; right: 0; background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 200px; z-index: 100000; }
         .admin-box.show { display: block; }
-        .admin-box input {
-            width: 100%;
-            padding: 8px;
-            margin: 8px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-        .admin-box button {
-            padding: 6px 12px;
-            background: #00838f;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            width: 100%;
-        }
-
+        .admin-box input { width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; }
+        .admin-box button { padding: 6px 12px; background: #00838f; color: #fff; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
         .inner-page { display: none; min-height: 100vh; }
         .inner-page.active { display: flex; }
-        .sidebar {
-            width: 240px;
-            background: #f5f5f5;
-            padding: 30px 20px;
-            min-height: 100vh;
-        }
+        .sidebar { width: 240px; background: #f5f5f5; padding: 30px 20px; min-height: 100vh; }
         .sidebar h2 { font-size: 19px; margin-bottom: 30px; color: #333; }
-        .sidebar-item {
-            padding: 13px 12px;
-            margin-bottom: 8px;
-            font-size: 16px;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-        .sidebar-item:hover, .sidebar-item.active {
-            background: #00838f;
-            color: #fff;
-        }
+        .sidebar-item { padding: 13px 12px; margin-bottom: 8px; font-size: 16px; cursor: pointer; border-radius: 5px; }
+        .sidebar-item:hover, .sidebar-item.active { background: #00838f; color: #fff; }
         .back-btn { margin-top: 40px; background: #ddd; }
-
         .main-area { flex: 1; padding: 30px; }
         .section-title { font-size: 22px; margin-bottom: 20px; color: #00838f; }
-        .add-form {
-            background: #f9f9f9;
-            padding: 18px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-        }
-        .add-form input {
-            padding: 8px;
-            margin: 5px 5px 5px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            width: 280px;
-        }
-        .add-btn {
-            padding: 7px 14px;
-            background: #00838f;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #fff;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-        }
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-        }
+        .add-form { background: #f9f9f9; padding: 18px; border-radius: 8px; margin-bottom: 25px; }
+        .add-form input { padding: 8px; margin: 5px 5px 5px 0; border: 1px solid #ccc; border-radius: 4px; width: 280px; }
+        .add-btn { padding: 7px 14px; background: #00838f; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #eee; }
         th { background: #e0f2f1; color: #006064; font-weight: bold; }
         .del-yes { color: #4caf50; cursor: pointer; margin-right: 8px; }
         .del-no { color: #e57373; }
         .photo-preview { max-width: 100px; max-height: 60px; object-fit: cover; border-radius: 4px; }
-        .music-bar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 20px;
-            padding: 10px 15px;
-            background: #e0f2f1;
-            border-radius: 6px;
-        }
+        .music-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding: 10px 15px; background: #e0f2f1; border-radius: 6px; }
         .volume-slider { width: 100px; }
         .hidden-section { display: none; }
         .hidden-section.active { display: block; }
@@ -175,19 +46,17 @@
 
 <div id="page-cover">
     <div class="cover-left">
-        <!-- ⚠️ 先用在线链接，上传海报后改成 poster.jpg -->
-        <img src="poster.png" alt="毕业典礼海报" id="poster-img">
+        <img src="poster.png" alt="毕业典礼海报">
     </div>
     <div class="cover-right">
-       <button class="device-btn" id="btn-computer">电脑版 Computer</button>
-       <button class="device-btn" id="btn-phone">手机版 Phone</button>
-   
+        <button class="device-btn" id="btn-computer">电脑版 Computer</button>
+        <button class="device-btn" id="btn-phone">手机版 Phone</button>
     </div>
     <div class="admin-top">
         <button class="admin-btn" id="admin-toggle-btn">🔒 管理员</button>
         <div class="admin-box" id="adminBox">
             <p>输入管理员密钥</p>
-            <input type="password" id="adminKeyInput" placeholder="">
+            <input type="password" id="adminKeyInput">
             <button id="admin-confirm-btn">确认</button>
         </div>
     </div>
@@ -277,7 +146,7 @@
     </div>
 </div>
 
-<audio id="audioPlayer" loop>
+<audio id="audioPlayer">
 
 <script>
 const ADMIN_KEY = 'VSQian6H';
@@ -291,11 +160,10 @@ let isPlaying = false;
 const audio = document.getElementById('audioPlayer');
 
 document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('admin-toggle-btn').addEventListener('click', function() {
+    document.getElementById('admin-toggle-btn').onclick = function() {
         document.getElementById('adminBox').classList.toggle('show');
-    });
-
-    document.getElementById('admin-confirm-btn').addEventListener('click', function() {
+    };
+    document.getElementById('admin-confirm-btn').onclick = function() {
         const input = document.getElementById('adminKeyInput').value;
         if (input === ADMIN_KEY) {
             isAdmin = true;
@@ -304,51 +172,45 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             alert('❌ 密钥错误');
         }
-    });
-
-    document.getElementById('btn-computer').addEventListener('click', function() {
+    };
+    document.getElementById('btn-computer').onclick = function() {
         if (!isAdmin) return alert('⚠️ 先点右上角管理员输入密钥');
         document.getElementById('page-cover').style.display = 'none';
         document.getElementById('page-computer').classList.add('active');
         renderAll();
-    });
-
-    document.getElementById('btn-phone').addEventListener('click', function() {
+    };
+    document.getElementById('btn-phone').onclick = function() {
         document.getElementById('page-cover').style.display = 'none';
         document.getElementById('page-phone').classList.add('active');
         renderAll();
-    });
-
-    document.getElementById('back-btn-c').addEventListener('click', goBack);
-    document.getElementById('back-btn-p').addEventListener('click', goBack);
-
+    };
+    document.getElementById('back-btn-c').onclick = goBack;
+    document.getElementById('back-btn-p').onclick = goBack;
     document.querySelectorAll('#page-computer .sidebar-item[data-tab]').forEach(item => {
-        item.addEventListener('click', function() {
+        item.onclick = function() {
             const name = this.getAttribute('data-tab');
             document.querySelectorAll('#page-computer .sidebar-item').forEach(i => i.classList.remove('active'));
             document.querySelectorAll('#page-computer .hidden-section').forEach(s => s.classList.remove('active'));
             this.classList.add('active');
-            document.getElementById('sec-' + name).classList.add('active');
-        });
+            document.getElementById('sec-'+name).classList.add('active');
+        };
     });
-
     document.querySelectorAll('#page-phone .sidebar-item[data-tabp]').forEach(item => {
-        item.addEventListener('click', function() {
+        item.onclick = function() {
             const name = this.getAttribute('data-tabp');
             document.querySelectorAll('#page-phone .sidebar-item').forEach(i => i.classList.remove('active'));
             document.querySelectorAll('#page-phone .hidden-section').forEach(s => s.classList.remove('active'));
             this.classList.add('active');
-            document.getElementById('secp-' + name).classList.add('active');
-        });
+            document.getElementById('secp-'+name).classList.add('active');
+        };
     });
-
-    document.getElementById('add-photo-btn').addEventListener('click', addPhoto);
-    document.getElementById('add-video-btn').addEventListener('click', addVideo);
-    document.getElementById('add-msg-btn').addEventListener('click', addMessage);
-    document.getElementById('add-msgp-btn').addEventListener('click', addMessageP);
-    document.getElementById('add-music-btn').addEventListener('click', addMusic);
-    document.getElementById('play-btn').addEventListener('click', togglePlay);
-    document.getElementById('volumeSlider').addEventListener('input', function() { audio.volume = this.value / 100; });
+    document.getElementById('add-photo-btn').onclick = addPhoto;
+    document.getElementById('add-video-btn').onclick = addVideo;
+    document.getElementById('add-msg-btn').onclick = addMessage;
+    document.getElementById('add-msgp-btn').onclick = addMessageP;
+    document.getElementById('add-music-btn').onclick = addMusic;
+    document.getElementById('play-btn').onclick = togglePlay;
+    document.getElementById('volumeSlider').oninput = function() { audio.volume = this.value/100; };
     audio.volume = 0.5;
 });
 
@@ -356,66 +218,41 @@ function goBack() {
     document.querySelectorAll('.inner-page').forEach(p => p.classList.remove('active'));
     document.getElementById('page-cover').style.display = 'flex';
 }
-
 function addPhoto() {
     const url = document.getElementById('photoUrl').value.trim();
     if (!url) return alert('请输入图片链接');
-    photos.push({ id: Date.now(), url });
+    photos.push({id:Date.now(), url});
     document.getElementById('photoUrl').value = '';
     renderPhotos();
 }
-function confirmDeletePhoto(id) {
-    if (confirm('确定删除？')) {
-        photos = photos.filter(p => p.id !== id);
-        renderPhotos();
-    }
-}
+window.confirmDeletePhoto = function(id) {
+    if (confirm('确定删除？')) { photos = photos.filter(p=>p.id!==id); renderPhotos(); }
+};
 function renderPhotos() {
-    const compBody = document.getElementById('photos-body');
-    const phoneList = document.getElementById('p-photos-list');
-    compBody.innerHTML = photos.map(p => `
-        <tr><td><img src="${p.url}" class="photo-preview" alt="照片"></td>
-        <td><span class="del-yes" onclick="confirmDeletePhoto(${p.id})">Yes</span><span class="del-no">No</span></td></tr>
-    `).join('');
-    phoneList.innerHTML = photos.map(p => `<div><img src="${p.url}" style="width:100%; border-radius:6px;"></div>`).join('');
+    document.getElementById('photos-body').innerHTML = photos.map(p=>`<tr><td><img src="${p.url}" class="photo-preview"></td><td><span class="del-yes" onclick="confirmDeletePhoto(${p.id})">Yes</span><span class="del-no">No</span></td></tr>`).join('');
+    document.getElementById('p-photos-list').innerHTML = photos.map(p=>`<div><img src="${p.url}" style="width:100%;border-radius:6px;"></div>`).join('');
 }
-
 function addVideo() {
     const name = document.getElementById('videoName').value.trim();
     const url = document.getElementById('videoUrl').value.trim();
-    if (!name || !url) return alert('请填写完整信息');
-    videos.push({ id: Date.now(), name, url });
+    if (!name||!url) return alert('请填写完整信息');
+    videos.push({id:Date.now(), name, url});
     document.getElementById('videoName').value = '';
     document.getElementById('videoUrl').value = '';
     renderVideos();
 }
-function confirmDeleteVideo(id) {
-    if (confirm('确定删除？')) {
-        videos = videos.filter(v => v.id !== id);
-        renderVideos();
-    }
-}
+window.confirmDeleteVideo = function(id) {
+    if (confirm('确定删除？')) { videos = videos.filter(v=>v.id!==id); renderVideos(); }
+};
 function renderVideos() {
- {
-    const compBody = document.getElementById('videos-body');
-    const phoneList = document.getElementById('p-videos-list');
-    compBody.innerHTML = videos.map(v => `
-        <tr><td>${v.name}</td>
-        <td><span class="del-yes" onclick="confirmDeleteVideo(${v.id})">Yes</span><span class="del-no">No</span></td></tr>
-    `).join('');
-    phoneList.innerHTML = videos.map(v => `
-        <div style="background:#fff; padding:12px; border-radius:6px; margin-bottom:10px;">
-            <p><strong>${v.name}</strong></p>
-            <video src="${v.url}" controls style="width:100%; max-width:400px; margin-top:8px;"></video>
-        </div>
-    `).join('');
+    document.getElementById('videos-body').innerHTML = videos.map(v=>`<tr><td>${v.name}</td><td><span class="del-yes" onclick="confirmDeleteVideo(${v.id})">Yes</span><span class="del-no">No</span></td></tr>`).join('');
+    document.getElementById('p-videos-list').innerHTML = videos.map(v=>`<div style="background:#fff;padding:12px;border-radius:6px;margin-bottom:10px;"><p><strong>${v.name}</strong></p><video src="${v.url}" controls style="width:100%;max-width:400px;margin-top:8px;"></video></div>`).join('');
 }
-
 function addMessage() {
     const name = document.getElementById('msgName').value.trim();
     const text = document.getElementById('msgText').value.trim();
-    if (!name || !text) return alert('请填写完整信息');
-    messages.push({ id: Date.now(), name, text });
+    if (!name||!text) return alert('请填写完整信息');
+    messages.push({id:Date.now(), name, text});
     document.getElementById('msgName').value = '';
     document.getElementById('msgText').value = '';
     renderMessages();
@@ -423,74 +260,55 @@ function addMessage() {
 function addMessageP() {
     const name = document.getElementById('msgNameP').value.trim();
     const text = document.getElementById('msgTextP').value.trim();
-    if (!name || !text) return alert('请填写完整信息');
-    messages.push({ id: Date.now(), name, text });
+    if (!name||!text) return alert('请填写完整信息');
+    messages.push({id:Date.now(), name, text});
     document.getElementById('msgNameP').value = '';
     document.getElementById('msgTextP').value = '';
     renderMessages();
 }
-function confirmDeleteMsg(id) {
-    if (confirm('确定删除这条留言？')) {
-        messages = messages.filter(m => m.id !== id);
-        renderMessages();
-    }
-}
+window.confirmDeleteMsg = function(id) {
+    if (confirm('确定删除这条留言？')) { messages = messages.filter(m=>m.id!==id); renderMessages(); }
+};
 function renderMessages() {
-    const compBody = document.getElementById('msgs-body');
-    const phoneList = document.getElementById('p-msgs-list');
-    compBody.innerHTML = messages.map(m => `
-        <tr><td><strong>${m.name}：</strong>${m.text}</td>
-        <td><span class="del-yes" onclick="confirmDeleteMsg(${m.id})">Yes</span><span class="del-no">No</span></td></tr>
-    `).join('');
-    phoneList.innerHTML = messages.map(m => `
-        <div style="background:#fff; padding:12px; border-radius:6px; margin-bottom:10px; border-left:3px solid #00838f;">
-            <strong>${m.name}</strong>
-            <p style="margin-top:5px;">${m.text}</p>
-        </div>
-    `).join('');
+    document.getElementById('msgs-body').innerHTML = messages.map(m=>`<tr><td><strong>${m.name}：</strong>${m.text}</td><td><span class="del-yes" onclick="confirmDeleteMsg(${m.id})">Yes</span><span class="del-no">No</span></td></tr>`).join('');
+    document.getElementById('p-msgs-list').innerHTML = messages.map(m=>`<div style="background:#fff;padding:12px;border-radius:6px;margin-bottom:10px;border-left:3px solid #00838f;"><strong>${m.name}</strong><p style="margin-top:5px;">${m.text}</p></div>`).join('');
 }
-
 function addMusic() {
     const name = document.getElementById('musicName').value.trim();
     const url = document.getElementById('musicUrl').value.trim();
-    if (!name || !url) return alert('请填写完整信息');
-    musicList.push({ id: Date.now(), name, url });
+    if (!name||!url) return alert('请填写完整信息');
+    musicList.push({id:Date.now(), name
+, url});
     document.getElementById('musicName').value = '';
     document.getElementById('musicUrl').value = '';
     renderMusic();
 }
-function confirmDeleteMusic(id) {
+window.confirmDeleteMusic = function(id) {
     if (confirm('确定删除？')) {
-        musicList = musicList.filter(m => m.id !== id);
+        musicList = musicList.filter(m=>m.id!==id);
         if (currentMusicIndex >= musicList.length) currentMusicIndex = 0;
         renderMusic();
     }
-}
+};
 function renderMusic() {
-    const musicBody = document.getElementById('music-body');
-    musicBody.innerHTML = musicList.map(m => `
-        <tr><td>${m.name}</td>
-        <td><span class="del-yes" onclick="confirmDeleteMusic(${m.id})">Yes</span><span class="del-no">No</span></td></tr>
-    `).join('');
+    document.getElementById('music-body').innerHTML = musicList.map(m=>`<tr><td>${m.name}</td><td><span class="del-yes" onclick="confirmDeleteMusic(${m.id})">Yes</span><span class="del-no">No</span></td></tr>`).join('');
 }
-
 function togglePlay() {
     if (musicList.length === 0) return alert('请先添加音乐');
-    const playBtn = document.getElementById('play-btn');
+    const btn = document.getElementById('play-btn');
     if (!isPlaying) {
         audio.src = musicList[currentMusicIndex].url;
         audio.play();
         isPlaying = true;
-        playBtn.textContent = '暂停';
+        btn.textContent = '暂停';
         document.getElementById('currentSong').textContent = musicList[currentMusicIndex].name;
     } else {
         audio.pause();
         isPlaying = false;
-        playBtn.textContent = '播放';
+        btn.textContent = '播放';
         document.getElementById('currentSong').textContent = '已暂停';
     }
 }
-
 audio.addEventListener('ended', () => {
     currentMusicIndex = (currentMusicIndex + 1) % musicList.length;
     if (musicList.length > 0 && isPlaying) {
@@ -499,7 +317,6 @@ audio.addEventListener('ended', () => {
         document.getElementById('currentSong').textContent = musicList[currentMusicIndex].name;
     }
 });
-
 function renderAll() {
     renderPhotos();
     renderVideos();
