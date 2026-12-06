@@ -5,6 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>沐恩成长 筑梦未来</title>
     <style>
+        /* ==== 左侧管理菜单 - 默认隐藏 ==== */
+#adminSidebar {
+    position: fixed;
+    top: 0;
+    left: -300px; /* 默认在屏幕外隐藏 */
+    width: 260px;
+    height: 100vh;
+    background: #fff;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+    z-index: 100001;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+}
+#adminSidebar.open { left: 0; } /* 只有加了.open才滑出来 */
+#adminOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 100000;
+    display: none; /* 默认隐藏遮罩 */
+}
        /* ==== 管理员按钮 - 右下角 ==== */
 .admin-top {
     position: fixed;
@@ -217,7 +238,11 @@ function goBack() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    // 页面按钮暂时显示开发中
+    // 页面加载时确保菜单关闭
+    document.getElementById('adminSidebar').classList.remove('open');
+    document.getElementById('adminOverlay').style.display = 'none';
+    
+    // 页面按钮
     document.getElementById('btn-computer').onclick = function() {
         alert('页面开发中...');
     };
@@ -305,7 +330,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('volume-percent').textContent = '50%';
     document.getElementById('float-volume-percent').textContent = '50%';
 
-    // 播放控制 — 右上角悬浮条 + 音乐管理页同步
+    // 播放控制
     const updatePlayUI = function() {
         const name = musicList.length > 0 ? musicList[currentMusicIndex].name : '未播放';
         document.getElementById('float-song-name').textContent = name;
@@ -329,7 +354,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ===== 功能函数 =====
-
 function addPhoto() {
     const name = document.getElementById('photoName').value.trim();
     const fileInput = document.getElementById('photoFile');
@@ -348,7 +372,7 @@ window.confirmDeletePhoto = function(id) {
     if (confirm('确定删除？')) { photos = photos.filter(p=>p.id!==id); renderPhotos(); }
 };
 function renderPhotos() {
-    document.getElementById('photos-body').innerHTML = photos.map(p=>`<tr><td><strong>${p.name}</strong><br><img src="${p.url}" class="photo-preview"></td><td><button class="del-btn" onclick="confirmDeletePhoto(${p.id})">删除</button></td></tr>`).join('');
+    document.getElementById('photos-body').innerHTML = photos.map(p=>`<tr><td><strong>${p.name}</strong><br><img src="${p.url}" style="max-width:100px;height:auto;"></td><td><button class="del-btn" onclick="confirmDeletePhoto(${p.id})">删除</button></td></tr>`).join('');
     document.getElementById('p-photos-list').innerHTML = photos.map(p=>`<div><p style="text-align:center;margin-bottom:5px;">${p.name}</p><img src="${p.url}" style="width:100%;border-radius:6px;"></div>`).join('');
 }
 
@@ -411,7 +435,6 @@ function addMusic() {
         document.getElementById('musicName').value = '';
         fileInput.value = '';
         renderMusic();
-        // 自动播放第一首
         if (musicList.length === 1 && !isPlaying) {
             currentMusicIndex = 0;
             audio.src = musicList[0].url;
