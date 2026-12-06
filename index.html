@@ -8,40 +8,30 @@
         * {margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif;}
         body {height: 100vh;}
 
-        /* 首页布局 - 保持原样 */
+        /* 首页布局 */
         #home-page {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    height: 100vh;
-    padding: 30px 40px;
-    padding-top: 40px;
-    gap: 60px;
-}
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px 40px;
+            gap: 60px;
+        }
         .photo-area {
-    width: 33.33%;
-    height: 85vh;
-    min-height: 600px;
-    background: #e9e9e9;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    border-radius: 8px;
-    overflow: visible;
-}
-.photo-area img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    display: block;
-}
-        overflow: hidden;
+            width: 33.33%;
+            height: 85vh;
+            background: #e9e9e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            overflow: hidden;
         }
         .photo-area img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
         .btns-area {
             display: flex;
             flex-direction: column;
@@ -57,7 +47,7 @@
             cursor: pointer;
         }
 
-        /* 右上角音乐控制 - 保持原样 */
+        /* 右上角音乐控制 */
         #music-control {
             position: fixed;
             top: 15px;
@@ -92,7 +82,7 @@
         #volume-bar {flex: 1; height: 5px; -webkit-appearance: none; background: #ddd; border-radius: 2px;}
         #volume-bar::-webkit-slider-thumb {-webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #00838f;}
 
-        /* 右下角管理员入口 - 保持原样 */
+        /* 右下角管理员入口 */
         #admin-btn-wrap {
             position: fixed;
             bottom: 20px;
@@ -138,7 +128,7 @@
             font-size: 14px;
         }
 
-        /* ========== 管理面板 - 只美化这里 ========== */
+        /* ========== 管理面板 - 宽松舒服版 ✨ ========== */
         #admin-panel {
             position: fixed;
             top: 0;
@@ -151,44 +141,45 @@
             overflow-y: auto;
         }
         #admin-panel.show {display: block;}
+
         .panel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 28px;
+            padding: 24px 32px;
             background: linear-gradient(135deg, #00838f, #00aab8);
             color: #fff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 12px rgba(0,131,143,0.15);
         }
-        .panel-header h2 {font-size: 22px; letter-spacing: 0.5px;}
+        .panel-header h2 {font-size: 24px; letter-spacing: 0.5px;}
         .close-panel {
             background: rgba(255,255,255,0.2);
             border: none;
-            font-size: 28px;
+            font-size: 30px;
             color: #fff;
             cursor: pointer;
-            width: 40px;
-            height: 40px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s;
+            transition: all 0.2s;
         }
-        .close-panel:hover {background: rgba(255,255,255,0.35);}
+        .close-panel:hover {background: rgba(255,255,255,0.4); transform: rotate(90deg);}
 
         .tabs {
             display: flex;
             background: #fff;
-            padding: 0 24px;
+            padding: 0 30px;
             border-bottom: 2px solid #e2e8f0;
             flex-wrap: wrap;
         }
         .tab {
-            padding: 16px 28px;
+            padding: 18px 32px;
             cursor: pointer;
             border-bottom: 3px solid transparent;
-            font-size: 16px;
+            font-size: 17px;
             color: #64748b;
             font-weight: 500;
             transition: all 0.25s ease;
@@ -202,68 +193,72 @@
         }
 
         .tab-content {
-            padding: 30px;
+            padding: 40px 35px;
             display: none;
-            max-width: 1000px;
+            max-width: 1100px;
             margin: 0 auto;
         }
-        .tab-content.active {display: block; animation: fadeIn 0.3s ease;}
-        @keyframes fadeIn {from {opacity: 0; transform: translateY(8px);} to {opacity: 1; transform: translateY(0);}}
+        .tab-content.active {display: block; animation: fadeIn 0.35s ease;}
+        @keyframes fadeIn {from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);}}
 
         .tab-content h3 {
-            font-size: 20px;
+            font-size: 22px;
             color: #1e293b;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
         .add-form {
             background: #ffffff;
-            padding: 24px;
-            border-radius: 12px;
-            margin-bottom: 24px;
+            padding: 28px 30px;
+            border-radius: 16px;
+            margin-bottom: 28px;
             display: flex;
-            gap: 14px;
+            gap: 18px;
             flex-wrap: wrap;
             align-items: center;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
             border: 1px solid #e2e8f0;
         }
         .add-form input {
-            padding: 10px 14px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            transition: border-color 0.2s;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.25s, box-shadow 0.25s;
         }
-        .add-form input:focus {outline: none; border-color: #00838f;}
+        .add-form input:focus {
+            outline: none;
+            border-color: #00838f;
+            box-shadow: 0 0 0 4px rgba(0,131,143,0.1);
+        }
         .add-btn {
-            padding: 10px 22px;
+            padding: 12px 28px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             background: linear-gradient(135deg, #00838f, #00aab8);
             color: #fff;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 15px;
             font-weight: 500;
-            box-shadow: 0 3px 8px rgba(0,131,143,0.25);
-            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,131,143,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .add-btn:hover {transform: translateY(-1px);}
+        .add-btn:hover {transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,131,143,0.35);}
 
         table {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
             background: #fff;
-            border-radius: 12px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
         }
         th, td {
-            padding: 14px 18px;
+            padding: 16px 20px;
             text-align: left;
             border-bottom: 1px solid #f1f5f9;
             font-size: 15px;
@@ -272,20 +267,21 @@
             background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
             color: #475569;
             font-weight: 600;
+            font-size: 16px;
         }
         tr:last-child td {border-bottom: none;}
         tr:hover td {background: #f8fafc;}
 
         .del-btn {
-            padding: 6px 14px;
+            padding: 8px 16px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             background: linear-gradient(135deg, #ef4444, #dc2626);
             color: #fff;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 500;
-            box-shadow: 0 2px 6px rgba(239,68,68,0.25);
+            box-shadow: 0 3px 8px rgba(239,68,68,0.25);
             transition: transform 0.2s;
         }
         .del-btn:hover {transform: scale(1.05);}
@@ -293,7 +289,7 @@
 </head>
 <body>
 
-<!-- 右上角音乐控制 - 原样不动 -->
+<!-- 右上角音乐控制 -->
 <div id="music-control">
     <div class="music-top">
         <button id="music-btn">播放</button>
@@ -310,7 +306,7 @@
     </div>
 </div>
 
-<!-- 首页 - 原样不动 -->
+<!-- 首页 -->
 <div id="home-page">
     <div class="photo-area">
         <img src="poster.png" alt="封面照片">
@@ -321,7 +317,7 @@
     </div>
 </div>
 
-<!-- 右下角管理员入口 - 原样不动 -->
+<!-- 右下角管理员入口 -->
 <div id="admin-btn-wrap">
     <button id="admin-btn">管理员</button>
     <div id="admin-login-box">
@@ -331,164 +327,18 @@
     </div>
 </div>
 
-/* ========== 管理面板 - 宽松舒服版 ✨ ========== */
-#admin-panel {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: #f8fafc;
-    z-index: 200;
-    display: none;
-    overflow-y: auto;
-}
-#admin-panel.show {display: block;}
-
-.panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 24px 32px;
-    background: linear-gradient(135deg, #00838f, #00aab8);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(0,131,143,0.15);
-}
-.panel-header h2 {font-size: 24px; letter-spacing: 0.5px;}
-.close-panel {
-    background: rgba(255,255,255,0.2);
-    border: none;
-    font-size: 30px;
-    color: #fff;
-    cursor: pointer;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-}
-.close-panel:hover {background: rgba(255,255,255,0.4); transform: rotate(90deg);}
-
-.tabs {
-    display: flex;
-    background: #fff;
-    padding: 0 30px;
-    border-bottom: 2px solid #e2e8f0;
-    flex-wrap: wrap;
-}
-.tab {
-    padding: 18px 32px;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    font-size: 17px;
-    color: #64748b;
-    font-weight: 500;
-    transition: all 0.25s ease;
-}
-.tab:hover {color: #00838f; background: #f0f9fa;}
-.tab.active {
-    border-bottom-color: #00838f;
-    color: #00838f;
-    font-weight: bold;
-    background: linear-gradient(to bottom, #f0f9fa, #fff);
-}
-
-.tab-content {
-    padding: 40px 35px;
-    display: none;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-.tab-content.active {display: block; animation: fadeIn 0.35s ease;}
-@keyframes fadeIn {from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);}}
-
-.tab-content h3 {
-    font-size: 22px;
-    color: #1e293b;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.add-form {
-    background: #ffffff;
-    padding: 28px 30px;
-    border-radius: 16px;
-    margin-bottom: 28px;
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    align-items: center;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-    border: 1px solid #e2e8f0;
-}
-.add-form input {
-    padding: 12px 16px;
-    border: 2px solid #e2e8f0;
-    border-radius: 10px;
-    font-size: 15px;
-    transition: border-color 0.25s, box-shadow 0.25s;
-}
-.add-form input:focus {
-    outline: none;
-    border-color: #00838f;
-    box-shadow: 0 0 0 4px rgba(0,131,143,0.1);
-}
-.add-btn {
-    padding: 12px 28px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #00838f, #00aab8);
-    color: #fff;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: 500;
-    box-shadow: 0 4px 10px rgba(0,131,143,0.3);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-.add-btn:hover {transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,131,143,0.35);}
-
-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    background: #fff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-}
-th, td {
-    padding: 16px 20px;
-    text-align: left;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 15px;
-}
-th {
-    background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
-    color: #475569;
-    font-weight: 600;
-    font-size: 16px;
-}
-tr:last-child td {border-bottom: none;}
-tr:hover td {background: #f8fafc;}
-
-.del-btn {
-    padding: 8px 16px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #ef4444, #dc2626);
-    color: #fff;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    box-shadow: 0 3px 8px rgba(239,68,68,0.25);
-    transition: transform 0.2s;
-}
-.del-btn:hover {transform: scale(1.05);}
-
+<!-- 管理面板 -->
+<div id="admin-panel">
+    <div class="panel-header">
+        <h2>🎛️ 管理中心</h2>
+        <button class="close-panel" id="close-panel">&times;</button>
+    </div>
+    <div class="tabs">
+        <div class="tab active" data-tab="photos">🖼️ 照片</div>
+        <div class="tab" data-tab="videos">🎬 视频</div>
+        <div class="tab" data-tab="messages">💬 留言</div>
+        <div class="tab" data-tab="music">🎵 音乐</div>
+    </div>
 
     <!-- 🖼️ 照片 -->
     <div class="tab-content active" id="tab-photos">
@@ -732,4 +582,3 @@ function formatTime(seconds) {
 
 </body>
 </html>
-       
