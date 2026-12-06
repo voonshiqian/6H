@@ -12,11 +12,20 @@
         .cover-left img { width: 100%; max-width: 350px; border-radius: 8px; }
         .cover-right { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 60px; }
         .device-btn { width: 280px; padding: 22px; font-size: 24px; border: 2px solid #000; border-radius: 10px; background: #fff; cursor: pointer; }
-        .admin-top {
-    position: fixed;
-    bottom: 20px;   /* 把 top:20px 改成 bottom:20px */
-    right: 20px;
-    z-index: 999999;  /* 数字改大一点，避免被盖住 */
+        .admin-box {
+    display: none;  /* ← 这行必须有！默认隐藏 */
+    position: absolute;
+    bottom: 45px;
+    right: 0;
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    width: 200px;
+    z-index: 1000000;
+}
+.admin-box.show {
+    display: block;  /* ← 只有加了.show才显示 */
 }
         .admin-btn { background: #444; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 15px; cursor: pointer; }
         .admin-box {
