@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+、<!DOCTYPE html>
 <html lang="zh">
 <head>
     <meta charset="UTF-8">
@@ -404,7 +404,7 @@ document.addEventListener('DOMContentLoaded', function() {
             closeAdminSidebar();
             document.getElementById('page-cover').style.display = 'none';
             document.getElementById('page-computer').classList.add('active');
-            document.querySelectorAll('#page-computer .sidebar-item').forEach(i => i.classList.remove('active'));
+            document.querySelector(`#page-computer .sidebar-item[data-tab="${page}"]`).classList.add('active');
             document.querySelectorAll('#page-computer .hidden-section').forEach(s => s.classList.remove('active'));
             document.querySelector(`#page-computer .sidebar-item
 "]`).classList.add('active');
