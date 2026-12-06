@@ -354,6 +354,7 @@
             transition: transform 0.2s;
         }
         .del-btn:hover {transform: scale(1.05);}
+        .page-btn .en {display: block; font-size: 14px; opacity: 0.9; margin-top: 4px;}
     </style>
 </head>
 <body>
@@ -381,8 +382,14 @@
         <img src="poster.png" alt="封面照片">
     </div>
     <div class="btns-area">
-        <button class="page-btn" id="btn-computer">电脑版</button>
-        <button class="page-btn" id="btn-phone">手机版</button>
+        <button class="page-btn" id="btn-computer">
+            电脑版<br>
+            <span class="en">Desktop Version</span>
+        </button>
+        <button class="page-btn" id="btn-phone">
+            手机版<br>
+            <span class="en">Mobile Version</span>
+        </button>
     </div>
 </div>
 
