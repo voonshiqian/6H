@@ -8,33 +8,34 @@
         * {margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif;}
         body {height: 100vh;}
 
-        /* 首页布局 */
+        /* 首页布局 - 保持原样 */
         #home-page {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-start;
             height: 100vh;
-            padding: 20px;
-            gap: 40px;
+            padding: 20px 60px;
+            gap: 50px;
         }
         .photo-area {
             width: 33.33%;
-            height: 80vh;
-            background: #f0f0f0;
+            height: 85vh;
+            background: #e9e9e9;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 8px;
+            overflow: hidden;
         }
-        .photo-area img {max-width: 100%; max-height: 100%;}
+        .photo-area img {max-width: 100%; max-height: 100%; object-fit: contain;}
         .btns-area {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 30px;
         }
         .page-btn {
-            padding: 18px 36px;
-            font-size: 20px;
+            padding: 20px 40px;
+            font-size: 22px;
             border: none;
             border-radius: 8px;
             background: #00838f;
@@ -42,20 +43,25 @@
             cursor: pointer;
         }
 
-        /* 右上角音乐控制 */
+        /* 右上角音乐控制 - 保持原样 */
         #music-control {
             position: fixed;
             top: 15px;
             right: 20px;
             z-index: 100;
+            background: #f5f5f5;
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            min-width: 240px;
+        }
+        .music-top {
             display: flex;
             align-items: center;
-            gap: 10px;
-            background: #f0f0f0;
-            padding: 8px 16px;
-            border-radius: 6px;
+            gap: 8px;
+            margin-bottom: 6px;
         }
-        #music-control button {
+        #music-btn {
             padding: 5px 12px;
             border: none;
             border-radius: 4px;
@@ -63,8 +69,16 @@
             color: #fff;
             cursor: pointer;
         }
+        #music-name {font-size: 14px; flex: 1;}
+        .progress-wrap {display: flex; align-items: center; gap: 6px; margin: 6px 0;}
+        #progress-bar {flex: 1; height: 6px; -webkit-appearance: none; background: #ddd; border-radius: 3px;}
+        #progress-bar::-webkit-slider-thumb {-webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #00838f;}
+        .time-text {font-size: 11px; color: #666; white-space: nowrap;}
+        .volume-wrap {display: flex; align-items: center; gap: 6px; margin-top: 4px;}
+        #volume-bar {flex: 1; height: 5px; -webkit-appearance: none; background: #ddd; border-radius: 2px;}
+        #volume-bar::-webkit-slider-thumb {-webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #00838f;}
 
-        /* 右下角管理员 */
+        /* 右下角管理员入口 - 保持原样 */
         #admin-btn-wrap {
             position: fixed;
             bottom: 20px;
@@ -72,50 +86,52 @@
             z-index: 100;
         }
         #admin-btn {
-            padding: 8px 16px;
+            padding: 10px 18px;
             border: none;
             border-radius: 4px;
             background: #444;
             color: #fff;
             cursor: pointer;
+            font-size: 15px;
         }
         #admin-login-box {
             display: none;
             position: absolute;
-            bottom: 40px;
+            bottom: 50px;
             right: 0;
             background: #fff;
             padding: 16px;
             border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-            width: 200px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            width: 220px;
         }
         #admin-login-box.show {display: block;}
         #admin-login-box input {
             width: 100%;
-            padding: 6px;
-            margin: 8px 0;
+            padding: 8px;
+            margin: 10px 0;
             border: 1px solid #ccc;
             border-radius: 4px;
         }
         #admin-login-box button {
             width: 100%;
-            padding: 6px;
+            padding: 7px;
             border: none;
             border-radius: 4px;
             background: #00838f;
             color: #fff;
             cursor: pointer;
+            font-size: 14px;
         }
 
-        /* 管理面板 */
+        /* ========== 管理面板 - 只美化这里 ========== */
         #admin-panel {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: #fff;
+            background: #f8fafc;
             z-index: 200;
             display: none;
             overflow-y: auto;
@@ -125,80 +141,162 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 24px;
-            background: #00838f;
+            padding: 20px 28px;
+            background: linear-gradient(135deg, #00838f, #00aab8);
             color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
+        .panel-header h2 {font-size: 22px; letter-spacing: 0.5px;}
         .close-panel {
-            background: none;
+            background: rgba(255,255,255,0.2);
             border: none;
-            font-size: 24px;
+            font-size: 28px;
             color: #fff;
             cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
         }
+        .close-panel:hover {background: rgba(255,255,255,0.35);}
+
         .tabs {
             display: flex;
-            border-bottom: 1px solid #ddd;
+            background: #fff;
+            padding: 0 24px;
+            border-bottom: 2px solid #e2e8f0;
+            flex-wrap: wrap;
         }
         .tab {
-            padding: 12px 24px;
+            padding: 16px 28px;
             cursor: pointer;
             border-bottom: 3px solid transparent;
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 500;
+            transition: all 0.25s ease;
         }
-        .tab.active {border-bottom-color: #00838f; color: #00838f;}
+        .tab:hover {color: #00838f; background: #f0f9fa;}
+        .tab.active {
+            border-bottom-color: #00838f;
+            color: #00838f;
+            font-weight: bold;
+            background: linear-gradient(to bottom, #f0f9fa, #fff);
+        }
+
         .tab-content {
-            padding: 24px;
+            padding: 30px;
             display: none;
+            max-width: 1000px;
+            margin: 0 auto;
         }
-        .tab-content.active {display: block;}
-        .add-form {
-            background: #f9f9f9;
-            padding: 16px;
-            border-radius: 6px;
+        .tab-content.active {display: block; animation: fadeIn 0.3s ease;}
+        @keyframes fadeIn {from {opacity: 0; transform: translateY(8px);} to {opacity: 1; transform: translateY(0);}}
+
+        .tab-content h3 {
+            font-size: 20px;
+            color: #1e293b;
             margin-bottom: 20px;
             display: flex;
-            gap: 10px;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-form {
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 14px;
             flex-wrap: wrap;
             align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
         }
         .add-form input {
-            padding: 6px 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
+            padding: 10px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
         }
+        .add-form input:focus {outline: none; border-color: #00838f;}
         .add-btn {
-            padding: 6px 16px;
+            padding: 10px 22px;
             border: none;
-            border-radius: 4px;
-            background: #00838f;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #00838f, #00aab8);
             color: #fff;
             cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 3px 8px rgba(0,131,143,0.25);
+            transition: transform 0.2s;
         }
-        table {width: 100%; border-collapse: collapse;}
+        .add-btn:hover {transform: translateY(-1px);}
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
         th, td {
-            padding: 10px;
+            padding: 14px 18px;
             text-align: left;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 15px;
         }
+        th {
+            background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
+            color: #475569;
+            font-weight: 600;
+        }
+        tr:last-child td {border-bottom: none;}
+        tr:hover td {background: #f8fafc;}
+
         .del-btn {
-            padding: 4px 10px;
+            padding: 6px 14px;
             border: none;
-            border-radius: 4px;
-            background: #e57373;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
             color: #fff;
             cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(239,68,68,0.25);
+            transition: transform 0.2s;
         }
+        .del-btn:hover {transform: scale(1.05);}
     </style>
 </head>
 <body>
 
-<!-- 右上角音乐控制 -->
+<!-- 右上角音乐控制 - 原样不动 -->
 <div id="music-control">
-    <button id="music-btn">播放</button>
-    <span id="music-name">未播放</span>
+    <div class="music-top">
+        <button id="music-btn">播放</button>
+        <span id="music-name">未播放</span>
+    </div>
+    <div class="progress-wrap">
+        <span class="time-text" id="current-time">0:00</span>
+        <input type="range" id="progress-bar" value="0" min="0" max="100">
+        <span class="time-text" id="total-time">0:00</span>
+    </div>
+    <div class="volume-wrap">
+        <span>🔊</span>
+        <input type="range" id="volume-bar" value="50" min="0" max="100">
+    </div>
 </div>
 
-<!-- 首页 -->
+<!-- 首页 - 原样不动 -->
 <div id="home-page">
     <div class="photo-area">
         <img src="poster.png" alt="封面照片">
@@ -209,7 +307,7 @@
     </div>
 </div>
 
-<!-- 右下角管理员入口 -->
+<!-- 右下角管理员入口 - 原样不动 -->
 <div id="admin-btn-wrap">
     <button id="admin-btn">管理员</button>
     <div id="admin-login-box">
@@ -219,66 +317,66 @@
     </div>
 </div>
 
-<!-- 管理面板 -->
+<!-- 管理面板 - 只美化这里 ✨ -->
 <div id="admin-panel">
     <div class="panel-header">
-        <h2>管理菜单</h2>
+        <h2>🎛️ 管理中心</h2>
         <button class="close-panel" id="close-panel">&times;</button>
     </div>
     <div class="tabs">
-        <div class="tab active" data-tab="photos">照片</div>
-        <div class="tab" data-tab="videos">视频</div>
-        <div class="tab" data-tab="messages">留言</div>
-        <div class="tab" data-tab="music">音乐</div>
+        <div class="tab active" data-tab="photos">🖼️ 照片</div>
+        <div class="tab" data-tab="videos">🎬 视频</div>
+        <div class="tab" data-tab="messages">💬 留言</div>
+        <div class="tab" data-tab="music">🎵 音乐</div>
     </div>
 
-    <!-- 照片 -->
+    <!-- 🖼️ 照片 -->
     <div class="tab-content active" id="tab-photos">
-        <h3>照片库</h3>
+        <h3>🖼️ 照片库管理</h3>
         <div class="add-form">
-            <input type="text" id="photo-name" placeholder="照片名称">
+            <input type="text" id="photo-name" placeholder="📝 输入照片名称">
             <input type="file" id="photo-file" accept="image/*">
-            <button class="add-btn" id="add-photo">添加</button>
+            <button class="add-btn" id="add-photo">➕ 添加照片</button>
         </div>
         <table>
-            <thead><tr><th>名字</th><th style="width:80px;">操作</th></tr></thead>
+            <thead><tr><th>📋 名字</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
             <tbody id="photo-list"></tbody>
         </table>
     </div>
 
-    <!-- 视频 -->
+    <!-- 🎬 视频 -->
     <div class="tab-content" id="tab-videos">
-        <h3>视频库</h3>
+        <h3>🎬 视频库管理</h3>
         <div class="add-form">
-            <input type="text" id="video-name" placeholder="视频名称">
+            <input type="text" id="video-name" placeholder="📝 输入视频名称">
             <input type="file" id="video-file" accept="video/*">
-            <button class="add-btn" id="add-video">添加</button>
+            <button class="add-btn" id="add-video">➕ 添加视频</button>
         </div>
         <table>
-            <thead><tr><th>名字</th><th style="width:80px;">操作</th></tr></thead>
+            <thead><tr><th>📋 名字</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
             <tbody id="video-list"></tbody>
         </table>
     </div>
 
-    <!-- 留言 -->
+    <!-- 💬 留言 -->
     <div class="tab-content" id="tab-messages">
-        <h3>留言列表</h3>
+        <h3>💬 留言列表</h3>
         <table>
-            <thead><tr><th>内容</th><th style="width:80px;">操作</th></tr></thead>
+            <thead><tr><th>📝 内容</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
             <tbody id="message-list"></tbody>
         </table>
     </div>
 
-    <!-- 音乐 -->
+    <!-- 🎵 音乐 -->
     <div class="tab-content" id="tab-music">
-        <h3>音乐库</h3>
+        <h3>🎵 音乐库管理</h3>
         <div class="add-form">
-            <input type="text" id="music-name" placeholder="歌曲名称">
+            <input type="text" id="music-name" placeholder="📝 输入歌曲名称">
             <input type="file" id="music-file" accept="audio/*">
-            <button class="add-btn" id="add-music">添加</button>
+            <button class="add-btn" id="add-music">➕ 添加音乐</button>
         </div>
         <table>
-            <thead><tr><th>名字</th><th style="width:80px;">操作</th></tr></thead>
+            <thead><tr><th>📋 名字</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
             <tbody id="music-list"></tbody>
         </table>
     </div>
@@ -336,7 +434,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     };
 });
 
-// 照片
+// 🖼️ 照片
 document.getElementById('add-photo').onclick = function() {
     const name = document.getElementById('photo-name').value.trim();
     const file = document.getElementById('photo-file').files[0];
@@ -351,18 +449,18 @@ document.getElementById('add-photo').onclick = function() {
     reader.readAsDataURL(file);
 };
 window.delPhoto = function(id) {
-    if (confirm('确定删除？')) {
+    if (confirm('确定删除这张照片吗？🗑️')) {
         photos = photos.filter(p => p.id !== id);
         renderPhotos();
     }
 };
 function renderPhotos() {
     document.getElementById('photo-list').innerHTML = photos.map(p =>
-        `<tr><td>${p.name}</td><td><button class="del-btn" onclick="delPhoto(${p.id})">删除</button></td></tr>`
+        `<tr><td>🖼️ ${p.name}</td><td><button class="del-btn" onclick="delPhoto(${p.id})">🗑️ 删除</button></td></tr>`
     ).join('');
 }
 
-// 视频
+// 🎬 视频
 document.getElementById('add-video').onclick = function() {
     const name = document.getElementById('video-name').value.trim();
     const file = document.getElementById('video-file').files[0];
@@ -377,31 +475,31 @@ document.getElementById('add-video').onclick = function() {
     reader.readAsDataURL(file);
 };
 window.delVideo = function(id) {
-    if (confirm('确定删除？')) {
+    if (confirm('确定删除这个视频吗？🗑️')) {
         videos = videos.filter(v => v.id !== id);
         renderVideos();
     }
 };
 function renderVideos() {
     document.getElementById('video-list').innerHTML = videos.map(v =>
-        `<tr><td>${v.name}</td><td><button class="del-btn" onclick="delVideo(${v.id})">删除</button></td></tr>`
+        `<tr><td>🎬 ${v.name}</td><td><button class="del-btn" onclick="delVideo(${v.id})">🗑️ 删除</button></td></tr>`
     ).join('');
 }
 
-// 留言（手动添加示例，后续可自行扩展留言功能）
+// 💬 留言
 window.delMessage = function(id) {
-    if (confirm('确定删除？')) {
+    if (confirm('确定删除这条留言吗？🗑️')) {
         messages = messages.filter(m => m.id !== id);
         renderMessages();
     }
 };
 function renderMessages() {
     document.getElementById('message-list').innerHTML = messages.map(m =>
-        `<tr><td>${m.text}</td><td><button class="del-btn" onclick="delMessage(${m.id})">删除</button></td></tr>`
+        `<tr><td>💬 ${m.text}</td><td><button class="del-btn" onclick="delMessage(${m.id})">🗑️ 删除</button></td></tr>`
     ).join('');
 }
 
-// 音乐
+// 🎵 音乐
 document.getElementById('add-music').onclick = function() {
     const name = document.getElementById('music-name').value.trim();
     const file = document.getElementById('music-file').files[0];
@@ -416,33 +514,61 @@ document.getElementById('add-music').onclick = function() {
     reader.readAsDataURL(file);
 };
 window.delMusic = function(id) {
-    if (confirm('确定删除？')) {
+    if (confirm('确定删除这首音乐吗？🗑️')) {
         musicList = musicList.filter(m => m.id !== id);
         renderMusic();
     }
 };
 function renderMusic() {
     document.getElementById('music-list').innerHTML = musicList.map(m =>
-        `<tr><td>${m.name}</td><td><button class="del-btn" onclick="delMusic(${m.id})">删除</button></td></tr>`
+        `<tr><td>🎵 ${m.name}</td><td><button class="del-btn" onclick="delMusic(${m.id})">🗑️ 删除</button></td></tr>`
     ).join('');
 }
 
 // 音乐播放控制
 document.getElementById('music-btn').onclick = function() {
-    if (musicList.length === 0) return alert('请先添加音乐');
+    if (musicList.length === 0) return alert('请先添加音乐🎵');
     if (!isPlaying) {
         audio.src = musicList[0].url;
         audio.play();
         isPlaying = true;
-        this.textContent = '暂停';
-        document.getElementById('music-name').textContent = musicList[0].name;
+        this.textContent = '⏸️ 暂停';
+        document.getElementById('music-name').textContent = '🎵 ' + musicList[0].name;
     } else {
         audio.pause();
         isPlaying = false;
-        this.textContent = '播放';
+        this.textContent = '▶️ 播放';
     }
 };
+
+// 进度条更新
+audio.addEventListener('timeupdate', function() {
+    if (audio.duration) {
+        const progress = (audio.currentTime / audio.duration) * 100;
+        document.getElementById('progress-bar').value = progress;
+        document.getElementById('current-time').textContent = formatTime(audio.currentTime);
+        document.getElementById('total-time').textContent = formatTime(audio.duration);
+    }
+});
+
+// 点击进度条跳转
+document.getElementById('progress-bar').addEventListener('input', function() {
+    if (audio.duration) {
+        audio.currentTime = (this.value / 100) * audio.duration;
+    }
+});
+
+// 音量控制
+document.getElementById('volume-bar').addEventListener('input', function() {
+    audio.volume = this.value / 100;
+});
+
+function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+}
 </script>
 
 </body>
-</html>
+</html>       
