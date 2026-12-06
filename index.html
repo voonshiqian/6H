@@ -8,7 +8,6 @@
         * {margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", "PingFang SC", sans-serif;}
         html, body {height: 100%;}
 
-        /* ==== 左侧管理菜单 - 默认隐藏 ==== */
         #adminSidebar {
             position: fixed;
             top: 0;
@@ -37,24 +36,20 @@
             background: #00838f;
             color: #fff;
         }
-        .admin-sidebar-header h3 {font-size: 17px;}
         .close-admin-sidebar {
             background: none;
             border: none;
             font-size: 22px;
             color: #fff;
             cursor: pointer;
-            line-height: 1;
         }
         .admin-sidebar-body {padding: 12px 0;}
         .admin-menu-item {
             padding: 14px 22px;
             cursor: pointer;
-            transition: background 0.2s;
         }
         .admin-menu-item:hover {background: #e0f2f1;}
 
-        /* ==== 管理员按钮 - 右下角 ==== */
         .admin-top {
             position: fixed;
             bottom: 20px;
@@ -100,7 +95,6 @@
             width: 100%;
         }
 
-        /* ==== 封面页 ==== */
         #page-cover {
             display: flex;
             min-height: 100vh;
@@ -124,11 +118,8 @@
             background: #00838f;
             color: #fff;
             cursor: pointer;
-            transition: transform 0.2s;
         }
-        .device-btn:hover {transform: scale(1.05);}
 
-        /* ==== 内页布局 ==== */
         .inner-page {
             display: none;
             min-height: 100vh;
@@ -138,7 +129,6 @@
             width: 240px;
             background: #f5f5f5;
             padding: 20px 0;
-            flex-shrink: 0;
         }
         .sidebar h2 {
             font-size: 18px;
@@ -149,16 +139,14 @@
         .sidebar-item {
             padding: 12px 20px;
             cursor: pointer;
-            transition: background 0.2s;
         }
         .sidebar-item.active, .sidebar-item:hover {background: #e0f2f1;}
         .back-btn {margin-top: 20px; color: #00838f;}
-        .main-area {flex: 1; padding: 24px; overflow-y: auto;}
+        .main-area {flex: 1; padding: 24px;}
         .hidden-section {display: none;}
         .hidden-section.active {display: block;}
-        .section-title {font-size: 20px; margin-bottom: 16px; color: #333;}
+        .section-title {font-size: 20px; margin-bottom: 16px;}
 
-        /* ==== 表单与按钮 ==== */
         .add-form {
             background: #f9f9f9;
             padding: 16px;
@@ -167,12 +155,6 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            align-items: center;
-        }
-        .add-form input {
-            padding: 8px 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
         }
         .add-btn {
             padding: 8px 16px;
@@ -196,7 +178,7 @@
             text-align: left;
             border-bottom: 1px solid #eee;
         }
-        .photo-preview {max-width: 80px; height: auto; border-radius: 4px;}
+        .photo-preview {max-width: 80px; height: auto;}
         .music-bar {
             background: #f9f9f9;
             padding: 12px 16px;
@@ -205,31 +187,26 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
         }
         .volume-slider {width: 100px;}
 
-        /* 响应式 */
         @media (max-width: 768px) {
             .inner-page {flex-direction: column;}
-            .sidebar {width: 100%; padding: 12px 0;}
-            .main-area {padding: 16px;}
-            .add-form {flex-direction: column; align-items: stretch;}
+            .sidebar {width: 100%;}
+            .add-form {flex-direction: column;}
         }
     </style>
 </head>
 <body>
 
-<!-- 右上角悬浮音乐控制 -->
-<div id="floating-music-bar" style="position: fixed; top: 15px; right: 20px; z-index: 999999; background: #e0f2f1; padding: 8px 16px; border-radius: 6px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+<div id="floating-music-bar" style="position: fixed; top: 15px; right: 20px; z-index: 999999; background: #e0f2f1; padding: 8px 16px; border-radius: 6px; display: flex; align-items: center; gap: 10px;">
     <button id="float-play-btn" style="padding: 5px 12px; background: #00838f; color: #fff; border: none; border-radius: 4px; cursor: pointer;">播放</button>
     <span id="float-song-name" style="font-size: 14px;">未播放</span>
     <span>🔊</span>
     <input type="range" id="float-volume-slider" min="0" max="100" value="50" style="width: 80px;">
-    <span id="float-volume-percent" style="font-size: 13px; min-width: 35px;">50%</span>
+    <span id="float-volume-percent" style="font-size: 13px;">50%</span>
 </div>
-   
-<!-- 左侧弹出管理菜单 -->
+
 <div id="adminOverlay"></div>
 <div id="adminSidebar">
     <div class="admin-sidebar-header">
@@ -244,7 +221,6 @@
     </div>
 </div>
 
-    
 <div id="page-cover">
     <div class="cover-left">
         <img src="poster.png" alt="毕业典礼海报">
@@ -262,7 +238,7 @@
         </div>
     </div>
 </div>
-    
+
 <div id="page-computer" class="inner-page">
     <div class="sidebar">
         <h2>管理菜单</h2>
@@ -306,7 +282,7 @@
                 <button class="add-btn" id="play-btn">播放</button>
                 <span>🔊 音量</span>
                 <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
-                <span id="volume-percent" style="min-width: 35px;">50%</span>
+                <span id="volume-percent">50%</span>
             </div>
             <div class="add-form">
                 <input type="text" id="musicName" placeholder="歌曲名称">
@@ -377,15 +353,18 @@ function goBack() {
 document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('adminSidebar').classList.remove('open');
     document.getElementById('adminOverlay').style.display = 'none';
-    
-    document.getElementById('btn-computer').onclick = function() {
+
+    // ✅ 电脑版按钮 - 点击跳转
+    document.getElementById('btn-computer').addEventListener('click', function() {
         document.getElementById('page-cover').style.display = 'none';
         document.getElementById('page-computer').classList.add('active');
-    };
-    document.getElementById('btn-phone').onclick = function() {
+    });
+
+    // ✅ 手机版按钮 - 点击跳转
+    document.getElementById('btn-phone').addEventListener('click', function() {
         document.getElementById('page-cover').style.display = 'none';
         document.getElementById('page-phone').classList.add('active');
-    };
+    });
 
     document.getElementById('admin-toggle-btn').onclick = function() {
         if (!isAdmin) {
@@ -398,7 +377,6 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('closeAdminSidebar').onclick = closeAdminSidebar;
     document.getElementById('adminOverlay').onclick = closeAdminSidebar;
 
-    // 修复好的管理菜单点击
     document.querySelectorAll('#adminSidebar .admin-menu-item').forEach(item => {
         item.onclick = function() {
             const page = this.getAttribute('data-page');
@@ -408,8 +386,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('#page-computer .sidebar-item').forEach(i => i.classList.remove('active'));
             document.querySelectorAll('#page-computer .hidden-section').forEach(s => s.classList.remove('active'));
             document.querySelector(`#page-computer .sidebar-item[data-tab="${page}"]`).classList.add('active');
-            document.getElementById
-('sec-' + page).classList.add('active');
+            document.getElementById('sec-' + page).classList.add('active');
         };
     });
 
@@ -428,14 +405,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.getElementById('back-btn-c').onclick = goBack;
     document.getElementById('back-btn-p').onclick = goBack;
-    
+
     document.querySelectorAll('#page-computer .sidebar-item[data-tab]').forEach(item => {
-        item.onclick = function() {
+        item.onclick =
+function() {
             const name = this.getAttribute('data-tab');
             document.querySelectorAll('#page-computer .sidebar-item').forEach(i => i.classList.remove('active'));
             document.querySelectorAll('#page-computer .hidden-section').forEach(s => s.classList.remove('active'));
             this.classList.add('active');
-            document.getElementById('sec-'+name).classList.add('active');
+            document.getElementById('sec-' + name).classList.add('active');
         };
     });
 
@@ -445,7 +423,7 @@ document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('#page-phone .sidebar-item').forEach(i => i.classList.remove('active'));
             document.querySelectorAll('#page-phone .hidden-section').forEach(s => s.classList.remove('active'));
             this.classList.add('active');
-            document.getElementById('secp-'+name).classList.add('active');
+            document.getElementById('secp-' + name).classList.add('active');
         };
     });
 
