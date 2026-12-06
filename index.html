@@ -253,15 +253,11 @@ function goBack() {
 document.addEventListener('DOMContentLoaded', function() {
     // ===== 电脑版、手机版按钮 —— 最优先绑定 =====
     document.getElementById('btn-computer').onclick = function() {
-        console.log('进入电脑版'); // 调试用
-        document.getElementById('page-cover').style.display = 'none';
-        document.getElementById('page-computer').classList.add('active');
-    };
-    document.getElementById('btn-phone').onclick = function() {
-        console.log('进入手机版'); // 调试用
-        document.getElementById('page-cover').style.display = 'none';
-        document.getElementById('page-phone').classList.add('active');
-    };
+    alert('页面开发中...');
+};
+document.getElementById('btn-phone').onclick = function() {
+    alert('页面开发中...');
+};
 
     // 管理员按钮
     document.getElementById('admin-toggle-btn').onclick = function() {
