@@ -3,273 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>六青班 留言板 & 照片库</title>
-    <!-- 第8-9行：↓ 替换成你自己的Supabase地址和公钥 ↓ -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = "https://fgfomtiqlmcbryctydag.supabase.co";        // ← 第11行，改这里
-        const SUPABASE_KEY = "sb_publishable_gX8qR1EELG2RbA_YhMKgNQ_oqNaSLD_";          // ← 第12行，改这里
-    </script>
+    <title>选择设备</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-        :root {
-            --cyan1: #e0f7fa;
-            --cyan2: #b2ebf2;
-            --cyan3: #80deea;
-            --cyan4: #26c6da;
-            --cyan5: #00acc1;
-            --cyan6: #00838f;
-        }
-        body {
-            min-height: 100vh;
-            background: linear-gradient(135deg, var(--cyan1), var(--cyan2), var(--cyan3));
-        }
-        header {
-            background: linear-gradient(90deg, var(--cyan4), var(--cyan5));
-            color: white; padding: 20px; text-align: center;
-            box-shadow: 0 4px 15px rgba(0,131,143,0.2);
-        }
-        .lang-switch {
-            position: absolute; top: 15px; right: 20px;
-            background: white; color: var(--cyan6); border: none;
-            padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: bold;
-        }
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-        .tab {
-            padding: 12px 24px; background: white; border-radius: 8px 8px 0 0;
-            cursor: pointer; font-weight: 600; color: var(--cyan6);
-        }
-        .tab.active { background: var(--cyan4); color: white; }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { display: flex; min-height: 100vh; }
 
-        /* === 留言板样式 === */
-        .input-box, .admin-login, .photo-upload {
-            background: white; padding: 20px; border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px;
+        /* 左侧边栏 */
+        .sidebar {
+            width: 220px;
+            background: #f5f5f5;
+            padding: 40px 20px;
         }
-        input, textarea, button {
-            width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px;
-            border: 1px solid #ddd; font-size: 15px;
+        .sidebar h2 {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #333;
         }
-        button {
-            background: linear-gradient(90deg, var(--cyan4), var(--cyan5));
-            color: white; border: none; cursor: pointer; font-weight: bold;
-            transition: 0.3s;
+        .sidebar-item {
+            padding: 10px 8px;
+            margin-bottom: 8px;
+            color: #333;
+            cursor: pointer;
         }
-        button:hover { transform: translateY(-2px); }
-        .message-item, .reply-item {
-            background: white; padding: 15px; border-radius: 8px;
-            margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-        }
-        .reply-box { margin-left: 20px; border-left: 3px solid var(--cyan3); padding-left: 12px; margin-top: 8px; }
 
-        /* === 照片库样式 === */
-        .gallery-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 16px;
-        }
-        .photo-card {
-            background: white; border-radius: 10px; padding: 10px;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+        /* 主内容区 */
+        .main {
+            flex: 1;
             position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
-        .photo-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 6px; }
-        .photo-card .save-btn, .photo-card .del-btn {
-            position: absolute; bottom: 15px; right: 15px;
-            width: auto; padding: 6px 12px; font-size: 13px;
+        .admin-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #777;
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
             border-radius: 4px;
+            font-size: 14px;
         }
-        .del-btn { background: #e57373; display: none; }
-        .admin-mode .del-btn { display: block; }
-        .hidden { display: none !important; }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        .device-btn {
+            width: 260px;
+            padding: 22px;
+            font-size: 24px;
+            text-align: center;
+            border: 2px solid #000;
+            border-radius: 10px;
+            background: #fff;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
-    <header>
-        <h1 id="title-zh">💎 六青班 成长乐园 💎</h1>
-        <h1 id="title-en" class="hidden">💎 Liuqing Class Paradise 💎</h1>
-        <button class="lang-switch" onclick="toggleLang()">English</button>
-    </header>
-
-    <div class="container">
-        <!-- 导航标签 -->
-        <div class="tabs">
-            <div class="tab active" onclick="switchTab('board')" id="tab-board-zh">📝 留言板</div>
-            <div class="tab active hidden" onclick="switchTab('board')" id="tab-board-en">📝 Message Board</div>
-            <div class="tab" onclick="switchTab('gallery')" id="tab-gallery-zh">📷 照片库</div>
-            <div class="tab hidden" onclick="switchTab('gallery')" id="tab-gallery-en">📷 Photo Gallery</div>
-        </div>
-
-        <!-- ========== 留言板区域 ========== -->
-        <div id="board" class="tab-content active">
-            <div class="input-box">
-                <h3 id="leave-zh">写下你的留言 💌</h3>
-                <h3 id="leave-en" class="hidden">Leave a Message 💌</h3>
-                <input type="text" id="msg-name" placeholder="你的名字 / Your name">
-                <textarea id="msg-text" rows="4" placeholder="写下想说的话... / Write your message..."></textarea>
-                <button onclick="addMessage()" id="send-zh">发送留言</button>
-                <button onclick="addMessage()" id="send-en" class="hidden">Send Message</button>
-            </div>
-            <div id="messages-list"></div>
-        </div>
-
-        <!-- ========== 照片库区域 ========== -->
-        <div id="gallery" class="tab-content">
-            <!-- 管理员登录 -->
-            <div class="admin-login" id="admin-area">
-                <h3 id="admin-lock-zh">🔐 管理员入口</h3>
-                <h3 id="admin-lock-en" class="hidden">🔐 Admin Access</h3>
-                <input type="password" id="admin-pwd" placeholder="输入密钥 / Enter key">
-                <!-- 第150行附近 ↓ 密码已设为 VSQian6H -->
-                <button onclick="adminLogin()" id="login-btn-zh">登录管理</button>
-                <button onclick="adminLogin()" id="login-btn-en" class="hidden">Login</button>
-                <span id="admin-status" style="color:green; display:none;"></span>
-            </div>
-
-            <!-- 上传区（仅管理员可见） -->
-            <div class="photo-upload hidden" id="upload-area">
-                <h4 id="upload-h-zh">🖼 上传新照片</h4>
-                <h4 id="upload-h-en" class="hidden">🖼 Upload Photo</h4>
-                <input type="file" id="photo-file" accept="image/*">
-                <input type="text" id="photo-desc" placeholder="照片说明 / Description">
-                <button onclick="uploadPhoto()" id="up-btn-zh">上传</button>
-                <button onclick="uploadPhoto()" id="up-btn-en" class="hidden">Upload</button>
-            </div>
-
-            <!-- 照片展示 -->
-            <h3 id="gallery-h-zh">👨‍👩‍👧‍👦 班级照片 · 家长可长按保存</h3>
-            <h3 id="gallery-h-en" class="hidden">👨‍👩‍👧‍👦 Class Photos · Long press to save</h3>
-            <div class="gallery-grid" id="photos-list"></div>
-        </div>
+    <div class="sidebar">
+        <h2>管理中心</h2>
+        <div class="sidebar-item">📷 照片库</div>
+        <div class="sidebar-item">🎬 视频库</div>
+        <div class="sidebar-item">💬 留言板</div>
     </div>
 
-    <script>
-        // 初始化Supabase
-        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-        let currentLang = 'zh';
-        let isAdmin = false;
-
-        // 切换语言
-        function toggleLang() {
-            currentLang = currentLang === 'zh' ? 'en' : 'zh';
-            document.querySelectorAll('[id$="-zh"]').forEach(el => el.classList.toggle('hidden', currentLang !== 'zh'));
-            document.querySelectorAll('[id$="-en"]').forEach(el => el.classList.toggle('hidden', currentLang !== 'en'));
-        }
-
-        // 切换标签页
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-            event.target.classList.add('active');
-            document.getElementById(tabName).classList.add('active');
-            if (tabName === 'gallery') loadPhotos();
-        }
-
-        // === 留言板功能 ===
-        async function addMessage() {
-            const name = document.getElementById('msg-name').value.trim();
-            const text = document.getElementById('msg-text').value.trim();
-            if (!name || !text) return alert(currentLang==='zh'?'请填写完整信息':'Please fill in all fields');
-            
-            await supabase.from('messages').insert({ name, text });
-            document.getElementById('msg-name').value = '';
-            document.getElementById('msg-text').value = '';
-            loadMessages();
-        }
-
-        async function loadMessages() {
-            const { data: messages } = await supabase.from('messages').select('*').order('created_at', {ascending:false});
-            const list = document.getElementById('messages-list');
-            list.innerHTML = '';
-            for (const m of messages) {
-                const { data: replies } = await supabase.from('replies').select('*').eq('msg_id', m.id);
-                list.innerHTML += `
-                    <div class="message-item">
-                        <strong>${m.name}</strong> · ${new Date(m.created_at).toLocaleString()}<br>
-                        <p>${m.text}</p>
-                        <div class="reply-box">
-                            <small>${currentLang==='zh'?'回复':'Reply'}</small>
-                            <input type="text" id="reply-input-${m.id}" placeholder="${currentLang==='zh'?'写下回复...':'Write a reply...'}">
-                            <button style="width:auto; padding:6px 12px; margin-left:8px;" onclick="addReply(${m.id})">${currentLang==='zh'?'发送':'Send'}</button>
-                            ${replies?.map(r=>`<div class="reply-item"><small>${new Date(r.created_at).toLocaleString()}</small><br>${r.text}</div>`).join('')||''}
-                        </div>
-                    </div>
-                `;
-            }
-        }
-
-        async function addReply(msgId) {
-            const input = document.getElementById(`reply-input-${msgId}`);
-            const text = input.value.trim();
-            if (!text) return;
-            await supabase.from('replies').insert({ msg_id: msgId, text });
-            loadMessages();
-        }
-
-        // === 管理员登录 ===
-        function adminLogin() {
-            // 第222行：密码验证，密钥 VSQian6H
-            const pwd = document.getElementById('admin-pwd').value;
-            if (pwd === 'VSQian6H') {  // ← 密码在这里，确认是 VSQian6H
-                isAdmin = true;
-                document.getElementById('upload-area').classList.remove('hidden');
-                document.getElementById('admin-area').classList.add('hidden');
-                document.body.classList.add('admin-mode');
-                loadPhotos();
-            } else {
-                alert(currentLang==='zh'?'密钥错误':'Wrong key');
-            }
-        }
-
-        // === 照片上传 ===
-        async function uploadPhoto() {
-            const file = document.getElementById('photo-file').files[0];
-            const desc = document.getElementById('photo-desc').value.trim();
-            if (!file) return alert(currentLang==='zh'?'请选择图片':'Please select an image');
-            
-            const filePath = `photos/${Date.now()}_${file.name}`;
-            const { error } = await supabase.storage.from('class-photos').upload(filePath, file);
-            if (error) return alert('上传失败: ' + error.message);
-            
-            const { data: { publicUrl } } = supabase.storage.from('class-photos').getPublicUrl(filePath);
-            await supabase.from('photos').insert({ url: publicUrl, description: desc });
-            document.getElementById('photo-file').value = '';
-            document.getElementById('photo-desc').value = '';
-            loadPhotos();
-        }
-
-        // === 加载照片 ===
-        async function loadPhotos() {
-            const { data: photos } = await supabase.from('photos').select('*').order('created_at', {ascending:false});
-            const list = document.getElementById('photos-list');
-            if (!photos || photos.length===0) {
-                list.innerHTML = `<p style="text-align:center; color:#666; grid-column:1/-1;">${currentLang==='zh'?'还没有照片~ 敬请期待 📷':'No photos yet~ Coming soon 📷'}</p>`;
-                return;
-            }
-            list.innerHTML = photos.map(p=>`
-                <div class="photo-card">
-                    <img src="${p.url}" alt="${p.description||''}" loading="lazy">
-                    <p style="margin-top:8px; font-size:14px;">${p.description||''}</p>
-                    <a href="${p.url}" download target="_blank" class="save-btn" style="background:var(--cyan5); color:white; text-decoration:none; border-radius:4px; padding:4px 8px; font-size:12px;">💾 保存</a>
-                    <button class="del-btn" onclick="deletePhoto('${p.url}', ${p.id})">🗑️ 删除</button>
-                </div>
-            `).join('');
-        }
-
-        // === 删除照片（仅管理员）===
-        async function deletePhoto(url, id) {
-            if (!confirm(currentLang==='zh'?'确定删除？':'Delete this photo?')) return;
-            const path = url.split('/').slice(-2).join('/');
-            await supabase.storage.from('class-photos').remove([path]);
-            await supabase.from('photos').delete().eq('id', id);
-            loadPhotos();
-        }
-
-        // 页面加载
-        loadMessages();
-        loadPhotos();
-    </script>
+    <div class="main">
+        <button class="admin-btn">🔒 管理员</button>
+        <div class="btn-group">
+            <button class="device-btn">手机版phone</button>
+            <button class="device-btn">电脑版computer</button>
+        </div>
+    </div>
 </body>
 </html>
