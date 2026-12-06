@@ -103,6 +103,15 @@
 </head>
 <body>
 
+<!-- 右上角悬浮音乐控制 -->
+<div id="floating-music-bar" style="position: fixed; top: 15px; right: 20px; z-index: 999999; background: #e0f2f1; padding: 8px 16px; border-radius: 6px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <button id="float-play-btn" style="padding: 5px 12px; background: #00838f; color: #fff; border: none; border-radius: 4px; cursor: pointer;">播放</button>
+    <span id="float-song-name" style="font-size: 14px;">未播放</span>
+    <span>🔊</span>
+    <input type="range" id="float-volume-slider" min="0" max="100" value="50" style="width: 80px;">
+    <span id="float-volume-percent" style="font-size: 13px; min-width: 35px;">50%</span>
+</div>
+   
 <!-- 左侧弹出管理菜单 -->
 <div id="adminOverlay"></div>
 <div id="adminSidebar">
@@ -151,19 +160,20 @@
         <div id="sec-photos" class="hidden-section active">
             <h3 class="section-title">📷 照片库</h3>
             <div class="add-form">
-                <input type="text" id="photoUrl" placeholder="输入图片链接">
-                <button class="add-btn" id="add-photo-btn">添加照片</button>
-            </div>
+    <input type="text" id="photoName" placeholder="照片名称">
+    <input type="file" id="photoFile" accept="image/*">
+    <button class="add-btn" id="add-photo-btn">添加照片</button>
+</div>
             <table><thead><tr><th>预览</th></tr></thead><tbody id="photos-body"></tbody></table>
         </div>
         <div id="sec-videos" class="hidden-section">
             <h3 class="section-title">🎬 视频库</h3>
-            <div class="add-form">
-                <input type="text" id="videoName" placeholder="视频名称">
-                <input type="text" id="videoUrl" placeholder="视频链接">
-                <button class="add-btn" id="add-video-btn">添加视频</button>
-            </div>
-            <table><thead><tr><th>名称</th></tr></thead><tbody id="videos-body"></tbody></table>
+<div class="add-form">
+    <input type="text" id="videoName" placeholder="视频名称">
+    <input type="file" id="videoFile" accept="video/*">
+    <button class="add-btn" id="add-video-btn">添加视频</button>
+</div>
+<table><thead><tr><th>名称</th></tr></thead><tbody id="videos-body"></tbody></table>
         </div>
         <div id="sec-messages" class="hidden-section">
             <h3 class="section-title">💬 留言区</h3>
@@ -177,18 +187,19 @@
         <div id="sec-music" class="hidden-section">
             <h3 class="section-title">🎵 音乐管理</h3>
             <div class="music-bar">
-                <button class="add-btn" id="play-btn">播放</button>
-                <span id="currentSong">未播放</span>
-                <span>🔊 音量</span>
-                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
-            </div>
-            <div class="add-form">
-                <input type="text" id="musicName" placeholder="歌曲名称">
-                <input type="text" id="musicUrl" placeholder="音乐链接">
-                <button class="add-btn" id="add-music-btn">添加音乐</button>
-            </div>
-            <table><thead><tr><th>名称</th></tr></thead><tbody id="music-body"></tbody></table>
-        </div>
+    <button class="add-btn" id="play-btn">播放</button>
+    <span>🔊 音量</span>
+    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+    <span id="volume-percent" style="min-width: 35px;">50%</span>
+</div>
+<div class="add-form">
+    <input type="text" id="musicName" placeholder="歌曲名称">
+    <input type="file" id="musicFile" accept="audio/*">
+    <button class="add-btn" id="add-music-btn">添加音乐</button>
+</div>
+           <table><thead><tr><th>名称</th></tr></thead><tbody id="music-body"></tbody></table>
+</div>
+
     </div>
 </div>
 
@@ -251,13 +262,13 @@ function goBack() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-    // ===== 电脑版、手机版按钮 —— 最优先绑定 =====
+    // 页面按钮暂时显示开发中
     document.getElementById('btn-computer').onclick = function() {
-    alert('页面开发中...');
-};
-document.getElementById('btn-phone').onclick = function() {
-    alert('页面开发中...');
-};
+        alert('页面开发中...');
+    };
+    document.getElementById('btn-phone').onclick = function() {
+        alert('页面开发中...');
+    };
 
     // 管理员按钮
     document.getElementById('admin-toggle-btn').onclick = function() {
@@ -325,39 +336,80 @@ document.getElementById('btn-phone').onclick = function() {
         };
     });
 
-    // 绑定添加/删除事件
+    // 音量同步
+    const updateVolume = function(val) {
+        audio.volume = val / 100;
+        document.getElementById('volumeSlider').value = val;
+        document.getElementById('volume-percent').textContent = val + '%';
+        document.getElementById('float-volume-slider').value = val;
+        document.getElementById('float-volume-percent').textContent = val + '%';
+    };
+    document.getElementById('volumeSlider').oninput = function() { updateVolume(this.value); };
+    document.getElementById('float-volume-slider').oninput = function() { updateVolume(this.value); };
+    audio.volume = 0.5;
+    document.getElementById('volume-percent').textContent = '50%';
+    document.getElementById('float-volume-percent').textContent = '50%';
+
+    // 播放控制 — 右上角悬浮条 + 音乐管理页同步
+    const updatePlayUI = function() {
+        const name = musicList.length > 0 ? musicList[currentMusicIndex].name : '未播放';
+        document.getElementById('float-song-name').textContent = name;
+        if (isPlaying) {
+            document.getElementById('play-btn').textContent = '暂停';
+            document.getElementById('float-play-btn').textContent = '暂停';
+        } else {
+            document.getElementById('play-btn').textContent = '播放';
+            document.getElementById('float-play-btn').textContent = '播放';
+        }
+    };
+    document.getElementById('play-btn').onclick = togglePlay;
+    document.getElementById('float-play-btn').onclick = togglePlay;
+
+    // 绑定添加事件
     document.getElementById('add-photo-btn').onclick = addPhoto;
     document.getElementById('add-video-btn').onclick = addVideo;
     document.getElementById('add-msg-btn').onclick = addMessage;
     document.getElementById('add-msgp-btn').onclick = addMessageP;
     document.getElementById('add-music-btn').onclick = addMusic;
-    document.getElementById('play-btn').onclick = togglePlay;
-    document.getElementById('volumeSlider').oninput = function() { audio.volume = this.value/100; };
-    audio.volume = 0.5;
 });
 
+// ===== 功能函数 =====
+
 function addPhoto() {
-    const url = document.getElementById('photoUrl').value.trim();
-    if (!url) return alert('请输入图片链接');
-    photos.push({id:Date.now(), url});
-    document.getElementById('photoUrl').value = '';
-    renderPhotos();
+    const name = document.getElementById('photoName').value.trim();
+    const fileInput = document.getElementById('photoFile');
+    const file = fileInput.files[0];
+    if (!name || !file) return alert('请填写照片名称并选择文件');
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        photos.push({id: Date.now(), name: name, url: e.target.result});
+        document.getElementById('photoName').value = '';
+        fileInput.value = '';
+        renderPhotos();
+    };
+    reader.readAsDataURL(file);
 }
 window.confirmDeletePhoto = function(id) {
     if (confirm('确定删除？')) { photos = photos.filter(p=>p.id!==id); renderPhotos(); }
 };
 function renderPhotos() {
-    document.getElementById('photos-body').innerHTML = photos.map(p=>`<tr><td><img src="${p.url}" class="photo-preview"></td><td><button class="del-btn" onclick="confirmDeletePhoto(${p.id})">删除</button></td></tr>`).join('');
-    document.getElementById('p-photos-list').innerHTML = photos.map(p=>`<div><img src="${p.url}" style="width:100%;border-radius:6px;"></div>`).join('');
+    document.getElementById('photos-body').innerHTML = photos.map(p=>`<tr><td><strong>${p.name}</strong><br><img src="${p.url}" class="photo-preview"></td><td><button class="del-btn" onclick="confirmDeletePhoto(${p.id})">删除</button></td></tr>`).join('');
+    document.getElementById('p-photos-list').innerHTML = photos.map(p=>`<div><p style="text-align:center;margin-bottom:5px;">${p.name}</p><img src="${p.url}" style="width:100%;border-radius:6px;"></div>`).join('');
 }
+
 function addVideo() {
     const name = document.getElementById('videoName').value.trim();
-    const url = document.getElementById('videoUrl').value.trim();
-    if (!name||!url) return alert('请填写完整信息');
-    videos.push({id:Date.now(), name, url});
-    document.getElementById('videoName').value = '';
-    document.getElementById('videoUrl').value = '';
-    renderVideos();
+    const fileInput = document.getElementById('videoFile');
+    const file = fileInput.files[0];
+    if (!name || !file) return alert('请填写视频名称并选择文件');
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        videos.push({id: Date.now(), name: name, url: e.target.result});
+        document.getElementById('videoName').value = '';
+        fileInput.value = '';
+        renderVideos();
+    };
+    reader.readAsDataURL(file);
 }
 window.confirmDeleteVideo = function(id) {
     if (confirm('确定删除？')) { videos = videos.filter(v=>v.id!==id); renderVideos(); }
@@ -366,6 +418,7 @@ function renderVideos() {
     document.getElementById('videos-body').innerHTML = videos.map(v=>`<tr><td>${v.name}</td><td><button class="del-btn" onclick="confirmDeleteVideo(${v.id})">删除</button></td></tr>`).join('');
     document.getElementById('p-videos-list').innerHTML = videos.map(v=>`<div style="background:#fff;padding:12px;border-radius:6px;margin-bottom:10px;"><p><strong>${v.name}</strong></p><video src="${v.url}" controls style="width:100%;max-width:400px;margin-top:8px;"></video></div>`).join('');
 }
+
 function addMessage() {
     const name = document.getElementById('msgName').value.trim();
     const text = document.getElementById('msgText').value.trim();
@@ -391,55 +444,75 @@ function renderMessages() {
     document.getElementById('msgs-body').innerHTML = messages.map(m=>`<tr><td><strong>${m.name}：</strong>${m.text}</td><td><button class="del-btn" onclick="confirmDeleteMsg(${m.id})">删除</button></td></tr>`).join('');
     document.getElementById('p-msgs-list').innerHTML = messages.map(m=>`<div style="background:#fff;padding:12px;border-radius:6px;margin-bottom:10px;border-left:3px solid #00838f;"><strong>${m.name}</strong><p style="margin-top:5px;">${m.text}</p></div>`).join('');
 }
+
 function addMusic() {
     const name = document.getElementById('musicName').value.trim();
-    const url = document.getElementById('musicUrl').value.trim();
-    if (!name||!url) return alert('请填写完整信息');
-    musicList.push({id:Date.now(), name, url});
-    document.getElementById('musicName').value = '';
-    document.getElementById('musicUrl').value = '';
-    renderMusic();
+    const fileInput = document.getElementById('musicFile');
+    const file = fileInput.files[0];
+    if (!name || !file) return alert('请填写歌曲名称并选择文件');
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        musicList.push({id: Date.now(), name: name, url: e.target.result});
+        document.getElementById('musicName').value = '';
+        fileInput.value = '';
+        renderMusic();
+        // 自动播放第一首
+        if (musicList.length === 1 && !isPlaying) {
+            currentMusicIndex = 0;
+            audio.src = musicList[0].url;
+            audio.play();
+            isPlaying = true;
+            updatePlayUI();
+        }
+    };
+    reader.readAsDataURL(file);
 }
 window.confirmDeleteMusic = function(id) {
     if (confirm('确定删除？')) {
         musicList = musicList.filter(m=>m.id!==id);
         if (currentMusicIndex >= musicList.length) currentMusicIndex = 0;
+        if (musicList.length === 0) {
+            audio.pause();
+            isPlaying = false;
+        }
         renderMusic();
+        updatePlayUI();
     }
 };
 function renderMusic() {
     document.getElementById('music-body').innerHTML = musicList.map(m=>`<tr><td>${m.name}</td><td><button class="del-btn" onclick="confirmDeleteMusic(${m.id})">删除</button></td></tr>`).join('');
 }
+function updatePlayUI() {
+    const name = musicList.length > 0 ? musicList[currentMusicIndex].name : '未播放';
+    document.getElementById('float-song-name').textContent = name;
+    if (isPlaying) {
+        document.getElementById('play-btn').textContent = '暂停';
+        document.getElementById('float-play-btn').textContent = '暂停';
+    } else {
+        document.getElementById('play-btn').textContent = '播放';
+        document.getElementById('float-play-btn').textContent = '播放';
+    }
+}
 function togglePlay() {
     if (musicList.length === 0) return alert('请先添加音乐');
-    const btn = document.getElementById('play-btn');
     if (!isPlaying) {
         audio.src = musicList[currentMusicIndex].url;
         audio.play();
         isPlaying = true;
-        btn.textContent = '暂停';
-        document.getElementById('currentSong').textContent = musicList[currentMusicIndex].name;
     } else {
         audio.pause();
         isPlaying = false;
-        btn.textContent = '播放';
-        document.getElementById('currentSong').textContent = '已暂停';
     }
+    updatePlayUI();
 }
 audio.addEventListener('ended', () => {
     currentMusicIndex = (currentMusicIndex + 1) % musicList.length;
     if (musicList.length > 0 && isPlaying) {
         audio.src = musicList[currentMusicIndex].url;
         audio.play();
-        document.getElementById('currentSong').textContent = musicList[currentMusicIndex].name;
+        updatePlayUI();
     }
 });
-function renderAll() {
-    renderPhotos();
-    renderVideos();
-    renderMessages();
-    renderMusic();
-}
 </script>
 
 </body>
