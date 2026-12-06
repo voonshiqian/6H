@@ -59,7 +59,7 @@
             position: fixed;
             top: 20px;
             right: 20px;
-            z-index: 100;
+            z-index: 9999;
         }
         .admin-btn {
             background: #444;
@@ -80,6 +80,7 @@
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             width: 200px;
+            z-index: 10000;
         }
         .admin-box.show { display: block; }
         .admin-box input {
@@ -163,7 +164,7 @@
         th { background: #e0f2f1; color: #006064; font-weight: bold; }
         tr:hover { background: #f8f8f8; }
         .del-yes { color: #4caf50; cursor: pointer; margin-right: 8px; }
-        .del-no { color: #e57373; cursor: pointer; }
+        .del-no { color: #e57373; }
 
         /* 照片预览 */
         .photo-preview {
@@ -205,7 +206,8 @@
 <!-- ====================================== -->
 <div id="page-cover">
     <div class="cover-left">
-        <img src="https://i.imgur.com/8Z7XQ9L.jpg" alt="毕业典礼海报" id="poster-img">
+        <!-- ⚠️ 把这里改成你自己海报图片的文件名/链接 -->
+        <img src="poster.jpg" alt="毕业典礼海报" id="poster-img">
     </div>
     <div class="cover-right">
         <button class="device-btn" onclick="goToComputer()">电脑版 computer</button>
@@ -365,24 +367,32 @@ let currentMusicIndex = 0;
 let isPlaying = false;
 const audio = document.getElementById('audioPlayer');
 
-// ========== 管理员验证 ==========
+// ========== 管理员验证 — 已修复 ==========
 function toggleAdminBox() {
-    document.getElementById('adminBox').classList.toggle('show');
+    const box = document.getElementById('adminBox');
+    if (box.classList.contains('show')) {
+        box.classList.remove('show');
+    } else {
+        box.classList.add('show');
+    }
 }
 function verifyAdmin() {
     const input = document.getElementById('adminKeyInput').value;
     if (input === ADMIN_KEY) {
         isAdmin = true;
-        toggleAdminBox();
+        document.getElementById('adminBox').classList.remove('show');
         alert('✅ 验证成功！请选择设备');
     } else {
-        alert('❌ 密钥错误');
+        alert('❌ 密钥错误，请重试');
     }
 }
 
 // ========== 页面跳转 ==========
 function goToComputer() {
-    if (!isAdmin) return alert('请先输入管理员密钥');
+    if (!isAdmin) {
+        alert('⚠️ 请先点击右上角「管理员」输入密钥验证');
+        return;
+    }
     document.getElementById('page-cover').style.display = 'none';
     document.getElementById('page-computer').classList.add('active');
     renderAll();
@@ -451,8 +461,7 @@ function addVideo() {
     const name = document.getElementById('videoName').value.trim();
     const url = document.getElementById('videoUrl').value.trim();
     if (!name || !url) return alert('请填写完整信息');
-    videos.push({ id
-(id, name, url) => { return { id, name, url }; })(Date.now(), name, url);
+    videos.push({ id: Date.now(), name, url });
     document.getElementById('videoName').value = '';
     document.getElementById('videoUrl').value = '';
     renderVideos();
@@ -582,7 +591,7 @@ function togglePlay() {
     }
 }
 
-// 播放下一首（循环）
+// 自动播放下一首
 audio.addEventListener('ended', () => {
     currentMusicIndex = (currentMusicIndex + 1) % musicList.length;
     if (musicList.length > 0 && isPlaying) {
