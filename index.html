@@ -40,6 +40,17 @@
         .volume-slider { width: 100px; }
         .hidden-section { display: none; }
         .hidden-section.active { display: block; }
+                .del-btn {
+            background: #e53935;
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .del-btn:hover { background: #c62828; }
+
     </style>
 </head>
 <body>
@@ -78,7 +89,7 @@
                 <input type="text" id="photoUrl" placeholder="输入图片链接">
                 <button class="add-btn" id="add-photo-btn">添加照片</button>
             </div>
-            <table><thead><tr><th>预览</th><th>删除</th></tr></thead><tbody id="photos-body"></tbody></table>
+            <table><thead><tr><th>预览</th></tr></thead><tbody id="photos-body"></tbody></table>
         </div>
         <div id="sec-videos" class="hidden-section">
             <h3 class="section-title">🎬 视频库</h3>
@@ -87,7 +98,7 @@
                 <input type="text" id="videoUrl" placeholder="视频链接">
                 <button class="add-btn" id="add-video-btn">添加视频</button>
             </div>
-            <table><thead><tr><th>名称</th><th>删除</th></tr></thead><tbody id="videos-body"></tbody></table>
+            <table><thead><tr><th>名称</th></tr></thead><tbody id="videos-body"></tbody></table>
         </div>
         <div id="sec-messages" class="hidden-section">
             <h3 class="section-title">💬 留言区</h3>
@@ -96,7 +107,7 @@
                 <input type="text" id="msgText" placeholder="留言内容">
                 <button class="add-btn" id="add-msg-btn">发送留言</button>
             </div>
-            <table><thead><tr><th>内容</th><th>删除</th></tr></thead><tbody id="msgs-body"></tbody></table>
+            <table><thead><tr><th>内容</th></tr></thead><tbody id="msgs-body"></tbody></table>
         </div>
         <div id="sec-music" class="hidden-section">
             <h3 class="section-title">🎵 音乐管理</h3>
@@ -111,7 +122,7 @@
                 <input type="text" id="musicUrl" placeholder="音乐链接">
                 <button class="add-btn" id="add-music-btn">添加音乐</button>
             </div>
-            <table><thead><tr><th>名称</th><th>删除</th></tr></thead><tbody id="music-body"></tbody></table>
+            <table><thead><tr><th>名称</th></tr></thead><tbody id="music-body"></tbody></table>
         </div>
     </div>
 </div>
@@ -229,7 +240,7 @@ window.confirmDeletePhoto = function(id) {
     if (confirm('确定删除？')) { photos = photos.filter(p=>p.id!==id); renderPhotos(); }
 };
 function renderPhotos() {
-    document.getElementById('photos-body').innerHTML = photos.map(p=>`<tr><td><img src="${p.url}" class="photo-preview"></td><td><span class="del-yes" onclick="confirmDeletePhoto(${p.id})">Yes</span><span class="del-no">No</span></td></tr>`).join('');
+    document.getElementById('photos-body').innerHTML = photos.map(p=>`<tr><td><img src="${p.url}" class="photo-preview"></td><td><button class="del-btn" onclick="confirmDeletePhoto(${p.id})">删除</button></td></tr>`).join('');
     document.getElementById('p-photos-list').innerHTML = photos.map(p=>`<div><img src="${p.url}" style="width:100%;border-radius:6px;"></div>`).join('');
 }
 function addVideo() {
@@ -245,7 +256,7 @@ window.confirmDeleteVideo = function(id) {
     if (confirm('确定删除？')) { videos = videos.filter(v=>v.id!==id); renderVideos(); }
 };
 function renderVideos() {
-    document.getElementById('videos-body').innerHTML = videos.map(v=>`<tr><td>${v.name}</td><td><span class="del-yes" onclick="confirmDeleteVideo(${v.id})">Yes</span><span class="del-no">No</span></td></tr>`).join('');
+    document.getElementById('videos-body').innerHTML = videos.map(v=>`<tr><td>${v.name}</td><td><button class="del-btn" onclick="confirmDeleteVideo(${v.id})">删除</button></td></tr>`).join('');
     document.getElementById('p-videos-list').innerHTML = videos.map(v=>`<div style="background:#fff;padding:12px;border-radius:6px;margin-bottom:10px;"><p><strong>${v.name}</strong></p><video src="${v.url}" controls style="width:100%;max-width:400px;margin-top:8px;"></video></div>`).join('');
 }
 function addMessage() {
@@ -270,7 +281,7 @@ window.confirmDeleteMsg = function(id) {
     if (confirm('确定删除这条留言？')) { messages = messages.filter(m=>m.id!==id); renderMessages(); }
 };
 function renderMessages() {
-    document.getElementById('msgs-body').innerHTML = messages.map(m=>`<tr><td><strong>${m.name}：</strong>${m.text}</td><td><span class="del-yes" onclick="confirmDeleteMsg(${m.id})">Yes</span><span class="del-no">No</span></td></tr>`).join('');
+    document.getElementById('msgs-body').innerHTML = messages.map(m=>`<tr><td><strong>${m.name}：</strong>${m.text}</td><td><button class="del-btn" onclick="confirmDeleteMsg(${m.id})">删除</button></td></tr>`).join('');
     document.getElementById('p-msgs-list').innerHTML = messages.map(m=>`<div style="background:#fff;padding:12px;border-radius:6px;margin-bottom:10px;border-left:3px solid #00838f;"><strong>${m.name}</strong><p style="margin-top:5px;">${m.text}</p></div>`).join('');
 }
 function addMusic() {
@@ -291,7 +302,7 @@ window.confirmDeleteMusic = function(id) {
     }
 };
 function renderMusic() {
-    document.getElementById('music-body').innerHTML = musicList.map(m=>`<tr><td>${m.name}</td><td><span class="del-yes" onclick="confirmDeleteMusic(${m.id})">Yes</span><span class="del-no">No</span></td></tr>`).join('');
+    document.getElementById('music-body').innerHTML = musicList.map(m=>`<tr><td>${m.name}</td><td><button class="del-btn" onclick="confirmDeleteMusic(${m.id})">删除</button></td></tr>`).join('');
 }
 function togglePlay() {
     if (musicList.length === 0) return alert('请先添加音乐');
