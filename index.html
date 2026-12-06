@@ -8,7 +8,6 @@
         * {margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif;}
         html, body {height: 100%;}
 
-        /* ========== 首页布局 - 真正自适应 ========== */
         #home-page {
             display: flex;
             align-items: center;
@@ -52,8 +51,8 @@
             transition: all 0.3s ease;
         }
         .page-btn:hover {transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,131,143,0.35);}
+        .page-btn .en {display: block; font-size: 14px; opacity: 0.9; margin-top: 4px;}
 
-        /* ========== 手机适配 ========== */
         @media (max-width: 900px) {
             #home-page {
                 flex-direction: column;
@@ -72,7 +71,6 @@
             .page-btn {width: 100%; max-width: 280px; padding: 18px 30px; font-size: 20px;}
         }
 
-        /* 右上角音乐控制 - 保持原样 */
         #music-control {
             position: fixed;
             top: 15px;
@@ -107,7 +105,6 @@
         #volume-bar {flex: 1; height: 5px; -webkit-appearance: none; background: #ddd; border-radius: 2px;}
         #volume-bar::-webkit-slider-thumb {-webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #00838f;}
 
-        /* 右下角管理员入口 - 保持原样 */
         #admin-btn-wrap {
             position: fixed;
             bottom: 20px;
@@ -154,7 +151,6 @@
             font-size: 14px;
         }
 
-        /* ========== 管理面板 - 宽松舒服版 + 美化上传按钮 ✨ ========== */
         #admin-panel {
             position: fixed;
             top: 0;
@@ -261,61 +257,37 @@
             box-shadow: 0 0 0 4px rgba(0,131,143,0.1);
         }
 
-        /* ========== ✨ 美化文件上传按钮 - 隐藏默认丑按钮 ========== */
-        .file-input-wrapper {
-            position: relative;
-            overflow: hidden;
-            display: inline-block;
-        }
-        .file-input-wrapper input[type="file"] {
-            position: absolute;
-            left: 0;
-            top: 0;
-            opacity: 0;
-            width: 100%;
-            height: 100%;
-            cursor: pointer;
-        }
-        .file-btn {
-            padding: 12px 24px;
+        .file-row {display: flex; align-items: center; gap: 12px; flex-wrap: wrap;}
+        .file-input-btn {
+            padding: 10px 20px;
             background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
             color: #00695c;
             border: 2px solid #80cbc4;
-            border-radius: 10px;
+            border-radius: 8px;
             font-size: 14px;
-            font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
-            white-space: nowrap;
+            transition: all 0.3s;
         }
-        .file-btn:hover {
+        .file-input-btn:hover {
             background: linear-gradient(135deg, #b2dfdb, #80cbc4);
-            border-color: #009688;
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,131,143,0.15);
         }
-        .file-name-display {
-            font-size: 14px;
-            color: #546e7a;
-            max-width: 200px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+        .file-input-btn input {display: none;}
+        .file-name {font-size: 14px; color: #546e7a;}
 
         .add-btn {
-            padding: 12px 28px;
+            padding: 10px 24px;
             border: none;
-            border-radius: 10px;
+            border-radius: 8px;
             background: linear-gradient(135deg, #00838f, #00aab8);
             color: #fff;
             cursor: pointer;
             font-size: 15px;
             font-weight: 500;
             box-shadow: 0 4px 10px rgba(0,131,143,0.3);
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s;
         }
-        .add-btn:hover {transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,131,143,0.35);}
+        .add-btn:hover {transform: translateY(-2px);}
 
         table {
             width: 100%;
@@ -354,12 +326,10 @@
             transition: transform 0.2s;
         }
         .del-btn:hover {transform: scale(1.05);}
-        .page-btn .en {display: block; font-size: 14px; opacity: 0.9; margin-top: 4px;}
     </style>
 </head>
 <body>
 
-<!-- 右上角音乐控制 -->
 <div id="music-control">
     <div class="music-top">
         <button id="music-btn">播放</button>
@@ -376,24 +346,22 @@
     </div>
 </div>
 
-<!-- 首页 -->
 <div id="home-page">
     <div class="photo-area">
         <img src="poster.png" alt="封面照片">
     </div>
     <div class="btns-area">
         <button class="page-btn" id="btn-computer">
-            电脑版<br>
+            电脑版
             <span class="en">Desktop Version</span>
         </button>
         <button class="page-btn" id="btn-phone">
-            手机版<br>
+            手机版
             <span class="en">Mobile Version</span>
         </button>
     </div>
 </div>
 
-<!-- 右下角管理员入口 -->
 <div id="admin-btn-wrap">
     <button id="admin-btn">管理员</button>
     <div id="admin-login-box">
@@ -403,7 +371,6 @@
     </div>
 </div>
 
-<!-- 管理面板 -->
 <div id="admin-panel">
     <div class="panel-header">
         <h2>🎛️ 管理中心</h2>
@@ -416,16 +383,15 @@
         <div class="tab" data-tab="music">🎵 音乐</div>
     </div>
 
-    <!-- 🖼️ 照片 -->
     <div class="tab-content active" id="tab-photos">
         <h3>🖼️ 照片库管理</h3>
         <div class="add-form">
             <input type="text" id="photo-name" placeholder="📝 输入照片名称">
-            <div class="file-input-wrapper">
-                <button class="file-btn" id="photo-file-btn">📁 选择文件</button>
-                <input type="file" id="photo-file" accept="image/*" onchange="updateFileName(this, 'photo-file-name')">
-            </div>
-            <span class="file-name-display" id="photo-file-name">未选择文件</span>
+            <label class="file-input-btn">
+                📁 选择文件
+                <input type="file" id="photo-file" accept="image/*" onchange="showFileName(this, 'photo-name-show')">
+            </label>
+            <span class="file-name" id="photo-name-show">未选择文件</span>
             <button class="add-btn" id="add-photo">➕ 添加照片</button>
         </div>
         <table>
@@ -434,16 +400,15 @@
         </table>
     </div>
 
-    <!-- 🎬 视频 -->
     <div class="tab-content" id="tab-videos">
         <h3>🎬 视频库管理</h3>
         <div class="add-form">
             <input type="text" id="video-name" placeholder="📝 输入视频名称">
-            <div class="file-input-wrapper">
-                <button class="file-btn" id="video-file-btn">📁 选择文件</button>
-                <input type="file" id="video-file" accept="video/*" onchange="updateFileName(this, 'video-file-name')">
-            </div>
-            <span class="file-name-display" id="video-file-name">未选择文件</span>
+            <label class="file-input-btn">
+                📁 选择文件
+                <input type="file" id="video-file" accept="video/*" onchange="showFileName(this, 'video-name-show')">
+            </label>
+            <span class="file-name" id="video-name-show">未选择文件</span>
             <button class="add-btn" id="add-video">➕ 添加视频</button>
         </div>
         <table>
@@ -452,7 +417,6 @@
         </table>
     </div>
 
-    <!-- 💬 留言 -->
     <div class="tab-content" id="tab-messages">
         <h3>💬 留言列表</h3>
         <table>
@@ -461,16 +425,15 @@
         </table>
     </div>
 
-    <!-- 🎵 音乐 -->
     <div class="tab-content" id="tab-music">
         <h3>🎵 音乐库管理</h3>
         <div class="add-form">
             <input type="text" id="music-name" placeholder="📝 输入歌曲名称">
-            <div class="file-input-wrapper">
-                <button class="file-btn" id="music-file-btn">📁 选择文件</button>
-                <input type="file" id="music-file" accept="audio/*" onchange="updateFileName(this, 'music-file-name')">
-            </div>
-            <span class="file-name-display" id="music-file-name">未选择文件</span>
+            <label class="file-input-btn">
+                📁 选择文件
+                <input type="file" id="music-file" accept="audio/*" onchange="showFileName(this, 'music-name-show')">
+            </label>
+            <span class="file-name" id="music-name-show">未选择文件</span>
             <button class="add-btn" id="add-music">➕ 添加音乐</button>
         </div>
         <table>
@@ -483,15 +446,14 @@
 <audio id="audio-player">
 
 <script>
-// 更新文件名显示
-function updateFileName(input, displayId) {
-    const display = document.getElementById(displayId);
+function showFileName(input, targetId) {
+    const el = document.getElementById(targetId);
     if (input.files && input.files[0]) {
-        display.textContent = input.files[0].name;
-        display.style.color = '#00695c';
+        el.textContent = '✅ ' + input.files[0].name;
+        el.style.color = '#00695c';
     } else {
-        display.textContent = '未选择文件';
-        display.style.color = '#546e7a';
+        el.textContent = '未选择文件';
+        el.style.color = '#546e7a';
     }
 }
 
@@ -555,8 +517,8 @@ document.getElementById('add-photo').onclick = function() {
         photos.push({id: Date.now(), name: name, url: e.target.result});
         document.getElementById('photo-name').value = '';
         document.getElementById('photo-file').value = '';
-        document.getElementById('photo-file-name').textContent = '未选择文件';
-        document.getElementById('photo-file-name').style.color = '#546e7a';
+        document.getElementById('photo-name-show').textContent = '未选择文件';
+        document.getElementById('photo-name-show').style.color = '#546e7a';
         renderPhotos();
         alert('✅ 照片添加成功！');
     };
@@ -585,8 +547,8 @@ document.getElementById('add-video').onclick = function() {
         videos.push({id: Date.now(), name: name, url: e.target.result});
         document.getElementById('video-name').value = '';
         document.getElementById('video-file').value = '';
-        document.getElementById('video-file-name').textContent = '未选择文件';
-        document.getElementById('video-file-name').style.color = '#546e7a';
+        document.getElementById('video-name-show').textContent = '未选择文件';
+        document.getElementById('video-name-show').style.color = '#546e7a';
         renderVideos();
         alert('✅ 视频添加成功！');
     };
@@ -617,29 +579,21 @@ function renderMessages() {
     ).join('');
 }
 
-// 🎵 音乐 - 修复版
+// 🎵 音乐
 document.getElementById('add-music').onclick = function() {
     const name = document.getElementById('music-name').value.trim();
-    const fileInput = document.getElementById('music-file');
-    const file = fileInput.files[0];
-    
+    const file = document.getElementById('music-file').files[0];
     if (!name) return alert('请输入歌曲名称');
     if (!file) return alert('请选择音乐文件');
-    
-    console.log('文件已选择:', file.name, file.type, file.size);
-    
     const reader = new FileReader();
     reader.onload = function(e) {
         musicList.push({id: Date.now(), name: name, url: e.target.result});
         document.getElementById('music-name').value = '';
         document.getElementById('music-file').value = '';
-        document.getElementById('music-file-name').textContent = '未选择文件';
-        document.getElementById('music-file-name').style.color = '#546e7a';
+        document.getElementById('music-name-show').textContent = '未选择文件';
+        document.getElementById('music-name-show').style.color = '#546e7a';
         renderMusic();
         alert('✅ 音乐添加成功！共 ' + musicList.length + ' 首');
-    };
-    reader.onerror = function() {
-        alert('❌ 文件读取失败，请重试');
     };
     reader.readAsDataURL(file);
 };
