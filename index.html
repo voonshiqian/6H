@@ -3,103 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>沐恩成长 筑梦未来</title>
+    <title>毕业回忆录</title>
     <style>
-        * {margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", "PingFang SC", sans-serif;}
-        html, body {height: 100%;}
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif;}
+        body {height: 100vh;}
 
-        #adminSidebar {
-            position: fixed;
-            top: 0;
-            left: -300px;
-            width: 260px;
-            height: 100vh;
-            background: #fff;
-            box-shadow: 2px 0 12px rgba(0,0,0,0.15);
-            z-index: 100001;
-            transition: left 0.3s ease;
-        }
-        #adminSidebar.open {left: 0;}
-        #adminOverlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.4);
-            z-index: 100000;
-            display: none;
-        }
-        .admin-sidebar-header {
+        /* 首页布局 */
+        #home-page {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 16px 20px;
-            background: #00838f;
-            color: #fff;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            gap: 40px;
         }
-        .close-admin-sidebar {
-            background: none;
+        .photo-area {
+            width: 33.33%;
+            height: 80vh;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+        .photo-area img {max-width: 100%; max-height: 100%;}
+        .btns-area {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .page-btn {
+            padding: 18px 36px;
+            font-size: 20px;
             border: none;
-            font-size: 22px;
+            border-radius: 8px;
+            background: #00838f;
             color: #fff;
             cursor: pointer;
         }
-        .admin-sidebar-body {padding: 12px 0;}
-        .admin-menu-item {padding: 14px 22px; cursor: pointer;}
-        .admin-menu-item:hover {background: #e0f2f1;}
 
-        .admin-top {
+        /* 右上角音乐控制 */
+        #music-control {
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f0f0f0;
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+        #music-control button {
+            padding: 5px 12px;
+            border: none;
+            border-radius: 4px;
+            background: #00838f;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        /* 右下角管理员 */
+        #admin-btn-wrap {
             position: fixed;
             bottom: 20px;
             right: 20px;
-            z-index: 999999;
+            z-index: 100;
         }
-        .admin-btn {
+        #admin-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
             background: #444;
             color: #fff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-size: 15px;
             cursor: pointer;
         }
-        .admin-box {
+        #admin-login-box {
             display: none;
             position: absolute;
-            bottom: 45px;
+            bottom: 40px;
             right: 0;
             background: #fff;
             padding: 16px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
             width: 200px;
         }
-        .admin-box.show {display: block;}
-        .admin-box input {width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px;}
-        .admin-box button {
-            padding: 6px 12px;
-            background: #00838f;
-            color: #fff;
+        #admin-login-box.show {display: block;}
+        #admin-login-box input {
+            width: 100%;
+            padding: 6px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #admin-login-box button {
+            width: 100%;
+            padding: 6px;
             border: none;
             border-radius: 4px;
+            background: #00838f;
+            color: #fff;
             cursor: pointer;
-            width: 100%;
         }
 
-        #page-cover {
-            display: flex;
-            min-height: 100vh;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            gap: 40px;
-            flex-wrap: wrap;
+        /* 管理面板 */
+        #admin-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 200;
+            display: none;
+            overflow-y: auto;
         }
-        .cover-right {display: flex; flex-direction: column; gap: 24px;}
-        .device-btn {
-            padding: 16px 32px;
-            font-size: 18px;
-            border: none;
-            border-radius: 8px;
+        #admin-panel.show {display: block;}
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
             background: #00838f;
+            color: #fff;
+        }
+        .close-panel {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+        }
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        .tab.active {border-bottom-color: #00838f; color: #00838f;}
+        .tab-content {
+            padding: 24px;
+            display: none;
+        }
+        .tab-content.active {display: block;}
+        .add-form {
+            background: #f9f9f9;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .add-form input {
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .add-btn {
+            padding: 6px 16px;
+            border: none;
+            border-radius: 4px;
+            background: #00838f;
+            color: #fff;
+            cursor: pointer;
+        }
+        table {width: 100%; border-collapse: collapse;}
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .del-btn {
+            padding: 4px 10px;
+            border: none;
+            border-radius: 4px;
+            background: #e57373;
             color: #fff;
             cursor: pointer;
         }
@@ -107,85 +192,256 @@
 </head>
 <body>
 
-<div id="adminOverlay"></div>
-<div id="adminSidebar">
-    <div class="admin-sidebar-header">
-        <h3>🔐 管理菜单</h3>
-        <button class="close-admin-sidebar" id="closeAdminSidebar">&times;</button>
+<!-- 右上角音乐控制 -->
+<div id="music-control">
+    <button id="music-btn">播放</button>
+    <span id="music-name">未播放</span>
+</div>
+
+<!-- 首页 -->
+<div id="home-page">
+    <div class="photo-area">
+        <img src="poster.png" alt="封面照片">
     </div>
-    <div class="admin-sidebar-body">
-        <div class="admin-menu-item">📷 照片管理</div>
-        <div class="admin-menu-item">🎬 视频管理</div>
-        <div class="admin-menu-item">💬 留言管理</div>
-        <div class="admin-menu-item">🎵 音乐管理</div>
+    <div class="btns-area">
+        <button class="page-btn" id="btn-computer">电脑版</button>
+        <button class="page-btn" id="btn-phone">手机版</button>
     </div>
 </div>
 
-<div id="page-cover">
-    <div class="cover-right">
-        <button class="device-btn" id="btn-computer">电脑版 Computer</button>
-        <button class="device-btn" id="btn-phone">手机版 Phone</button>
-    </div>
-    <div class="admin-top">
-        <button class="admin-btn" id="admin-toggle-btn">🔒 管理员</button>
-        <div class="admin-box" id="adminBox">
-            <p>输入管理员密钥</p>
-            <input type="password" id="adminKeyInput">
-            <button id="admin-confirm-btn">确认</button>
-        </div>
+<!-- 右下角管理员入口 -->
+<div id="admin-btn-wrap">
+    <button id="admin-btn">管理员</button>
+    <div id="admin-login-box">
+        <p>输入密钥</p>
+        <input type="password" id="admin-key-input">
+        <button id="admin-login-confirm">进入</button>
     </div>
 </div>
+
+<!-- 管理面板 -->
+<div id="admin-panel">
+    <div class="panel-header">
+        <h2>管理菜单</h2>
+        <button class="close-panel" id="close-panel">&times;</button>
+    </div>
+    <div class="tabs">
+        <div class="tab active" data-tab="photos">照片</div>
+        <div class="tab" data-tab="videos">视频</div>
+        <div class="tab" data-tab="messages">留言</div>
+        <div class="tab" data-tab="music">音乐</div>
+    </div>
+
+    <!-- 照片 -->
+    <div class="tab-content active" id="tab-photos">
+        <h3>照片库</h3>
+        <div class="add-form">
+            <input type="text" id="photo-name" placeholder="照片名称">
+            <input type="file" id="photo-file" accept="image/*">
+            <button class="add-btn" id="add-photo">添加</button>
+        </div>
+        <table>
+            <thead><tr><th>名字</th><th style="width:80px;">操作</th></tr></thead>
+            <tbody id="photo-list"></tbody>
+        </table>
+    </div>
+
+    <!-- 视频 -->
+    <div class="tab-content" id="tab-videos">
+        <h3>视频库</h3>
+        <div class="add-form">
+            <input type="text" id="video-name" placeholder="视频名称">
+            <input type="file" id="video-file" accept="video/*">
+            <button class="add-btn" id="add-video">添加</button>
+        </div>
+        <table>
+            <thead><tr><th>名字</th><th style="width:80px;">操作</th></tr></thead>
+            <tbody id="video-list"></tbody>
+        </table>
+    </div>
+
+    <!-- 留言 -->
+    <div class="tab-content" id="tab-messages">
+        <h3>留言列表</h3>
+        <table>
+            <thead><tr><th>内容</th><th style="width:80px;">操作</th></tr></thead>
+            <tbody id="message-list"></tbody>
+        </table>
+    </div>
+
+    <!-- 音乐 -->
+    <div class="tab-content" id="tab-music">
+        <h3>音乐库</h3>
+        <div class="add-form">
+            <input type="text" id="music-name" placeholder="歌曲名称">
+            <input type="file" id="music-file" accept="audio/*">
+            <button class="add-btn" id="add-music">添加</button>
+        </div>
+        <table>
+            <thead><tr><th>名字</th><th style="width:80px;">操作</th></tr></thead>
+            <tbody id="music-list"></tbody>
+        </table>
+    </div>
+</div>
+
+<audio id="audio-player">
 
 <script>
 const ADMIN_KEY = 'VSQian6H';
 let isAdmin = false;
+let photos = [];
+let videos = [];
+let messages = [];
+let musicList = [];
+let isPlaying = false;
+const audio = document.getElementById('audio-player');
 
-function openAdminSidebar() {
-    document.getElementById('adminSidebar').classList.add('open');
-    document.getElementById('adminOverlay').style.display = 'block';
-}
-function closeAdminSidebar() {
-    document.getElementById('adminSidebar').classList.remove('open');
-    document.getElementById('adminOverlay').style.display = 'none';
-}
+// 首页按钮
+document.getElementById('btn-computer').onclick = function() {
+    alert('🚧 正在开发中，敬请期待！');
+};
+document.getElementById('btn-phone').onclick = function() {
+    alert('🚧 正在开发中，敬请期待！');
+};
 
-// 页面加载完成后绑定事件
-document.addEventListener('DOMContentLoaded', function() {
-    // 设备按钮 - 只弹提示不跳转
-    document.getElementById('btn-computer').onclick = function() {
-        alert('🚧 电脑版正在开发中，敬请期待！');
-    };
-    document.getElementById('btn-phone').onclick = function() {
-        alert('🚧 手机版正在开发中，敬请期待！');
-    };
+// 管理员登录
+document.getElementById('admin-btn').onclick = function() {
+    if (!isAdmin) {
+        document.getElementById('admin-login-box').classList.toggle('show');
+    } else {
+        document.getElementById('admin-panel').classList.add('show');
+    }
+};
+document.getElementById('admin-login-confirm').onclick = function() {
+    const key = document.getElementById('admin-key-input').value;
+    if (key === ADMIN_KEY) {
+        isAdmin = true;
+        document.getElementById('admin-login-box').classList.remove('show');
+        document.getElementById('admin-panel').classList.add('show');
+    } else {
+        alert('密钥错误');
+    }
+};
+document.getElementById('close-panel').onclick = function() {
+    document.getElementById('admin-panel').classList.remove('show');
+};
 
-    // 管理员按钮
-    document.getElementById('admin-toggle-btn').onclick = function() {
-        if (!isAdmin) {
-            document.getElementById('adminBox').classList.toggle('show');
-        } else {
-            openAdminSidebar();
-        }
-    };
-
-    // 关闭管理菜单
-    document.getElementById('closeAdminSidebar').onclick = closeAdminSidebar;
-    document.getElementById('adminOverlay').onclick = closeAdminSidebar;
-
-    // 管理员确认
-    document.getElementById('admin-confirm-btn').onclick = function() {
-        const input = document.getElementById('adminKeyInput').value;
-        if (input === ADMIN_KEY) {
-            isAdmin = true;
-            document.getElementById('adminBox').classList.remove('show');
-            document.getElementById('admin-toggle-btn').textContent = '⚙️ 管理菜单';
-            alert('✅ 验证成功！');
-            openAdminSidebar();
-        } else {
-            alert('❌ 密钥错误');
-        }
+// 标签切换
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.onclick = function() {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('tab-' + this.dataset.tab).classList.add('active');
     };
 });
+
+// 照片
+document.getElementById('add-photo').onclick = function() {
+    const name = document.getElementById('photo-name').value.trim();
+    const file = document.getElementById('photo-file').files[0];
+    if (!name || !file) return alert('请填写名称并选择文件');
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        photos.push({id: Date.now(), name: name, url: e.target.result});
+        document.getElementById('photo-name').value = '';
+        document.getElementById('photo-file').value = '';
+        renderPhotos();
+    };
+    reader.readAsDataURL(file);
+};
+window.delPhoto = function(id) {
+    if (confirm('确定删除？')) {
+        photos = photos.filter(p => p.id !== id);
+        renderPhotos();
+    }
+};
+function renderPhotos() {
+    document.getElementById('photo-list').innerHTML = photos.map(p =>
+        `<tr><td>${p.name}</td><td><button class="del-btn" onclick="delPhoto(${p.id})">删除</button></td></tr>`
+    ).join('');
+}
+
+// 视频
+document.getElementById('add-video').onclick = function() {
+    const name = document.getElementById('video-name').value.trim();
+    const file = document.getElementById('video-file').files[0];
+    if (!name || !file) return alert('请填写名称并选择文件');
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        videos.push({id: Date.now(), name: name, url: e.target.result});
+        document.getElementById('video-name').value = '';
+        document.getElementById('video-file').value = '';
+        renderVideos();
+    };
+    reader.readAsDataURL(file);
+};
+window.delVideo = function(id) {
+    if (confirm('确定删除？')) {
+        videos = videos.filter(v => v.id !== id);
+        renderVideos();
+    }
+};
+function renderVideos() {
+    document.getElementById('video-list').innerHTML = videos.map(v =>
+        `<tr><td>${v.name}</td><td><button class="del-btn" onclick="delVideo(${v.id})">删除</button></td></tr>`
+    ).join('');
+}
+
+// 留言（手动添加示例，后续可自行扩展留言功能）
+window.delMessage = function(id) {
+    if (confirm('确定删除？')) {
+        messages = messages.filter(m => m.id !== id);
+        renderMessages();
+    }
+};
+function renderMessages() {
+    document.getElementById('message-list').innerHTML = messages.map(m =>
+        `<tr><td>${m.text}</td><td><button class="del-btn" onclick="delMessage(${m.id})">删除</button></td></tr>`
+    ).join('');
+}
+
+// 音乐
+document.getElementById('add-music').onclick = function() {
+    const name = document.getElementById('music-name').value.trim();
+    const file = document.getElementById('music-file').files[0];
+    if (!name || !file) return alert('请填写名称并选择文件');
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        musicList.push({id: Date.now(), name: name, url: e.target.result});
+        document.getElementById('music-name').value = '';
+        document.getElementById('music-file').value = '';
+        renderMusic();
+    };
+    reader.readAsDataURL(file);
+};
+window.delMusic = function(id) {
+    if (confirm('确定删除？')) {
+        musicList = musicList.filter(m => m.id !== id);
+        renderMusic();
+    }
+};
+function renderMusic() {
+    document.getElementById('music-list').innerHTML = musicList.map(m =>
+        `<tr><td>${m.name}</td><td><button class="del-btn" onclick="delMusic(${m.id})">删除</button></td></tr>`
+    ).join('');
+}
+
+// 音乐播放控制
+document.getElementById('music-btn').onclick = function() {
+    if (musicList.length === 0) return alert('请先添加音乐');
+    if (!isPlaying) {
+        audio.src = musicList[0].url;
+        audio.play();
+        isPlaying = true;
+        this.textContent = '暂停';
+        document.getElementById('music-name').textContent = musicList[0].name;
+    } else {
+        audio.pause();
+        isPlaying = false;
+        this.textContent = '播放';
+    }
+};
 </script>
 
 </body>
