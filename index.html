@@ -6,497 +6,282 @@
     <link rel="icon" href="data:,">
     <title>沐恩成长 · 筑梦未来 | 毕业回忆录</title>
     <style>
-        * {margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", "PingFang SC", sans-serif;}
-        html, body {height: 100%; overflow-x: hidden;}
-        
-        .page {display: none; min-height: 100vh; width: 100%; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.5s ease; padding: 20px;}
-        .page.active {display: flex; flex-direction: column; opacity: 1; z-index: 10;}
-        .center {flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px;}
-        
-        .bottom-nav {position: fixed; bottom: 30px; right: 30px; z-index: 100; display: flex; gap: 15px;}
-        .bottom-nav.left {right: auto; left: 30px;}
-        .next-btn, .prev-btn {padding: 14px 28px; font-size: 1rem; font-weight: bold; background: #FFD700; color: #000; border: none; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(255,215,0,0.35); opacity: 0; transition: opacity 0.8s ease;}
-        .next-btn.show, .prev-btn.show {opacity: 1;}
-        .next-btn:hover, .prev-btn:hover {transform: scale(1.05);}
-        
-        .admin-btn {position: fixed; top: 15px; right: 15px; z-index: 9999; padding: 10px 18px; background: rgba(0,0,0,0.6); color: #fff; border: none; border-radius: 6px; cursor: pointer; display: none;}
-        body.show-admin-btn .admin-btn {display: block;}
-        
-        .admin-modal {position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 10000;}
-        .admin-modal.show {display: flex;}
-        .admin-box {background: #fff; padding: 30px; border-radius: 12px; text-align: center; max-width: 360px; width: 90%;}
-        .admin-box input {width: 100%; padding: 10px; margin: 10px 0; border: 2px solid #ddd; border-radius: 6px;}
-        .admin-box button {padding: 8px 20px; background: #0057b8; color: #fff; border: none; border-radius: 6px; cursor: pointer; margin: 4px;}
-        .admin-box button.cancel {background: #888;}
-        
-        .music-player {position: fixed; top: 15px; left: 15px; z-index: 9999; background: rgba(0,0,0,0.6); color: #fff; padding: 8px 15px; border-radius: 6px; display: none; align-items: center; gap: 8px;}
-        .music-player.show {display: flex;}
-        .music-player button {background: none; color: #fff; border: none; cursor: pointer; font-size: 1rem;}
-        
-        .slide-text {font-size: clamp(1.1rem, 3.5vw, 1.8rem); color: #fff; line-height: 2; white-space: pre-wrap; text-align: center; max-width: 700px; opacity: 0; transition: all 1s ease; position: relative;}
-        .slide-text.from-left {transform: translateX(-50px);}
-        .slide-text.from-right {transform: translateX(50px);}
-        .slide-text.show {opacity: 1; transform: translateX(0);}
-        
-        .final-typing {font-size: clamp(1.5rem, 4vw, 2.2rem); color: #fff; line-height: 2; text-align: center; max-width: 800px; min-height: 200px;}
-        .cursor {display: inline-block; width: 3px; height: 1.2em; background: #fff; margin-left: 3px; animation: blink 0.8s infinite; vertical-align: text-bottom;}
-        @keyframes blink {0%,50%{opacity:1;} 51%,100%{opacity:0;}}
-        
-        #page-device {background: linear-gradient(135deg, #e8f5e9, #a5d6a7);}
-        #page-lang {background: linear-gradient(135deg, #e3f2fd, #bbdefb);}
-        #page-text-zh, #page-text-en {background: linear-gradient(180deg, #111 0%, #444 50%, #f0f0f0 100%);}
-        .intro-text {font-size: clamp(1.1rem, 3.5vw, 1.7rem); color: #E65100; line-height: 2; text-align: center; max-width: 700px; padding: 20px;}
-        #page-intro-zh, #page-intro-en {background: linear-gradient(135deg, #FFF8E1, #FFECB3, #FFE082);}
-        #page-photos {background: linear-gradient(135deg, #e0f7fa, #b2ebf2, #4dd0e1); padding-bottom: 100px;}
-        #page-video-intro-zh, #page-video-intro-en {background: linear-gradient(135deg, #FFF8E1, #FFECB3, #FFE082);}
-        #page-videos {background: linear-gradient(135deg, #E8F5E9, #C8E6C9, #A5D6A7); padding-bottom: 100px;}
-        #page-farewell-zh, #page-farewell-en {background: linear-gradient(135deg, #2c1810, #4a2c17, #1a1a1a);}
-        #page-msg-intro-zh, #page-msg-intro-en {background: linear-gradient(135deg, #E3F2FD, #BBDEFB, #90CAF9);}
-        #page-msgboard {background: linear-gradient(135deg, #E3F2FD, #BBDEFB, #90CAF9); padding-bottom: 120px;}
-        #page-end {background: linear-gradient(135deg, #0f0f23, #1a1a3e, #2c1854);}
-        
-        .device-title {font-size: clamp(1.5rem, 5vw, 2.5rem); color: #2E7D32; margin-bottom: 50px; font-weight: bold;}
-        .device-buttons {display: flex; flex-wrap: wrap; flex-direction: row; gap: 30px; width: 100%; max-width: 500px; justify-content: center;}
-        .device-btn {padding: 30px 50px; font-size: 1.2rem; font-weight: bold; background: #fff; color: #2E7D32; border: 3px solid #4CAF50; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px;}
-        .device-btn:hover {background: #4CAF50; color: #fff;}
-        .device-btn span.icon {font-size: 2.5rem;}
-        
-        .lang-title {font-size: clamp(1.5rem, 5vw, 2.5rem); color: #1565C0; margin-bottom: 50px; font-weight: bold;}
-        .lang-buttons {display: flex; flex-direction: column; gap: 30px; width: 100%; max-width: 320px;}
-        .lang-btn {padding: 25px 40px; font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: bold; background: #fff; color: #006064; border: 3px solid #00bcd4; border-radius: 12px; cursor: pointer;}
-        .lang-btn:hover {background: #00bcd4; color: #fff;}
-        
-        .gallery-title {text-align: center; color: #006064; font-size: clamp(1.4rem, 4vw, 2rem); margin: 25px 0;}
-        .upload-area {border: 3px dashed #00bcd4; border-radius: 10px; padding: 25px; text-align: center; margin: 20px auto; background: rgba(255,255,255,0.5); display: none; cursor: pointer; max-width: 400px;}
-        .admin-mode .upload-area.show {display: block;}
-        .gallery {display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; max-width: 1000px; margin: 0 auto; padding: 0 10px;}
-        .photo-card {background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1); position: relative;}
-        .photo-card img {width: 100%; height: 140px; object-fit: cover; cursor: zoom-in;}
-        .photo-card .name {padding: 8px; font-size: 0.85rem; color: #006064; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-        .photo-card .save-btn {position: absolute; bottom: 10px; right: 8px; background: rgba(0,188,212,0.9); color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;}
-        .photo-card .del-btn {position: absolute; top: 6px; right: 6px; background: #ef5350; color: #fff; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; display: none;}
-        .admin-mode .del-btn {display: flex; align-items: center; justify-content: center; font-size: 0.8rem;}
-        
-        .lightbox {position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; z-index: 1000;}
-        .lightbox.show {display: flex;}
-        .lightbox img {max-width: 95%; max-height: 85vh;}
-        .lightbox .close {position: absolute; top: 15px; right: 25px; color: #fff; font-size: 2rem; cursor: pointer;}
-        
-        .video-title {text-align: center; color: #2E7D32; font-size: clamp(1.4rem, 4vw, 2rem); margin: 25px 0;}
-        .video-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; padding: 0 10px;}
-        .video-card {background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.1); position: relative;}
-        .video-card video {width: 100%; height: 160px; background: #000;}
-        .video-card .name {padding: 10px; color: #2E7D32; font-weight: bold; font-size: 0.9rem;}
-        .video-card .del-btn {position: absolute; top: 8px; right: 8px; background: #ef5350; color: #fff; border: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; display: none;}
-        .admin-mode .video-card .del-btn {display: block;}
-        .add-video {border: 3px dashed #4CAF50; border-radius: 10px; padding: 30px; text-align: center; margin: 20px auto; background: rgba(255,255,255,0.5); display: none; cursor: pointer; max-width: 400px;}
-        .admin-mode .add-video.show {display: block;}
-        
-        .gold-text {color: #FFD700; font-weight: bold; text-align: center; text-shadow: 0 0 20px rgba(255,215,0,0.4); opacity: 0; transform: translateY(30px); transition: all 2s ease; margin-bottom: 40px; line-height: 1.8; font-size: clamp(1rem, 3vw, 1.4rem);}
-        .gold-text.show {opacity: 1; transform: translateY(0);}
-        .final-line {font-size: clamp(1.3rem, 4vw, 1.8rem); margin-top: 20px;}
-        
-        .msg-link {margin-top: 40px; padding: 15px 35px; font-size: 1.1rem; background: #1976D2; color: #fff; border: none; border-radius: 8px; cursor: pointer;}
-        .msg-link:hover {background: #1565C0;}
-        
-        .msg-title {text-align: center; color: #1565C0; font-size: clamp(1.4rem, 4vw, 2rem); margin: 25px 0;}
-        .msg-form {background: #fff; padding: 25px; border-radius: 12px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 600px; margin-left: auto; margin-right: auto;}
-        .msg-form input, .msg-form textarea {width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #BBDEFB; border-radius: 8px; font-size: 1rem;}
-        .msg-form .hint {font-size: 0.85rem; color: #666; margin-top: -10px; margin-bottom: 10px;}
-        .msg-form button {padding: 10px 25px; background: #1976D2; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem;}
-        .msg-item {background: #fff; padding: 18px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); max-width: 600px; margin-left: auto; margin-right: auto;}
-        .msg-name {font-weight: bold; color: #1565C0; margin-bottom: 8px;}
-        .msg-content {color: #333; line-height: 1.6; margin-bottom: 10px; white-space: pre-wrap;}
-        .msg-content img {max-width: 100%; border-radius: 6px; margin: 8px 0;}
-        .msg-actions {display: flex; gap: 15px; font-size: 0.9rem;}
-        .msg-actions span {cursor: pointer; color: #666;}
-        .msg-actions span:hover {color: #1976D2;}
-        .msg-reply {background: #f5f5f5; padding: 12px; border-radius: 6px; margin-top: 10px; margin-left: 15px; font-size: 0.95rem;}
-        .del-comment {background: #ef5350; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; display: none;}
-        .admin-mode .del-comment {display: inline-block; margin-top: 8px;}
-        
-        .fireworks {position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;}
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        @font-face {
+            font-family: 'JueJiangHei';
+            src: local('点字倔强黑'), local('JueJiangHei');
+        }
+        html, body {height: 100%; overflow: hidden; font-family: 'JueJiangHei', "Microsoft YaHei", sans-serif;}
+
+        /* 第1页：设备选择 */
+        #page-device {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            width: 100%;
+            background: url("https://p3-flow-image-sign.douyinpic.com/ocean-cloud-tos/38d71038399940319d7d49d49d19d963~tplv-vm5rns2888-image.image") no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* 左侧插画区域：占1/3宽度 */
+        .illustration-area {
+            width: 33.333%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .illustration-area img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        /* 右侧按钮区域 */
+        .button-area {
+            width: 66.667%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            padding-right: 5%;
+        }
+        .device-btn {
+            width: 320px;
+            padding: 25px 40px;
+            font-size: 1.8rem;
+            font-family: 'JueJiangHei', sans-serif;
+            font-weight: bold;
+            background: #fff;
+            color: #000;
+            border: 4px solid #000;
+            border-radius: 16px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .device-btn:hover {
+            background: #f0f8ff;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        /* 右上角管理员入口 */
+        .admin-corner {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        .admin-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-family: 'JueJiangHei', sans-serif;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .admin-btn:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        /* 管理员弹窗 */
+        .admin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        .admin-modal.show {
+            display: flex;
+        }
+        .admin-box {
+            background: #fff;
+            padding: 35px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .admin-box h3 {
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .admin-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .admin-box button {
+            padding: 10px 24px;
+            font-family: 'JueJiangHei', sans-serif;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 1rem;
+        }
+        .admin-box .confirm {
+            background: #0057b8;
+            color: #fff;
+        }
+        .admin-box .cancel {
+            background: #888;
+            color: #fff;
+        }
+
+        /* 侧边导航栏（管理员登录后显示） */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            padding-top: 60px;
+        }
+        .sidebar.show {
+            display: flex;
+        }
+        .sidebar-title {
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 1.2rem;
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .sidebar-item {
+            padding: 15px 25px;
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 1rem;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        .sidebar-item:hover {
+            background: #f0f8ff;
+        }
+
+        /* 音乐播放器 */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 18px;
+            border-radius: 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .music-player button {
+            background: #0057b8;
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .music-name {
+            font-family: 'JueJiangHei', sans-serif;
+            font-size: 0.9rem;
+            color: #333;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body>
 
-<button class="admin-btn" id="adminBtn" onclick="openAdmin()">🔐 管理员</button>
+<!-- 第1页：设备选择 -->
+<div id="page-device">
+    <!-- 左侧插画 1/3 -->
+    <div class="illustration-area">
+        <img src="https://p3-flow-image-sign.douyinpic.com/ocean-cloud-tos/38d71038399940319d7d49d49d19d963~tplv-vm5rns2888-image.image" alt="沐恩成长 筑梦未来">
+    </div>
 
-<div class="music-player" id="musicPlayer">
-    <button onclick="toggleMusic()" id="playBtn">▶</button>
-    <span id="musicName">背景音乐</span>
+    <!-- 右侧按钮 2/3 -->
+    <div class="button-area">
+        <button class="device-btn" onclick="goToPhone()">手机版phone</button>
+        <button class="device-btn" onclick="goToComputer()">电脑版computer</button>
+    </div>
+
+    <!-- 右上角管理员入口 -->
+    <div class="admin-corner">
+        <button class="admin-btn" onclick="openAdmin()">🔐 管理员</button>
+    </div>
 </div>
 
+<!-- 侧边导航栏（管理员登录后） -->
+<div class="sidebar" id="adminSidebar">
+    <div class="sidebar-title">管理中心</div>
+    <div class="sidebar-item" onclick="goTo('photo')">📷 照片库</div>
+    <div class="sidebar-item" onclick="goTo('video')">🎬 视频库</div>
+    <div class="sidebar-item" onclick="goTo('message')">💬 留言板</div>
+</div>
+
+<!-- 管理员弹窗 -->
 <div class="admin-modal" id="adminModal">
     <div class="admin-box">
         <h3>管理员入口</h3>
         <input type="password" id="adminPwd" placeholder="输入管理员密码">
         <br>
-        <button onclick="checkAdmin()">确认</button>
+        <button class="confirm" onclick="checkAdmin()">确认</button>
         <button class="cancel" onclick="closeAdmin()">取消</button>
     </div>
 </div>
 
-<!-- 第1页：设备选择 -->
-<div class="page active" id="page-device">
-    <div class="center">
-        <h1 class="device-title">欢迎来到毕业回忆录</h1>
-        <div class="device-buttons">
-            <button class="device-btn" onclick="goPage('page-lang')">
-                <span class="icon">💻</span>
-                电脑版
-            </button>
-            <button class="device-btn" onclick="goPage('page-lang')">
-                <span class="icon">📱</span>
-                手机版
-            </button>
-        </div>
-    </div>
-</div>
-
-<!-- 第2页：语言选择 -->
-<div class="page" id="page-lang">
-    <div class="center">
-        <h1 class="lang-title">欢迎来到毕业回忆录</h1>
-        <div class="lang-buttons">
-            <button class="lang-btn" onclick="selectLang('zh')">🇨🇳 华文 Chinese</button>
-            <button class="lang-btn" onclick="selectLang('en')">🇬🇧 English</button>
-        </div>
-    </div>
-</div>
-
-<!-- 第3页：开篇文字 -->
-<div class="page" id="page-text-zh">
-    <div class="center" id="textContainerZh"></div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-lang')">← 上一页</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn" id="textNextZh" onclick="goPage('page-intro-zh')">下一页 <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<div class="page" id="page-text-en">
-    <div class="center" id="textContainerEn"></div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-lang')">← Previous</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn" id="textNextEn" onclick="goPage('page-intro-en')">Next Page <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<!-- 第4页：引言 -->
-<div class="page" id="page-intro-zh">
-    <div class="center">
-        <p class="intro-text">各位家长，老师们以及亲爱的同学们<br>接下来我们一起看看我们之前的时光吧</p>
-    </div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-text-zh')">← 上一页</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn show" onclick="goPage('page-photos')">📷 照片库 <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<div class="page" id="page-intro-en">
-    <div class="center">
-        <p class="intro-text">Dear parents, teachers, and dear classmates<br>Let's look back at our wonderful memories together</p>
-    </div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-text-en')">← Previous</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn show" onclick="goPage('page-photos')">📷 Photo Gallery <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<!-- 第5页：照片库 -->
-<div class="page" id="page-photos">
-    <h2 class="gallery-title">📸 班级相册 / Class Album</h2>
-    <div class="upload-area" id="photoUpload" onclick="document.getElementById('photoInput').click()">
-        📤 点击上传照片<br>（可多选）
-    </div>
-    <input type="file" id="photoInput" accept="image/*" multiple onchange="addPhotos(event)" style="display:none;">
-    <div class
-    class="gallery" id="photoGallery"></div>
-    
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage(currentLang === 'en' ? 'page-intro-en' : 'page-intro-zh')">← 上一页</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn show" onclick="goPage(currentLang === 'en' ? 'page-video-intro-en' : 'page-video-intro-zh')">🎬 下一页 <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<div class="lightbox" id="photoLightbox" onclick="closeLightbox()">
-    <span class="close">&times;</span>
-    <img id="lightboxImg">
-</div>
-
-<!-- 第6页：视频引言 -->
-<div class="page" id="page-video-intro-zh">
-    <div class="center">
-        <div class="slide-text from-left" id="vIntroZh1"></div>
-        <div class="slide-text from-right" id="vIntroZh2"></div>
-    </div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-photos')">← 上一页</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn" id="vIntroNextZh" onclick="goPage('page-videos')">🎬 视频库 <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<div class="page" id="page-video-intro-en">
-    <div class="center">
-        <div class="slide-text from-left" id="vIntroEn1"></div>
-        <div class="slide-text from-right" id="vIntroEn2"></div>
-    </div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-photos')">← Previous</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn" id="vIntroNextEn" onclick="goPage('page-videos')">🎬 Video Gallery <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<!-- 第7页：视频库 -->
-<div class="page" id="page-videos">
-    <h2 class="video-title">🎬 视频库 / Videos</h2>
-    <div class="add-video" id="videoUpload" onclick="document.getElementById('videoInput').click()">
-        📤 点击上传视频
-    </div>
-    <input type="file" id="videoInput" accept="video/*" multiple onchange="addVideos(event)" style="display:none;">
-    <div class="video-grid" id="videoGrid"></div>
-    
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage(currentLang === 'en' ? 'page-video-intro-en' : 'page-video-intro-zh')">← 上一页</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn show" onclick="goPage(currentLang === 'en' ? 'page-farewell-en' : 'page-farewell-zh')">💌 寄语 <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<!-- 第8页：毕业寄语 -->
-<div class="page" id="page-farewell-zh">
-    <div class="center" id="farewellContainerZh"></div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-videos')">← 上一页</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn" id="farewellNextZh" onclick="goPage('page-msg-intro-zh')">✍️ 留言区 <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<div class="page" id="page-farewell-en">
-    <div class="center" id="farewellContainerEn"></div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-videos')">← Previous</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn" id="farewellNextEn" onclick="goPage('page-msg-intro-en')">✍️ Messages <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<!-- 第9页：留言区入口 -->
-<div class="page" id="page-msg-intro-zh">
-    <div class="center">
-        <p class="intro-text">各位家长，老师们以及亲爱的同学们<br>想要和朋友们最后说说话的可以进入留言区留言</p>
-        <button class="msg-link" onclick="goPage('page-msgboard')">✍️ 进入留言区</button>
-    </div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-farewell-zh')">← 上一页</button>
-    </div>
-</div>
-
-<div class="page" id="page-msg-intro-en">
-    <div class="center">
-        <p class="intro-text">Dear parents, teachers, and dear students<br>If you'd like to leave a message for friends, feel free to write below</p>
-        <button class="msg-link" onclick="goPage('page-msgboard')">✍️ Leave a Message</button>
-    </div>
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage('page-farewell-en')">← Previous</button>
-    </div>
-</div>
-
-<!-- 第10页：留言板 -->
-<div class="page" id="page-msgboard">
-    <h2 class="msg-title">💬 留言板 / Message Board</h2>
-    <div class="msg-form">
-        <input type="text" id="msgName" placeholder="您的姓名 / Your Name">
-        <textarea id="msgContent" rows="4" placeholder="写下你想说的话...&#10;📷 图片可粘贴链接，例如：https://example.com/photo.jpg"></textarea>
-        <div class="hint">💡 提示：留言内容所有人可见，图片请填写网络图片链接</div>
-        <button onclick="addMessage()">📝 提交留言 / Submit</button>
-    </div>
-    <div id="msgList"></div>
-    
-    <div class="bottom-nav left">
-        <button class="prev-btn show" onclick="goPage(currentLang === 'en' ? 'page-msg-intro-en' : 'page-msg-intro-zh')">← 上一页</button>
-    </div>
-    <div class="bottom-nav">
-        <button class="next-btn show" onclick="goPage('page-end')">🎉 最后一页 <span class="arrow">→</span></button>
-    </div>
-</div>
-
-<!-- 第11页：结束页 + 烟花 -->
-<div class="page" id="page-end">
-    <canvas class="fireworks" id="fireworksCanvas"></canvas>
-    <div class="center">
-        <div class="final-typing" id="finalText"></div>
-    </div>
+<!-- 音乐播放器 -->
+<div class="music-player">
+    <button id="musicBtn" onclick="toggleMusic()">▶</button>
+    <span class="music-name" id="musicName">暂无音乐</span>
+    <audio id="bgMusic" loop>
 </div>
 
 <script>
-let currentLang = null;
-let isAdmin = false;
 const ADMIN_PWD = 'VSQian6H';
-let photos = JSON.parse(localStorage.getItem('photos') || '[]');
-let videos = JSON.parse(localStorage.getItem('videos') || '[]');
-let messages = JSON.parse(localStorage.getItem('messages') || '[]');
-let currentPage = 'page-device';
-let fireworksTriggered = false;
+let isAdmin = false;
+let musicList = [];
+let currentMusicIndex = 0;
+let isPlaying = false;
+const bgMusic = document.getElementById('bgMusic');
 
-function goPage(pageId) {
-    document.getElementById('adminBtn').style.display = (pageId === 'page-device') ? 'block' : 'none';
-    document.body.classList.remove('show-admin-btn');
-    if (pageId === 'page-device') document.body.classList.add('show-admin-btn');
-    
-    document.getElementById(currentPage).classList.remove('active');
-    document.getElementById(currentPage).style.opacity = 0;
-    
-    setTimeout(() => {
-        currentPage = pageId;
-        document.getElementById(pageId).classList.add('active');
-        document.getElementById(pageId).style.opacity = 1;
-        
-        if (pageId === 'page-text-zh') initSlideText('zh');
-        if (pageId === 'page-text-en') initSlideText('en');
-        if (pageId === 'page-video-intro-zh') initVideoIntro('zh');
-        if (pageId === 'page-video-intro-en') initVideoIntro('en');
-        if (pageId === 'page-farewell-zh') initFarewell('zh');
-        if (pageId === 'page-farewell-en') initFarewell('en');
-        if (pageId === 'page-end') initFinalPage();
-        
-        if (pageId === 'page-photos') renderGallery();
-        if (pageId === 'page-videos') renderVideos();
-        if (pageId === 'page-msgboard') renderMessages();
-    }, 300);
-}
-
-function selectLang(lang) {
-    currentLang = lang;
-    goPage('page-text-' + lang);
-}
-
-const slideTextZh = [
-    { text: '熟悉的铃声，', from: 'left' },
-    { text: '熟悉的身影', from: 'right' },
-    { text: '熟悉的那一句 "起立"', from: 'left' },
-    { text: '只是回头，', from: 'right' },
-    { text: '座位空空。', from: 'left' },
-    { text: '原来这就是：', from: 'right' },
-    { text: '青春散场，后会有期。', from: 'left' }
-];
-
-const slideTextEn = [
-    { text: 'The familiar bell,', from: 'left' },
-    { text: 'the familiar faces', from: 'right' },
-    { text: 'that familiar phrase "Stand up"', from: 'left' },
-    { text: 'When we turn around,', from: 'right' },
-    { text: 'the seats are empty.', from: 'left' },
-    { text: 'This is what it means:', from: 'right' },
-    { text: 'Youth has departed, but memories remain forever.', from: 'left' }
-];
-
-function initSlideText(lang) {
-    const containerId = 'textContainer' + (lang === 'zh' ? 'Zh' : 'En');
-    const nextBtnId = 'textNext' + (lang === 'zh' ? 'Zh' : 'En');
-    const container = document.getElementById(containerId);
-    const texts = lang === 'zh' ? slideTextZh : slideTextEn;
-    const nextBtn = document.getElementById(nextBtnId);
-    container.innerHTML = '';
-    nextBtn.classList.remove('show');
-    
-    texts.forEach((item, i) => {
-        const p = document.createElement('div');
-        p.className = 'slide-text ' + (item.from === 'left' ? 'from-left' : 'from-right');
-        p.textContent = item.text;
-        container.appendChild(p);
-        
-        setTimeout(() => {
-            p.classList.add('show');
-            if (i === texts.length - 1) {
-                setTimeout(() => nextBtn.classList.add('show'), 800);
-            }
-        }, i * 1200);
-    });
-}
-
-const videoIntroZh = { line1: '时光匆匆，转眼间我们已经毕业了', line2: '让我们一起看看老师和同学们的视频吧' };
-const videoIntroEn = { line1: 'Time flies, and we have graduated', line2: 'Let\'s watch videos from our teachers and classmates' };
-
-function initVideoIntro(lang) {
-    const data = lang === 'zh' ? videoIntroZh : videoIntroEn;
-    document.getElementById('vIntroZh1').textContent = data.line1;
-    document.getElementById('vIntroZh2').textContent = data.line2;
-    document.getElementById('vIntroEn1').textContent = data.line1;
-    document.getElementById('vIntroEn2').textContent = data.line2;
-    
-    setTimeout(() => {
-        document.getElementById('vIntroZh1').classList.add('show');
-        document.getElementById('vIntroEn1').classList.add('show');
-    }, 500);
-    setTimeout(() => {
-        document.getElementById('vIntroZh2').classList.add('show');
-        document.getElementById('vIntroEn2').classList.add('show');
-        setTimeout(() => {
-            const nzh = document.getElementById('vIntroNextZh');
-            const nen = document.getElementById('vIntroNextEn');
-            if(nzh) nzh.classList.add('show');
-            if(nen) nen.classList.add('show');
-        }, 800);
-    }, 1700);
-}
-
-const farewellZh = [
-    '祝大家學業有成，我們頂峰相見。',
-    'To：所有人\n时间过得好快，转眼我们就要说再见。\n很开心能和大家一起走过这段时光。\n愿我们前程似锦，未来可期！毕业快乐！💛',
-    '愿大家以梦为马，不负韶华，\n在未来的日子里闪闪发光，做自己人生的主角！',
-    '祝所有同学好运！我们很快就会再见面！加油！💪🏼🙌🏻\n爱你们！🫶🏼'
-];
-
-const farewellEn = [
-    'Wishing everyone academic success — may we meet at the top.',
-    'To: Everyone\nTime flies so fast, and now we must say goodbye.\nI\'m so glad to have walked this journey with you.\nMay our futures be bright and promising! Happy Graduation! 💛',
-    'May your dreams carry you forward — shine bright,\nand be the hero of your own story!',
-    'Good luck to all classmates! We\'ll meet again soon! Study hard! 💪🏼🙌🏻\nLove you all! 🫶🏼'
-];
-
-function initFarewell(lang) {
-    const containerId = 'farewellContainer' + (lang === 'zh' ? 'Zh' : 'En');
-    const nextBtnId = 'farewellNext' + (lang === 'zh' ? 'Zh' : 'En');
-    const container = document.getElementById(containerId);
-    const texts = lang === 'zh' ? farewellZh : farewellEn;
-    const nextBtn = document.getElementById(nextBtnId);
-    container.innerHTML = '';
-    nextBtn.classList.remove('show');
-    
-    texts.forEach((text, i) => {
-        const p = document.createElement('p');
-        p.className = 'gold-text';
-        p.innerHTML = text.replace(/\n/g, '<br>');
-        container.appendChild(p);
-        
-        setTimeout(() => {
-            p.classList.add('show');
-            if (i === texts.length - 1) {
-                setTimeout(() => nextBtn.classList.add('show'), 1200);
-            }
-        }, i * 2500);
-    });
-}
-
+// 打开管理员弹窗
 function openAdmin() {
     document.getElementById('adminModal').classList.add('show');
     document.getElementById('adminPwd').value = '';
@@ -506,284 +291,97 @@ function closeAdmin() {
     document.getElementById('adminModal').classList.remove('show');
 }
 
+// 验证管理员密码
 function checkAdmin() {
     const pwd = document.getElementById('adminPwd').value;
     if (pwd === ADMIN_PWD) {
         isAdmin = true;
-        document.body.classList.add('admin-mode');
-        document.getElementById('photoUpload').classList.add('show');
-        document.getElementById('videoUpload').classList.add('show');
+        document.getElementById('adminSidebar').classList.add('show');
         closeAdmin();
+        alert('✅ 管理员登录成功！侧边栏已开启');
     } else {
-        alert('❌ 密码错误 / Incorrect password');
+        alert('❌ 密码错误');
     }
 }
 
-function addPhotos(e) {
-    const files = e.target.files;
-    for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const reader = new FileReader();
-        reader.onload = function(event) {
-            photos.unshift({ id: Date.now() + Math.random(), name: file.name, data: event.target.result });
-            localStorage.setItem('photos', JSON.stringify(photos));
-            renderGallery();
-        };
-        reader.readAsDataURL(file);
+// 页面跳转
+function goToPhone() {
+    alert('📱 进入手机版页面');
+}
+
+function goToComputer() {
+    alert('💻 进入电脑版页面');
+}
+
+function goTo(page) {
+    alert('前往：' + page);
+}
+
+// ===== 音乐播放管理 =====
+// 添加歌曲（后续你只需在这里添加/替换歌曲链接）
+// 用法：musicList.push({name: "歌曲名", url: "歌曲链接"})
+function setMusicList(songs) {
+    musicList = songs;
+    currentMusicIndex = 0;
+    updateMusicDisplay();
+}
+
+function updateMusicDisplay() {
+    const nameEl = document.getElementById('musicName');
+    if (musicList.length > 0) {
+        nameEl.textContent = musicList[currentMusicIndex].name;
+    } else {
+        nameEl.textContent = '暂无音乐';
     }
 }
 
-function renderGallery() {
-    const gallery = document.getElementById('photoGallery');
-    gallery.innerHTML = '';
-    photos.forEach((photo, index) => {
-        const card = document.createElement('div');
-        card.className = 'photo-card';
-        card.innerHTML = `
-            ${isAdmin ? `<button class="del-btn" onclick="deletePhoto(${index})">×</button>` : ''}
-            <img src="${photo.data}" alt="${photo.name}" onclick="openLightbox('${photo.data}')">
-            <div class="name">${photo.name}</div>
-            <button class="save-btn" onclick="savePhoto('${photo.data}', '${photo.name}')">💾 保存</button>
-        `;
-        gallery.appendChild(card);
-    });
-}
-
-function deletePhoto(index) {
-    if (confirm('确定删除这张照片吗？')) {
-        photos.splice(index, 1);
-        localStorage.setItem('photos', JSON.stringify(photos));
-        renderGallery();
-    }
-}
-
-function openLightbox(src) {
-    document.getElementById('lightboxImg').src = src;
-    document.getElementById('photoLightbox').classList.add('show');
-}
-
-function closeLightbox() {
-    document.getElementById('photoLightbox').classList.remove('show');
-}
-
-function savePhoto(data, name) {
-    const link = document.createElement('a');
-    link.href = data;
-    link.download = name;
-    link.click();
-}
-
-function addVideos(e) {
-    const files = e.target.files;
-    for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const reader = new FileReader();
-        reader.onload = function(event) {
-            videos.unshift({ id: Date.now() + Math.random(), name: file.name, data: event.target.result });
-            localStorage.setItem('videos', JSON.stringify(videos));
-            renderVideos();
-        };
-        reader.readAsDataURL(file);
-    }
-}
-
-function renderVideos() {
-    const grid = document.getElementById('videoGrid');
-    grid.innerHTML = '';
-    videos.forEach((video, index) => {
-        const card = document.createElement('div');
-        card.className = 'video-card';
-        card.innerHTML = `
-            ${isAdmin ? `<button class="del-btn" onclick="deleteVideo(${index})">×</button>` : ''}
-            <video controls src="${video.data}"></video>
-            <div class="name">${video.name}</div>
-        `;
-        grid.appendChild(card);
-    });
-}
-
-function deleteVideo(index) {
-    if (confirm('确定删除这个视频吗？')) {
-        videos.splice(index, 1);
-        localStorage.setItem('videos', JSON.stringify(videos));
-        renderVideos();
-    }
-}
-
-function addMessage() {
-    const name = document.getElementById('msgName').value.trim();
-    const content = document.getElementById('msgContent').value.trim();
-    if (!name ||
-    if (!name || !content) {
-        alert('请填写姓名和留言内容！');
+function toggleMusic() {
+    if (musicList.length === 0) {
+        alert('请先添加音乐！');
         return;
     }
-    
-    let processedContent = content;
-    const imgRegex = /(https?:\/\/.*\.(?:png|jpg|jpeg|gif|webp|svg))/gi;
-    processedContent = processedContent.replace(imgRegex, '<br><img src="$1" alt="留言图片">');
-    
-    messages.unshift({
-        id: Date.now(),
-        name: name,
-        content: processedContent,
-        replies: []
-    });
-    
-    localStorage.setItem('messages', JSON.stringify(messages));
-    document.getElementById('msgName').value = '';
-    document.getElementById('msgContent').value = '';
-    renderMessages();
-}
-
-function renderMessages() {
-    const list = document.getElementById('msgList');
-    list.innerHTML = '';
-    
-    messages.forEach((msg, index) => {
-        const item = document.createElement('div');
-        item.className = 'msg-item';
-        item.innerHTML = `
-            <div class="msg-name">👤 ${msg.name}</div>
-            <div class="msg-content">${msg.content}</div>
-            <div class="msg-actions">
-                <span onclick="toggleReplyForm(${index})">💬 回复</span>
-            </div>
-            <div id="replyForm-${index}" style="display:none; margin-top:10px;">
-                <input type="text" id="replyName-${index}" placeholder="您的姓名" style="padding:6px; width:100px; margin-right:5px;">
-                <input type="text" id="replyText-${index}" placeholder="写下回复..." style="padding:6px; width:calc(100% - 150px);">
-                <button onclick="submitReply(${index})" style="padding:6px 12px; background:#1976D2; color:#fff; border:none; border-radius:4px; cursor:pointer; margin-left:5px;">发送</button>
-            </div>
-            <div id="replies-${index}">
-                ${msg.replies.map(r => `<div class="msg-reply"><strong>${r.name}:</strong> ${r.text}</div>`).join('')}
-            </div>
-            ${isAdmin ? `<button class="del-comment" onclick="deleteMessage(${index})">🗑 删除留言</button>` : ''}
-        `;
-        list.appendChild(item);
-    });
-}
-
-function toggleReplyForm(index) {
-    const form = document.getElementById(`replyForm-${index}`);
-    form.style.display = form.style.display === 'none' ? 'block' : 'none';
-}
-
-function submitReply(index) {
-    const name = document.getElementById(`replyName-${index}`).value.trim();
-    const text = document.getElementById(`replyText-${index}`).value.trim();
-    if (!name || !text) return alert('请填写完整！');
-    
-    messages[index].replies.push({ name, text });
-    localStorage.setItem('messages', JSON.stringify(messages));
-    renderMessages();
-}
-
-function deleteMessage(index) {
-    if (confirm('确定删除这条留言吗？')) {
-        messages.splice(index, 1);
-        localStorage.setItem('messages', JSON.stringify(messages));
-        renderMessages();
+    if (isPlaying) {
+        bgMusic.pause();
+        document.getElementById('musicBtn').textContent = '▶';
+        isPlaying = false;
+    } else {
+        playMusic(currentMusicIndex);
     }
 }
 
-const finalTextContent = '感谢大家一路相伴\n祝我们毕业快乐！\n前程似锦，未来可期 🎓✨';
-
-function initFinalPage() {
-    fireworksTriggered = false;
-    const container = document.getElementById('finalText');
-    container.innerHTML = '';
-    let charIndex = 0;
-    
-    function typeChar() {
-        if (charIndex < finalTextContent.length) {
-            const char = finalTextContent[charIndex];
-            container.innerHTML += char === '\n' ? '<br>' : char;
-            
-            if (!fireworksTriggered && char === '祝') {
-                fireworksTriggered = true;
-                setTimeout(startFireworks, 200);
-            }
-            
-            charIndex++;
-            setTimeout(typeChar, 150);
-        } else {
-            if (!fireworksTriggered) startFireworks();
-        }
-    }
-    typeChar();
+function playMusic(index) {
+    if (index >= musicList.length) index = 0; // 播放完循环
+    currentMusicIndex = index;
+    bgMusic.src = musicList[currentMusicIndex].url;
+    bgMusic.play();
+    document.getElementById('musicBtn').textContent = '⏸';
+    isPlaying = true;
+    updateMusicDisplay();
 }
 
-function startFireworks() {
-    const canvas = document.getElementById('fireworksCanvas');
-    const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    
-    const particles = [];
-    const colors = ['#FF0043', '#14FC89', '#00C8FF', '#FFD700', '#FF6B00', '#C800FF', '#FFFFFF'];
-    
-    class Particle {
-        constructor(x, y) {
-            this.x = x;
-            this.y = y;
-            this.size = Math.random() * 4 + 2;
-            this.speedX = (Math.random() - 0.5) * 8;
-            this.speedY = (Math.random() - 0.5) * 8;
-            this.life = 100;
-            this.color = colors[Math.floor(Math.random() * colors.length)];
-        }
-        update() {
-            this.x += this.speedX;
-            this.y += this.speedY;
-            this.life--;
-            this.size *= 0.98;
-        }
-        draw() {
-            ctx.fillStyle = this.color;
-            ctx.globalAlpha = this.life / 100;
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-            ctx.fill();
-        }
+// 监听歌曲结束 → 播放下一首 → 最后一首循环第一首
+bgMusic.addEventListener('ended', function() {
+    currentMusicIndex++;
+    if (currentMusicIndex >= musicList.length) {
+        currentMusicIndex = 0;
     }
-    
-    function createFirework() {
-        const x = Math.random() * canvas.width;
-        const y = Math.random() * canvas.height * 0.5 + 50;
-        for (let i = 0; i < 80; i++) {
-            particles.push(new Particle(x, y));
-        }
-    }
-    
-    function animate() {
-        ctx.fillStyle = 'rgba(0,0,0,0.1)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        for (let i = particles.length - 1; i >= 0; i--) {
-            particles[i].update();
-            particles[i].draw();
-            if (particles[i].life <= 0) particles.splice(i, 1);
-        }
-        requestAnimationFrame(animate);
-    }
-    
-    animate();
-    createFirework();
-    setInterval(createFirework, 1200);
-}
+    playMusic(currentMusicIndex);
+});
 
-let isPlayingMusic = false;
-function toggleMusic() {
-    isPlayingMusic = !isPlayingMusic;
-    document.getElementById('playBtn').textContent = isPlayingMusic ? '⏸' : '▶';
-}
-
-window.onload = function() {
-    photos = JSON.parse(localStorage.getItem('photos') || '[]');
-    videos = JSON.parse(localStorage.getItem('videos') || '[]');
-    messages = JSON.parse(localStorage.getItem('messages') || '[]');
-};
+// ===== 后续添加5首歌在这里示范 =====
+// setMusicList([
+//     {name: "歌曲1", url: "你的链接1.mp3"},
+//     {name: "歌曲2", url: "你的链接2.mp3"},
+//     {name: "歌曲3", url: "你的链接3.mp3"},
+//     {name: "歌曲4", url: "你的链接4.mp3"},
+//     {name: "歌曲5", url: "你的链接5.mp3"}
+// ]);
 </script>
 
 </body>
 </html>
+
+
+';
+L K,DMMMMM878888888888888888888
+ ；
