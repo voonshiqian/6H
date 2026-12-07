@@ -448,6 +448,7 @@
 <script>
 function showFileName(input, targetId) {
     const el = document.getElementById(targetId);
+    if (!el) return;
     if (input.files && input.files[0]) {
         el.textContent = '✅ ' + input.files[0].name;
         el.style.color = '#00695c';
@@ -481,9 +482,10 @@ document.getElementById('admin-btn').onclick = function() {
     }
 };
 document.getElementById('admin-login-confirm').onclick = function() {
-    const key = document.getElementById('admin-key-input').value;
-    if (key === ADMIN_KEY) {
+    const keyInput = document.getElementById('admin-key-input');
+    if (keyInput.value === ADMIN_KEY) {
         isAdmin = true;
+        keyInput.value = '';
         document.getElementById('admin-login-box').classList.remove('show');
         document.getElementById('admin-panel').classList.add('show');
     } else {
@@ -505,17 +507,22 @@ document.querySelectorAll('.tab').forEach(tab => {
 
 // 🖼️ 照片
 document.getElementById('add-photo').onclick = function() {
-    const name = document.getElementById('photo-name').value.trim();
-    const file = document.getElementById('photo-file').files[0];
+    const nameInput = document.getElementById('photo-name');
+    const fileInput = document.getElementById('photo-file');
+    const name = nameInput ? nameInput.value.trim() : '';
+    const file = fileInput && fileInput.files ? fileInput.files[0] : null;
     if (!name) return alert('请输入照片名称');
     if (!file) return alert('请选择照片文件');
     const reader = new FileReader();
     reader.onload = function(e) {
         photos.push({id: Date.now(), name: name, url: e.target.result});
-        document.getElementById('photo-name').value = '';
-        document.getElementById('photo-file').value = '';
-        document.getElementById('photo-name-show').textContent = '未选择文件';
-        document.getElementById('photo-name-show').style.color = '#546e7a';
+        nameInput.value = '';
+        fileInput.value = '';
+        const showEl = document.getElementById('photo-name-show');
+        if (showEl) {
+            showEl.textContent = '未选择文件';
+            showEl.style.color = '#546e7a';
+        }
         renderPhotos();
         alert('✅ 照片添加成功！');
     };
@@ -528,23 +535,30 @@ window.delPhoto = function(id) {
     }
 };
 function renderPhotos() {
-    document.getElementById('photo-list').innerHTML = photos.map(p =>
+    const list = document.getElementById('photo-list');
+    if (!list) return;
+    list.innerHTML = photos.map(p =>
         `<tr><td>🖼️ ${p.name}</td><td><button class="del-btn" onclick="delPhoto(${p.id})">🗑️ 删除</button></td></tr>`
     ).join('');
 }
 
 // 🎬 视频
 document.getElementById('add-video').onclick = function() {
-    const name = document.getElementById('video-name').value.trim();
-    const file = document.getElementById('video-file').files[0];
+    const nameInput = document.getElementById('video-name');
+    const fileInput = document.getElementById('video-file');
+    const name = nameInput ? nameInput.value.trim() : '';
+    const file = fileInput && fileInput.files ? fileInput.files[0] : null;
     if (!name) return alert('请输入视频名称');
     if (!file) return alert('请选择视频文件');
     const url = URL.createObjectURL(file);
     videos.push({id: Date.now(), name: name, url: url, type: file.type});
-    document.getElementById('video-name').value = '';
-    document.getElementById('video-file').value = '';
-    document.getElementById('video-name-show').textContent = '未选择文件';
-    document.getElementById('video-name-show').style.color = '#546e7a';
+    nameInput.value = '';
+    fileInput.value = '';
+    const showEl = document.getElementById('video-name-show');
+    if (showEl) {
+        showEl.textContent = '未选择文件';
+        showEl.style.color = '#546e7a';
+    }
     renderVideos();
     alert('✅ 视频添加成功！');
 };
@@ -555,7 +569,9 @@ window.delVideo = function(id) {
     }
 };
 function renderVideos() {
-    document.getElementById('video-list').innerHTML = videos.map(v =>
+    const list = document.getElementById('video-list');
+    if (!list) return;
+    list.innerHTML = videos.map(v =>
         `<tr><td>🎬 ${v.name}</td><td><button class="del-btn" onclick="delVideo(${v.id})">🗑️ 删除</button></td></tr>`
     ).join('');
 }
@@ -568,27 +584,37 @@ window.delMessage = function(id) {
     }
 };
 function renderMessages() {
-    document.getElementById('message-list').innerHTML = messages.map(m =>
+    const list = document.getElementById('message-list');
+    if (!list) return;
+    list.innerHTML = messages.map(m =>
         `<tr><td>💬 ${m.text}</td><td><button class="del-btn" onclick="delMessage(${m.id})">🗑️ 删除</button></td></tr>`
     ).join('');
 }
 
-// 🎵 音乐 - 修复版！不用转码，直接链接
+// 🎵 音乐 - 修复 TypeError
 document.getElementById('add-music').onclick = function() {
-    const name = document.getElementById('music-name').value.trim();
-    const file = document.getElementById('music-file').files[0];
+    const nameInput = document.getElementById('music-name');
+    const fileInput = document.getElementById('music-file');
+    
+    if (!nameInput) return alert('找不到名称输入框，请检查HTML');
+    if (!fileInput || !fileInput.files) return alert('找不到文件选择框，请检查HTML');
+    
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
     
     if (!name) return alert('请输入歌曲名称');
     if (!file) return alert('请先选择一个音乐文件');
     
-    // ✅ 用 createObjectURL，不占内存，3MB完全没问题！
     const url = URL.createObjectURL(file);
     musicList.push({id: Date.now(), name: name, url: url, type: file.type});
     
-    document.getElementById('music-name').value = '';
-    document.getElementById('music-file').value = '';
-    document.getElementById('music-name-show').textContent = '未选择文件';
-    document.getElementById('music-name-show').style.color = '#546e7a';
+    nameInput.value = '';
+    fileInput.value = '';
+    const showEl = document.getElementById('music-name-show');
+    if (showEl) {
+        showEl.textContent = '未选择文件';
+        showEl.style.color = '#546e7a';
+    }
     renderMusic();
     
     alert('✅ 音乐添加成功！\n文件名：' + file.name + '\n大小：' + (file.size/1024/1024).toFixed(2) + 'MB');
@@ -601,7 +627,9 @@ window.delMusic = function(id) {
     }
 };
 function renderMusic() {
-    document.getElementById('music-list').innerHTML = musicList.map(m =>
+    const list = document.getElementById('music-list');
+    if (!list) return;
+    list.innerHTML = musicList.map(m =>
         `<tr><td>🎵 ${m.name}</td><td><button class="del-btn" onclick="delMusic(${m.id})">🗑️ 删除</button></td></tr>`
     ).join('');
 }
@@ -611,9 +639,9 @@ document.getElementById('music-btn').onclick = function() {
     if (musicList.length === 0) return alert('请先添加音乐🎵');
     if (!isPlaying) {
         audio.src = musicList[0].url;
-        audio.load(); // ✅ 确保重新加载
+        audio.load();
         audio.play().catch(err => {
-            alert('播放失败：' + err.message + '\n请重新添加一次音乐试试');
+            alert('播放失败：' + err.message);
         });
         isPlaying = true;
         this.textContent = '⏸️ 暂停';
