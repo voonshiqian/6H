@@ -448,340 +448,333 @@
         </div>
         <table>
             <thead><tr><th>🎵 试听</th><th>📋 名字</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
-            <tbody id="music-list"></tbody>
+            <tbody id="music
+-list"></tbody>
         </table>
     </div>
 </div>
 
 <script>
-// ===== SUPABASE 设置 =====
 const SUPABASE_URL = "https://bajjdevbrxspucypptpv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_BU-NpmCjrvSi2iLzUdD4xw_gTxbSPEG";
 const BUCKET_NAME = "graduation-files";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 document.addEventListener('DOMContentLoaded', function() {
-const ADMIN_KEY = 'VSQian6H';
-let isAdmin = false;
-let photos = [];
-let videos = [];
-let messages = [];
-let musicList = [];
-let isPlaying = false;
-const audio = document.getElementById('audio-player');
-
-// 更新文件名显示
-function updateFileNameDisplay(fileInputId, targetId) {
-  const input = document.getElementById(fileInputId);
-  const el = document.getElementById(targetId);
-  if (!input || !el) return;
-  if (input.files && input.files[0]) {
-    el.textContent = '✅ ' + input.files[0].name;
-    el.style.color = '#00695c';
-  } else {
-    el.textContent = '未选择文件';
-    el.style.color = '#546e7a';
-  }
-}
-
-// 绑定文件选择事件
-document.getElementById('photo-file').addEventListener('change', function() {
-  updateFileNameDisplay('photo-file', 'photo-name-show');
-});
-document.getElementById('video-file').addEventListener('change', function() {
-  updateFileNameDisplay('video-file', 'video-name-show');
-});
-document.getElementById('music-file').addEventListener('change', function() {
-  updateFileNameDisplay('music-file', 'music-name-show');
-});
-
-// 页面按钮
-document.getElementById('btn-computer').onclick = function() {
-  alert('🚧 正在开发中，敬请期待！');
-};
-document.getElementById('btn-phone').onclick = function() {
-  alert('🚧 正在开发中，敬请期待！');
-};
-
-// 管理员登录
-document.getElementById('admin-btn').onclick = function() {
-  document.getElementById('admin-login-box').classList.toggle('show');
-};
-document.getElementById('admin-login-confirm').onclick = function() {
-  const keyInput = document.getElementById('admin-key-input');
-  if (keyInput.value === ADMIN_KEY) {
-    isAdmin = true;
-    keyInput.value = '';
-    document.getElementById('admin-login-box').classList.remove('show');
-    document.getElementById('admin-panel').classList.add('show');
-  } else {
-    alert('密钥错误，请重新输入');
-  }
-};
-document.getElementById('close-panel').onclick = function() {
-  document.getElementById('admin-panel').classList.remove('show');
-};
-
-// 标签页切换
-document.querySelectorAll('.tab').forEach(tab => {
-  tab.onclick = function() {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-    this.classList.add('active');
-    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
-  };
-});
-
-// ===== 上传文件到 Supabase =====
-async function uploadToSupabase(file, folder) {
-  const fileExt = file.name.split('.').pop();
-  const fileName = `${Date.now()}.${fileExt}`;
-  const filePath = `${folder}/${fileName}`;
-
-  const { data, error } = await supabase.storage
-    .from(BUCKET_NAME)
-    .upload(filePath, file);
-
-  if (error) throw error;
-
-  const { data: { publicUrl } } = supabase.storage
-    .from(BUCKET_NAME)
-    .getPublicUrl(filePath);
-
-  return { path: filePath, url: publicUrl };
-}
-
-// ===== 照片管理 =====
-document.getElementById('add-photo').onclick = async function() {
-  const nameInput = document.getElementById('photo-name');
-  const fileInput = document.getElementById('photo-file');
-  const btn = this;
-
-  const name = nameInput.value.trim();
-  const file = fileInput.files[0];
-  if (!name) return alert('请输入照片名称');
-  if (!file) return alert('请选择照片文件');
-
-  btn.disabled = true;
-  btn.textContent = '⏳ 上传中...';
-
-  try {
-    const { url } = await uploadToSupabase(file, 'photos');
-    photos.unshift({ id: Date.now(), name, url });
-    nameInput.value = '';
-    fileInput.value = '';
-    updateFileNameDisplay('photo-file', 'photo-name-show');
-    renderPhotos();
-    alert('✅ 照片上传成功！');
-  } catch (err) {
-    alert('上传失败：' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '➕ 上传到云端';
-  }
-};
-
-window.delPhoto = function(id) {
-  if (!confirm('确定删除这张照片吗？🗑️')) return;
-  photos = photos.filter(p => p.id !== id);
-  renderPhotos();
-};
-
-function renderPhotos() {
-  const list = document.getElementById('photo-list');
-  if (!list) return;
-  if (photos.length === 0) {
-    list.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无照片</td></tr>';
+  if (!window.supabase) {
+    alert('Supabase 库加载失败，请刷新页面试试');
     return;
   }
-  list.innerHTML = photos.map(p =>
-    `<tr>
-      <td><img src="${p.url}" class="preview-img" alt="预览"></td>
-      <td>🖼️ ${p.name}</td>
-      <td><button class="del-btn" onclick="delPhoto(${p.id})">🗑️ 删除</button></td>
-    </tr>`
-  ).join('');
-}
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ===== 视频管理 =====
-document.getElementById('add-video').onclick = async function() {
-  const nameInput = document.getElementById('video-name');
-  const fileInput = document.getElementById('video-file');
-  const btn = this;
+  const ADMIN_KEY = 'VSQian6H';
+  let isAdmin = false;
+  let photos = [];
+  let videos = [];
+  let messages = [];
+  let musicList = [];
+  let isPlaying = false;
+  const audio = document.getElementById('audio-player');
 
-  const name = nameInput.value.trim();
-  const file = fileInput.files[0];
-  if (!name) return alert('请输入视频名称');
-  if (!file) return alert('请选择视频文件');
-
-  btn.disabled = true;
-  btn.textContent = '⏳ 上传中...';
-
-  try {
-    const { url } = await uploadToSupabase(file, 'videos');
-    videos.unshift({ id: Date.now(), name, url });
-    nameInput.value = '';
-    fileInput.value = '';
-    updateFileNameDisplay('video-file', 'video-name-show');
-    renderVideos();
-    alert('✅ 视频上传成功！');
-  } catch (err) {
-    alert('上传失败：' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '➕ 上传到云端';
-  }
-};
-
-window.delVideo = function(id) {
-  if (!confirm('确定删除这个视频吗？🗑️')) return;
-  videos = videos.filter(v => v.id !== id);
-  renderVideos();
-};
-
-function renderVideos() {
-  const list = document.getElementById('video-list');
-  if (!list) return;
-  if (videos.length === 0) {
-    list.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无视频</td></tr>';
-    return;
-  }
-  list.innerHTML = videos.map(v =>
-    `<tr>
-      <td>🎬 <a href="${v.url}" target="_blank" style="color:#00838f;text-decoration:none;">打开</a></td>
-      <td>${v.name}</td>
-      <td><button class="del-btn" onclick="delVideo(${v.id})">🗑️ 删除</button></td>
-    </tr>`
-  ).join('');
-}
-
-// ===== 留言管理 =====
-window.delMessage = function(id) {
-  if (confirm('确定删除这条留言吗？🗑️')) {
-    messages = messages.filter(m => m.id !== id);
-    renderMessages();
-  }
-};
-
-function renderMessages() {
-  const list = document.getElementById('message-list');
-  if (!list) return;
-  if (messages.length === 0) {
-    list.innerHTML = '<tr><td colspan="2" style="text-align:center;color:#888;padding:20px;">暂无留言</td></tr>';
-    return;
-  }
-  list.innerHTML = messages.map(m =>
-    `<tr><td>💬 ${m.text}</td><td><button class="del-btn" onclick="delMessage(${m.id})">🗑️ 删除</button></td></tr>`
-  ).join('');
-}
-
-// ===== 音乐管理 =====
-document.getElementById('add-music').onclick = async function() {
-  const nameInput = document.getElementById('music-name');
-  const fileInput = document.getElementById('music-file');
-  const btn = this;
-
-  const name = nameInput.value.trim();
-  const file = fileInput.files[0];
-  if (!name) return alert('请输入歌曲名称');
-  if (!file) return alert('请选择音乐文件');
-
-  btn.disabled = true;
-  btn.textContent = '⏳ 上传中...';
-
-  try {
-    const { url } = await uploadToSupabase(file, 'music');
-    musicList.unshift({ id: Date.now(), name, url });
-    nameInput.value = '';
-    fileInput.value = '';
-    updateFileNameDisplay('music-file', 'music-name-show');
-    renderMusic();
-    alert('✅ 音乐上传成功！');
-  } catch (err) {
-    alert('上传失败：' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '➕ 上传到云端';
-  }
-};
-
-window.delMusic = function(id) {
-  if (confirm('确定删除这首音乐吗？🗑️')) {
-    musicList = musicList.filter(m => m.id !== id);
-    renderMusic();
-  }
-};
-
-function renderMusic() {
-  const list = document.getElementById('music-list');
-  if (!list) return;
-  if (musicList.length === 0) {
-    list.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无音乐</td></tr>';
-    return;
-  }
-  list.innerHTML = musicList.map(m =>
-    `<tr>
-      <td>🎵 <button onclick="playMusicByUrl('${m.url}', '${m.name}')" style="border:none;background:#e0f2f1;color:#00695c;padding:4px 10px;border-radius:4px;cursor:pointer;">▶️ 播放</button></td>
-      <td>${m.name}</td>
-      <td><button class="del-btn" onclick="delMusic(${m.id})">🗑️ 删除</button></td>
-    </tr>`
-  ).join('');
-}
-
-window.playMusicByUrl = function(url, name) {
-  audio.src = url;
-  audio.load();
-  audio.play().then(() => {
-    isPlaying = true;
-    document.getElementById('music-btn').textContent = '⏸️ 暂停';
-    document.getElementById('music-name').textContent = '🎵 ' + name;
-  }).catch(err => alert('播放失败：' + err.message));
-};
-
-// 音乐播放控制
-document.getElementById('music-btn').onclick = function() {
-  if (musicList.length === 0 && !audio.src) return alert('请先添加音乐🎵');
-  if (!isPlaying) {
-    if (!audio.src && musicList.length > 0) {
-      audio.src = musicList[0].url;
-      document.getElementById('music-name').textContent = '🎵 ' + musicList[0].name;
+  function updateFileNameDisplay(fileInputId, targetId) {
+    const input = document.getElementById(fileInputId);
+    const el = document.getElementById(targetId);
+    if (!input || !el) return;
+    if (input.files && input.files[0]) {
+      el.textContent = '✅ ' + input.files[0].name;
+      el.style.color = '#00695c';
+    } else {
+      el.textContent = '未选择文件';
+      el.style.color = '#546e7a';
     }
+  }
+
+  document.getElementById('photo-file').addEventListener('change', function() {
+    updateFileNameDisplay('photo-file', 'photo-name-show');
+  });
+  document.getElementById('video-file').addEventListener('change', function() {
+    updateFileNameDisplay('video-file', 'video-name-show');
+  });
+  document.getElementById('music-file').addEventListener('change', function() {
+    updateFileNameDisplay('music-file', 'music-name-show');
+  });
+
+  document.getElementById('btn-computer').onclick = function() {
+    alert('🚧 正在开发中，敬请期待！');
+  };
+  document.getElementById('btn-phone').onclick = function() {
+    alert('🚧 正在开发中，敬请期待！');
+  };
+
+  document.getElementById('admin-btn').onclick = function() {
+    document.getElementById('admin-login-box').classList.toggle('show');
+  };
+  document.getElementById('admin-login-confirm').onclick = function() {
+    const keyInput = document.getElementById('admin-key-input');
+    if (keyInput.value === ADMIN_KEY) {
+      isAdmin = true;
+      keyInput.value = '';
+      document.getElementById('admin-login-box').classList.remove('show');
+      document.getElementById('admin-panel').classList.add('show');
+    } else {
+      alert('密钥错误，请重新输入');
+    }
+  };
+  document.getElementById('close-panel').onclick = function() {
+    document.getElementById('admin-panel').classList.remove('show');
+  };
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.onclick = function() {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+      document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+    };
+  });
+
+  async function uploadToSupabase(file, folder) {
+    const fileExt = file.name.split('.').pop();
+    const fileName = `${Date.now()}.${fileExt}`;
+    const filePath = `${folder}/${fileName}`;
+
+    const { data, error } = await supabase.storage
+      .from(BUCKET_NAME)
+      .upload(filePath, file);
+
+    if (error) throw error;
+
+    const { data: { publicUrl } } = supabase.storage
+      .from(BUCKET_NAME)
+      .getPublicUrl(filePath);
+
+    return { path: filePath, url: publicUrl };
+  }
+
+  document.getElementById('add-photo').onclick = async function() {
+    const nameInput = document.getElementById('photo-name');
+    const fileInput = document.getElementById('photo-file');
+    const btn = this;
+
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
+    if (!name) return alert('请输入照片名称');
+    if (!file) return alert('请选择照片文件');
+
+    btn.disabled = true;
+    btn.textContent = '⏳ 上传中...';
+
+    try {
+      const { url } = await uploadToSupabase(file, 'photos');
+      photos.unshift({ id: Date.now(), name, url });
+      nameInput.value = '';
+      fileInput.value = '';
+      updateFileNameDisplay('photo-file', 'photo-name-show');
+      renderPhotos();
+      alert('✅ 照片上传成功！');
+    } catch (err) {
+      alert('上传失败：' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '➕ 上传到云端';
+    }
+  };
+
+  window.delPhoto = function(id) {
+    if (!confirm('确定删除这张照片吗？🗑️')) return;
+    photos = photos.filter(p => p.id !== id);
+    renderPhotos();
+  };
+
+  function renderPhotos() {
+    const list = document.getElementById('photo-list');
+    if (!list) return;
+    if (photos.length === 0) {
+      list.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无照片</td></tr>';
+      return;
+    }
+    list.innerHTML = photos.map(p =>
+      `<tr>
+        <td><img src="${p.url}" class="preview-img" alt="预览"></td>
+        <td>🖼️ ${p.name}</td>
+        <td><button class="del-btn" onclick="delPhoto(${p.id})">🗑️ 删除</button></td>
+      </tr>`
+    ).join('');
+  }
+
+  document.getElementById('add-video').onclick = async function() {
+    const nameInput = document.getElementById('video-name');
+    const fileInput = document.getElementById('video-file');
+    const btn = this;
+
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
+    if (!name) return alert('请输入视频名称');
+    if (!file) return alert('请选择视频文件');
+
+    btn.disabled = true;
+    btn.textContent = '⏳ 上传中...';
+
+    try {
+      const { url } = await uploadToSupabase(file, 'videos');
+      videos.unshift({ id: Date.now(), name, url });
+      nameInput.value = '';
+      fileInput.value = '';
+      updateFileNameDisplay('video-file', 'video-name-show');
+      renderVideos();
+      alert('✅ 视频上传成功！');
+    } catch (err) {
+      alert('上传失败：' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '➕ 上传到云端';
+    }
+  };
+
+  window.delVideo = function(id) {
+    if (!confirm('确定删除这个视频吗？🗑️')) return;
+    videos = videos.filter(v => v.id !== id);
+    renderVideos();
+  };
+
+  function renderVideos() {
+    const list = document.getElementById('video-list');
+    if (!list) return;
+    if (videos.length === 0) {
+      list.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无视频</td></tr>';
+      return;
+    }
+    list.innerHTML = videos.map(v =>
+      `<tr>
+        <td>🎬 <a href="${v.url}" target="_blank" style="color:#00838f;text-decoration:none;">打开</a></td>
+        <td>${v.name}</td>
+        <td><button class="del-btn" onclick="delVideo(${v.id})">🗑️ 删除</button></td>
+      </tr>`
+    ).join('');
+  }
+
+  window.delMessage = function(id) {
+    if (confirm('确定删除这条留言吗？🗑️')) {
+      messages = messages.filter(m => m.id !== id);
+      renderMessages();
+    }
+  };
+
+  function renderMessages() {
+    const list = document.getElementById('message-list');
+    if (!list) return;
+    if (messages.length === 0) {
+      list.innerHTML = '<tr><td colspan="2" style="text-align:center;color:#888;padding:20px;">暂无留言</td></tr>';
+      return;
+    }
+    list.innerHTML = messages.map(m =>
+      `<tr><td>💬 ${m.text}</td><td><button class="del-btn" onclick="delMessage(${m.id})">🗑️ 删除</button></td></tr>`
+    ).join('');
+  }
+
+  document.getElementById('add-music').onclick = async function() {
+    const nameInput = document.getElementById('music-name');
+    const fileInput = document.getElementById('music-file');
+    const btn = this;
+
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
+    if (!name) return alert('请输入歌曲名称');
+    if (!file) return alert('请选择音乐文件');
+
+    btn.disabled = true;
+    btn.textContent = '⏳ 上传中...';
+
+    try {
+      const { url } = await uploadToSupabase(file, 'music');
+      musicList.unshift({ id: Date.now(), name, url });
+      nameInput.value = '';
+      fileInput.value = '';
+      updateFileNameDisplay('music-file', 'music-name-show');
+      renderMusic();
+      alert('✅ 音乐上传成功！');
+    } catch (err) {
+      alert('上传失败：' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '➕ 上传到云端';
+    }
+  };
+
+  window.delMusic = function(id) {
+    if (confirm('确定删除这首音乐吗？🗑️')) {
+      musicList = musicList.filter(m => m.id !== id);
+      renderMusic();
+    }
+  };
+
+  function renderMusic() {
+    const list = document.getElementById('music-list');
+    if (!list) return;
+    if (musicList.length === 0) {
+      list.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无音乐</td></tr>';
+      return;
+    }
+    list.innerHTML = musicList.map(m =>
+      `<tr>
+        <td>🎵 <button onclick="playMusicByUrl('${m.url}', '${m.name}')" style="border:none;background:#e0f2f1;color:#00695c;padding:4px 10px;border-radius:4px;cursor:pointer;">▶️ 播放</button></td>
+        <td>${m.name}</td>
+        <td><button class="del-btn" onclick="delMusic(${m.id})">🗑️ 删除</button></td>
+      </tr>`
+    ).join('');
+  }
+
+  window.playMusicByUrl = function(url, name) {
+    audio.src = url;
     audio.load();
-    audio.play().catch(err => alert('播放失败：' + err.message));
-    isPlaying = true;
-    this.textContent = '⏸️ 暂停';
-  } else {
-    audio.pause();
-    isPlaying = false;
-    this.textContent = '▶️ 播放';
+    audio.play().then(() => {
+      isPlaying = true;
+      document.getElementById('music-btn').textContent = '⏸️ 暂停';
+      document.getElementById('music-name').textContent = '🎵 ' + name;
+    }).catch(err => alert('播放失败：' + err.message));
+  };
+
+  document.getElementById('music-btn').onclick = function() {
+    if (musicList.length === 0 && !audio.src) return alert('请先添加音乐🎵');
+    if (!isPlaying) {
+      if (!audio.src && musicList.length > 0) {
+        audio.src = musicList[0].url;
+        document.getElementById('music-name').textContent = '🎵 ' + musicList[0].name;
+      }
+      audio.load();
+      audio.play().catch(err => alert('播放失败：' + err.message));
+      isPlaying = true;
+      this.textContent = '⏸️ 暂停';
+    } else {
+      audio.pause();
+      isPlaying = false;
+      this.textContent = '▶️ 播放';
+    }
+  };
+
+  audio.addEventListener('timeupdate', function() {
+    if (audio.duration) {
+      const progress = (audio.currentTime / audio.duration) * 100;
+      document.getElementById('progress-bar').value = progress;
+      document.getElementById('current-time').textContent = formatTime(audio.currentTime);
+      document.getElementById('total-time').textContent = formatTime(audio.duration);
+    }
+  });
+
+  document.getElementById('progress-bar').addEventListener('input', function() {
+    if (audio.duration) {
+      audio.currentTime = (this.value / 100) * audio.duration;
+    }
+  });
+
+  document.getElementById('volume-bar').addEventListener('input', function() {
+    audio.volume = this.value / 100;
+  });
+
+  function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   }
-};
-
-audio.addEventListener('timeupdate', function() {
-  if (audio.duration) {
-    const progress = (audio.currentTime / audio.duration) * 100;
-    document.getElementById('progress-bar').value = progress;
-    document.getElementById('current-time').textContent = formatTime(audio.currentTime);
-    document.getElementById('total-time').textContent = formatTime(audio.duration);
-  }
-});
-
-document.getElementById('progress-bar').addEventListener('input', function() {
-  if (audio.duration) {
-    audio.currentTime = (this.value / 100) * audio.duration;
-  }
-});
-
-document.getElementById('volume-bar').addEventListener('input', function() {
-  audio.volume = this.value / 100;
-});
-
-function formatTime(seconds) {
-  const mins = Math.floor(seconds / 60);
-  const secs = Math.floor(seconds % 60);
-  return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-}
-
 });
 </script>
 
