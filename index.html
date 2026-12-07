@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>毕业回忆录</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <style>
-        * {margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif;}
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: "Microsoft YaHei", "PingFang SC", sans-serif;}
         html, body {height: 100%;}
 
         #home-page {
@@ -13,304 +14,284 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 30px 40px;
-            gap: 50px;
+            padding: 20px 40px;
+            padding-top: 40px;
+            gap: 60px;
         }
         .photo-area {
             width: 33.33%;
-            min-width: 320px;
-            height: 85vh;
-            max-height: 750px;
-            background: #e9e9e9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
+            min-width: 300px;
+            max-width: 420px;
+            aspect-ratio: 3/4;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
         }
         .photo-area img {
             width: 100%;
             height: 100%;
-            object-fit: contain;
-}
+            object-fit: cover;
+        }
         .btns-area {
             display: flex;
             flex-direction: column;
             gap: 30px;
         }
         .page-btn {
-            padding: 22px 50px;
+            padding: 24px 56px;
             font-size: 22px;
             border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #00838f, #00aab8);
+            border-radius: 16px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(0,131,143,0.25);
+            box-shadow: 0 6px 20px rgba(79,70,229,0.35);
             transition: all 0.3s ease;
+            font-weight: 600;
         }
-        .page-btn:hover {transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,131,143,0.35);}
-        .page-btn .en {display: block; font-size: 14px; opacity: 0.9; margin-top: 4px;}
+        .page-btn:hover {transform: translateY(-4px) scale(1.02); box-shadow: 0 10px 30px rgba(79,70,229,0.4);}
+        .page-btn .en {display: block; font-size: 14px; opacity: 0.85; margin-top: 6px; font-weight: 400;}
 
         @media (max-width: 900px) {
             #home-page {
                 flex-direction: column;
                 text-align: center;
-                padding: 20px;
-                gap: 30px;
+                padding: 30px 20px;
+                gap: 40px;
             }
             .photo-area {
-                width: 90%;
-                max-width: 400px;
-                height: auto;
-min-height: auto;
-                aspect-ratio: 3/4;
+                width: 85%;
+                max-width: 340px;
             }
-            .btns-area {width: 90%; align-items: center; gap: 20px;}
-            .page-btn {width: 100%; max-width: 280px; padding: 18px 30px; font-size: 20px;}
+            .btns-area {width: 100%; align-items: center; gap: 24px;}
+            .page-btn {width: 90%; max-width: 300px; padding: 20px 40px; font-size: 20px;}
         }
 
         #music-control {
             position: fixed;
-            top: 15px;
+            top: 16px;
             right: 20px;
-            z-index: 100;
-            background: #f5f5f5;
-            padding: 10px 16px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-            min-width: 240px;
-        }
-        .music-top {
+            z-index: 1000;
+            background: #1f2937;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
             display: flex;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 6px;
+            gap: 16px;
         }
-        #music-btn {
-            padding: 5px 12px;
+        .music-btn {
+            background: transparent;
             border: none;
-            border-radius: 4px;
-            background: #00838f;
             color: #fff;
+            font-size: 20px;
             cursor: pointer;
-        }
-        #music-name {font-size: 14px; flex: 1;}
-        .progress-wrap {display: flex; align-items: center; gap: 6px; margin: 6px 0;}
-#progress-bar {flex: 1; height: 6px; -webkit-appearance: none; background: #ddd; border-radius: 3px;}
-        #progress-bar::-webkit-slider-thumb {-webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #00838f;}
-        .time-text {font-size: 11px; color: #666; white-space: nowrap;}
-        .volume-wrap {display: flex; align-items: center; gap: 6px; margin-top: 4px;}
-        #volume-bar {flex: 1; height: 5px; -webkit-appearance: none; background: #ddd; border-radius: 2px;}
-        #volume-bar::-webkit-slider-thumb {-webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #00838f;}
-
-        #admin-btn-wrap {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 100;
-        }
-        #admin-btn {
-            padding: 10px 18px;
-            border: none;
-            border-radius: 6px;
-            background: #444;
-            color: #fff;
-            cursor: pointer;
-            font-size: 15px;
-}
-        #admin-login-box {
-            display: none;
-            position: absolute;
-            bottom: 50px;
-            right: 0;
-            background: #fff;
-            padding: 16px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            width: 240px;
-        }
-        #admin-login-box.show {display: block;}
-        #admin-login-box input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-        #admin-login-box button {
-            width: 100%;
-            padding: 9px;
-            border: none;
-            border-radius: 6px;
-            background: #00838f;
-            color: #fff;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        #admin-panel {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-background: #f8fafc;
-            z-index: 200;
-            display: none;
-            overflow-y: auto;
-        }
-        #admin-panel.show {display: block;}
-
-        .panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 32px;
-            background: linear-gradient(135deg, #00838f, #00aab8);
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(0,131,143,0.15);
-        }
-        .panel-header h2 {font-size: 24px; letter-spacing: 0.5px;}
-        .close-panel {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            font-size: 30px;
-            color: #fff;
-            cursor: pointer;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: background 0.2s;
         }
-        .close-panel:hover {background: rgba(255,255,255,0.4); transform: rotate(90deg);}
-.tabs {
-            display: flex;
-            background: #fff;
-            padding: 0 30px;
-            border-bottom: 2px solid #e2e8f0;
-            flex-wrap: wrap;
+        .music-btn:hover {background: rgba(255,255,255,0.15);}
+        .music-main-btn {
+            width: 44px;
+            height: 44px;
+            background: #4f46e5;
+            font-size: 18px;
         }
-        .tab {
-            padding: 18px 32px;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            font-size: 17px;
-            color: #64748b;
-            font-weight: 500;
-            transition: all 0.25s ease;
-        }
-        .tab:hover {color: #00838f; background: #f0f9fa;}
-        .tab.active {
-            border-bottom-color: #00838f;
-            color: #00838f;
-            font-weight: bold;
-            background: linear-gradient(to bottom, #f0f9fa, #fff);
+        .music-main-btn:hover {background: #4338ca;}
+        #music-name {
+            color: #fff;
+            font-size: 13px;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .tab-content {
-            padding: 40px 35px;
-            display: none;
-            max-width: 1100px;
-            margin: 0 auto;
+        #admin-btn-wrap {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
         }
-        .tab-content.active {display: block; animation: fadeIn 0.35s ease;}
-        @keyframes fadeIn {from {opacity: 0; transform: translateY(10px);} to {opacity: 1; transform: translateY(0);}}
-.tab-content h3 {
-            font-size: 22px;
-            color: #1e293b;
-            margin-bottom: 24px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .add-form {
-            background: #ffffff;
-            padding: 28px 30px;
-            border-radius: 16px;
-            margin-bottom: 28px;
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-            align-items: center;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-            border: 1px solid #e2e8f0;
-        }
-        .add-form input[type="text"] {
-            padding: 12px 16px;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            font-size: 15px;
-            transition: border-color 0.25s, box-shadow 0.25s;
-        }
-        .add-form input[type="text"]:focus {
-            outline: none;
-            border-color: #00838f;
-            box-shadow: 0 0 0 4px rgba(0,131,143,0.1);
-        }
-
-        .file-input-btn {
-padding: 10px 20px;
-            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
-            color: #00695c;
-            border: 2px solid #80cbc4;
-            border-radius: 8px;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .file-input-btn:hover {
-            background: linear-gradient(135deg, #b2dfdb, #80cbc4);
-            transform: translateY(-2px);
-        }
-        .file-input-btn input {display: none;}
-        .file-name {font-size: 14px; color: #546e7a;}
-
-        .add-btn {
-            padding: 10px 24px;
+        #admin-btn {
+            padding: 12px 22px;
             border: none;
-            border-radius: 8px;
-            background: linear-gradient(135deg, #00838f, #00aab8);
+            border-radius: 12px;
+            background: linear-gradient(135deg, #374151, #1f2937);
             color: #fff;
             cursor: pointer;
             font-size: 15px;
             font-weight: 500;
-            box-shadow: 0 4px 10px rgba(0,131,143,0.3);
-            transition: transform 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s;
         }
-        .add-btn:hover {transform: translateY(-2px);}
-.add-btn:disabled {opacity: 0.6; cursor: not-allowed; transform: none;}
+        #admin-btn:hover {transform: scale(1.05);}
+        #admin-login-box {
+            display: none;
+            position: absolute;
+            bottom: 56px;
+            right: 0;
+            background: #fff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+            width: 260px;
+        }
+        #admin-login-box.show {display: block;}
+        #admin-login-box p {font-size: 14px; color: #374151; margin-bottom: 10px; font-weight: 500;}
+        #admin-login-box input {
+            width: 100%;
+            padding: 11px 14px;
+            margin-bottom: 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        #admin-login-box input:focus {outline: none; border-color: #4f46e5;}
+        #admin-login-box button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        #adminSidebarOverlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 1999;
+            display: none;
+        }
+        #adminSidebarOverlay.show {display: block;}
+
+        #adminSidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100vh;
+            background: #ffffff;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: left 0.35s cubic-bezier(0.4,0,0.2,1);
+            overflow-y: auto;
+        }
+        #adminSidebar.show {left: 0;}
+
+        .sidebar-header {
+            padding: 28px 24px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            position: relative;
+        }
+        .sidebar-header h2 {font-size: 22px; margin-bottom: 4px;}
+        .sidebar-header p {font-size: 13px; opacity: 0.85;}
+        .close-sidebar {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            font-size: 24px;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-sidebar:hover {background: rgba(255,255,255,0.35);}
+
+        .sidebar-menu {padding: 20px 16px;}
+        .sidebar-item {
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .sidebar-item:hover {background: #f3f4f6; color: #4f46e5;}
+        .sidebar-item.active {background: #ede9fe; color: #7c3aed; font-weight: 600;}
+
+        .sidebar-content-area {padding: 24px 20px 40px;}
+        .sidebar-section {display: none; animation: fadeIn 0.3s ease;}
+        .sidebar-section.active {display: block;}
+        @keyframes fadeIn {from {opacity: 0; transform: translateX(10px);} to {opacity: 1; transform: translateX(0);}}
+        .sidebar-section h3 {font-size: 18px; color: #1f2937; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid #f3f4f6;}
+
+        .add-form {
+            background: #f9fafb;
+            padding: 24px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .add-form input[type="text"] {
+            flex: 1;
+            min-width: 160px;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        .add-form input[type="text"]:focus {outline: none; border-color: #4f46e5;}
+        .add-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .add-btn:hover {transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16,185,129,0.3);}
 
         table {
             width: 100%;
             border-collapse: separate;
             border-spacing: 0;
             background: #fff;
-            border-radius: 16px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
         }
         th, td {
-            padding: 16px 20px;
+            padding: 14px 18px;
             text-align: left;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 15px;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 14px;
         }
         th {
-            background: linear-gradient(to bottom, #f8fafc, #f1f5f9);
-            color: #475569;
+            background: #f9fafb;
+            color: #4b5563;
             font-weight: 600;
-            font-size: 16px;
         }
         tr:last-child td {border-bottom: none;}
-        tr:hover td {background: #f8fafc;}
-
         .del-btn {
             padding: 8px 16px;
             border: none;
@@ -318,150 +299,131 @@ padding: 10px 20px;
             background: linear-gradient(135deg, #ef4444, #dc2626);
             color: #fff;
             cursor: pointer;
-font-size: 14px;
-            font-weight: 500;
-            box-shadow: 0 3px 8px rgba(239,68,68,0.25);
-            transition: transform 0.2s;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
         }
-        .del-btn:hover {transform: scale(1.05);}
-
-        .preview-img {
-            max-width: 100px;
-            max-height: 60px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
+        .del-btn:hover {transform: scale(1.05); box-shadow: 0 2px 8px rgba(239,68,68,0.3);}
+        .empty-row {text-align: center; color: #9ca3af; padding: 30px !important;}
     </style>
 </head>
 <body>
 
-<!-- ✅ FINALLY CORRECT AUDIO TAG!!! -->
-<audio id="audio-player">
-
 <div id="music-control">
-    <div class="music-top">
-        <button id="music-btn">播放</button>
-        <span id="music-name">未播放</span>
-    </div>
-    <div class="progress-wrap">
-        <span class="time-text" id="current-time">0:00</span>
-        <input type="range" id="progress-bar" value="0" min="0" max="100">
-        <span class="time-text" id="total-time">0:00</span>
-    </div>
-    <div class="volume-wrap">
-        <span>🔊</span>
-        <input type="range" id="volume-bar" value="50" min="0" max="100">
-    </div>
+    <button class="music-btn" id="prev-btn">&#9664;</button>
+    <button class="music-btn music-main-btn" id="play-pause-btn">&#9658;</button>
+    <button class="music-btn" id="next-btn">&#9654;</button>
+    <span id="music-name">未播放</span>
 </div>
+
 <div id="home-page">
     <div class="photo-area">
-        <img src="images/poster.png" alt="封面照片">
+        <!-- ⚠️ 把这里换成你 Supabase 里 poster.png 的 Public URL -->
+        <img src="https://raw.githubusercontent.com/voonshiqian/6H/main/images/poster.png" alt="毕业回忆录" id="poster-img">
     </div>
     <div class="btns-area">
-        <button class="page-btn" id="btn-computer">
-            电脑版
-            <span class="en">Desktop Version</span>
-        </button>
-        <button class="page-btn" id="btn-phone">
-            手机版
-            <span class="en">Mobile Version</span>
-        </button>
+        <button class="page-btn" id="btn-computer">电脑版<br><span class="en">Desktop</span></button>
+        <button class="page-btn" id="btn-phone">手机版<br><span class="en">Mobile</span></button>
     </div>
 </div>
 
 <div id="admin-btn-wrap">
-    <button id="admin-btn">管理员</button>
+    <button id="admin-btn">🔒 管理员</button>
     <div id="admin-login-box">
-        <p>输入密钥</p>
-        <input type="password" id="admin-key-input">
-        <button id="admin-login-confirm">进入</button>
+        <p>请输入管理员密码</p>
+        <input type="password" id="admin-key-input" placeholder="输入密码">
+        <button id="admin-login-confirm">进入管理</button>
     </div>
 </div>
 
-<div id="admin-panel">
-    <div class="panel-header">
-        <h2>🎛️ 管理中心</h2>
-        <button class="close-panel" id="close-panel">&times;</button>
+<div id="adminSidebarOverlay"></div>
+<div id="adminSidebar">
+    <div class="sidebar-header">
+        <h2>📁 管理菜单</h2>
+        <p>毕业回忆录 · 后台管理</p>
+        <button class="close-sidebar" id="close-sidebar-btn">&times;</button>
     </div>
-    <div class="tabs">
-        <div class="tab active" data-tab="photos">🖼️ 照片</div>
-        <div class="tab" data-tab="videos">🎬 视频</div>
-        <div class="tab" data-tab="messages">💬 留言</div>
-<div class="tab" data-tab="music">🎵 音乐</div>
+    <div class="sidebar-menu">
+        <div class="sidebar-item active" data-section="photos">🖼️ 照片库</div>
+        <div class="sidebar-item" data-section="videos">🎬 视频库</div>
+        <div class="sidebar-item" data-section="messages">💬 留言板</div>
+        <div class="sidebar-item" data-section="music">🎵 音乐管理</div>
     </div>
-
-    <div class="tab-content active" id="tab-photos">
-        <h3>🖼️ 照片库管理</h3>
-        <div class="add-form">
-            <input type="text" id="photo-name" placeholder="📝 输入照片名称">
-            <label class="file-input-btn">
-                📁 选择文件
+    <div class="sidebar-content-area">
+        <div class="sidebar-section active" id="section-photos">
+            <h3>🖼️ 照片库</h3>
+            <div class="add-form">
+                <input type="text" id="photo-name" placeholder="照片名称">
                 <input type="file" id="photo-file" accept="image/*">
-            </label>
-            <span class="file-name" id="photo-name-show">未选择文件</span>
-            <button class="add-btn" id="add-photo">➕ 添加（本地测试）</button>
+                <button class="add-btn" id="add-photo-btn">➕ 添加照片</button>
+            </div>
+            <table>
+                <thead><tr><th>名字</th><th style="width: 100px;">操作</th></tr></thead>
+                <tbody id="photos-body">
+                    <tr><td colspan="2" class="empty-row">暂无照片</td></tr>
+                </tbody>
+            </table>
         </div>
-        <table>
-            <thead><tr><th>预览</th><th>📋 名字</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
-            <tbody id="photo-list"><tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无照片</td></tr></tbody>
-        </table>
-    </div>
 
-    <div class="tab-content" id="tab-videos">
-        <h3>🎬 视频库管理</h3>
-        <div class="add-form">
-            <input type="text" id="video-name" placeholder="📝 输入视频名称">
-<label class="file-input-btn">
-                📁 选择文件
+        <div class="sidebar-section" id="section-videos">
+            <h3>🎬 视频库</h3>
+            <div class="add-form">
+                <input type="text" id="video-name" placeholder="视频名称">
                 <input type="file" id="video-file" accept="video/*">
-            </label>
-            <span class="file-name" id="video-name-show">未选择文件</span>
-            <button class="add-btn" id="add-video">➕ 添加（本地测试）</button>
+                <button class="add-btn" id="add-video-btn">➕ 添加视频</button>
+            </div>
+            <table>
+                <thead><tr><th>名字</th><th style="width: 100px;">操作</th></tr></thead>
+                <tbody id="videos-body">
+                    <tr><td colspan="2" class="empty-row">暂无视频</td></tr>
+                </tbody>
+            </table>
         </div>
-        <table>
-            <thead><tr><th>预览</th><th>📋 名字</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
-            <tbody id="video-list"><tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无视频</td></tr></tbody>
-        </table>
-    </div>
 
-    <div class="tab-content" id="tab-messages">
-        <h3>💬 留言列表</h3>
-        <table>
-            <thead><tr><th>📝 内容</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
-            <tbody id="message-list"><tr><td colspan="2" style="text-align:center;color:#888;padding:20px;">暂无留言</td></tr></tbody>
-        </table>
-    </div>
+        <div class="sidebar-section" id="section-messages">
+            <h3>💬 留言板</h3>
+            <table>
+                <thead><tr><th>内容</th><th style="width: 100px;">操作</th></tr></thead>
+                <tbody id="messages-body">
+                    <tr><td colspan="2" class="empty-row">暂无留言</td></tr>
+                </tbody>
+            </table>
+        </div>
 
-    <div class="tab-content" id="tab-music">
-        <h3>🎵 音乐库管理</h3>
-        <div class="add-form">
-            <input type="text" id="music-name" placeholder="📝 输入歌曲名称">
-            <label class="file-input-btn">
-                📁 选择文件
+        <div class="sidebar-section" id="section-music">
+            <h3>🎵 音乐管理</h3>
+            <div class="add-form">
+                <input type="text" id="music-name-input" placeholder="歌曲名称">
                 <input type="file" id="music-file" accept="audio/*">
-            </label>
-            <span class="file-name" id="music-name-show">未选择文件</span>
-            <button class="add-btn" id="add-music">➕ 添加（本地测试）</button>
+                <button class="add-btn" id="add-music-btn">➕ 添加音乐</button>
+            </div>
+            <table>
+                <thead><tr><th>名字</th><th style="width: 100px;">操作</th></tr></thead>
+                <tbody id="music-body">
+                    <tr><td colspan="2" class="empty-row">暂无音乐</td></tr>
+                </tbody>
+            </table>
         </div>
-        <table>
-            <thead><tr><th>🎵 试听</th><th>📋 名字</th><th style="
-   <table>
-            <thead><tr><th>🎵 试听</th><th>📋 名字</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
-            <tbody id="music-list"><tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无音乐</td></tr></tbody>
-        </table>
     </div>
 </div>
+
+<audio id="audio-player">
 
 <script>
-const ADMIN_KEY = 'VSQian6H';
-let isAdmin = false;
+const SUPABASE_URL = 'https://bajjdevbrxspucypptpv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_BU-NpmCjrvSi2iLzUdD4xw_gTxbSPEG';
+const BUCKET_NAME = 'graduation-files';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let photoList = [];
-let videoList = [];
-let messageList = [];
+const ADMIN_PASSWORD = 'VSQian6H';
 let musicList = [];
+let currentMusicIndex = -1;
+const audioPlayer = document.getElementById('audio-player');
+const playPauseBtn = document.getElementById('play-pause-btn');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const musicNameDisplay = document.getElementById('music-name');
 
-// ========== 电脑版 & 手机版：点击弹出正在开发中 ==========
 document.getElementById('btn-computer').addEventListener('click', function(){
     alert('电脑版正在开发中！');
 });
@@ -469,194 +431,325 @@ document.getElementById('btn-phone').addEventListener('click', function(){
     alert('手机版正在开发中！');
 });
 
-// ========== 管理员按钮 ==========
 const adminBtn = document.getElementById('admin-btn');
-const adminLoginBox = document.getElementById('admin-login-box');
+const admin
+LoginBox = document.getElementById('admin-login-box');
 const adminKeyInput = document.getElementById('admin-key-input');
 const adminLoginConfirm = document.getElementById('admin-login-confirm');
-const adminPanel = document.getElementById('admin-panel');
-const closePanelBtn = document.getElementById('close-panel');
+const adminSidebar = document.getElementById('adminSidebar');
+const adminOverlay = document.getElementById('adminSidebarOverlay');
+const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 
-adminBtn.addEventListener('click', function(){
+adminBtn.addEventListener('click', function(e){
+    e.stopPropagation();
     adminLoginBox.classList.toggle('show');
 });
 
-adminLoginConfirm.addEventListener('click', function(){
-    if(adminKeyInput.value === ADMIN_KEY){
-        isAdmin = true;
+document.addEventListener('click', function(e){
+    if(!adminBtn.contains(e.target) && !adminLoginBox.contains(e.target)){
         adminLoginBox.classList.remove('show');
-        adminPanel.classList.add('show');
+    }
+});
+
+adminLoginConfirm.addEventListener('click', function(){
+    if(adminKeyInput.value === ADMIN_PASSWORD){
+        adminLoginBox.classList.remove('show');
+        adminKeyInput.value = '';
+        adminSidebar.classList.add('show');
+        adminOverlay.classList.add('show');
     }else{
-        alert('密钥错误！');
+        alert('密码错误！');
     }
 });
 
-closePanelBtn.addEventListener('click', function(){
-    adminPanel.classList.remove('show');
-});
+function closeSidebar(){
+    adminSidebar.classList.remove('show');
+    adminOverlay.classList.remove('show');
+}
+closeSidebarBtn.addEventListener('click', closeSidebar);
+adminOverlay.addEventListener('click', closeSidebar);
 
-// ========== 标签页切换 ==========
-const tabs = document.querySelectorAll('.tab');
-tabs.forEach(tab=>{
-    tab.addEventListener('click', function(){
-        tabs.forEach(t=>t.classList.remove('active'));
-        document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+const menuItems = document.querySelectorAll('.sidebar-item');
+const sections = document.querySelectorAll('.sidebar-section');
+menuItems.forEach(item => {
+    item.addEventListener('click', function(){
+        const targetSection = this.dataset.section;
+        menuItems.forEach(i => i.classList.remove('active'));
         this.classList.add('active');
-        document.getElementById('tab-' + this.dataset.tab).classList.add('active');
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.getElementById(`section-${targetSection}`).classList.add('active');
     });
 });
 
-// ========== 文件选择显示文件名 ==========
-document.getElementById('photo-file').addEventListener('change', function(){
-document.getElementById('photo-name-show').innerText = this.files[0]?.name || '未选择文件';
-});
-document.getElementById('video-file').addEventListener('change', function(){
-    document.getElementById('video-name-show').innerText = this.files[0]?.name || '未选择文件';
-});
-document.getElementById('music-file').addEventListener('change', function(){
-    document.getElementById('music-name-show').innerText = this.files[0]?.name || '未选择文件';
-});
-
-// ========== 添加照片 ==========
-document.getElementById('add-photo').addEventListener('click', function(){
-    const name = document.getElementById('photo-name').value.trim();
-    const file = document.getElementById('photo-file').files[0];
-    if(!name || !file){
-        alert('请填写名称并且选择图片！');
-        return;
+// ========== 照片库 ==========
+document.getElementById('add-photo-btn').addEventListener('click', async function(){
+    const nameInput = document.getElementById('photo-name');
+    const fileInput = document.getElementById('photo-file');
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
+    if(!name || !file){ alert('请填写名称并选择图片！'); return; }
+    
+    try {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `images/${Date.now()}_${name}.${fileExt}`;
+        const { data, error } = await supabase.storage
+            .from(BUCKET_NAME)
+            .upload(fileName, file);
+        if(error) throw error;
+        
+        const { data: { publicUrl } } = supabase.storage
+            .from(BUCKET_NAME)
+            .getPublicUrl(fileName);
+        
+        addPhotoToTable(name, publicUrl, fileName);
+        nameInput.value = '';
+        fileInput.value = '';
+        alert('照片添加成功！');
+    } catch(err) {
+        console.error(err);
+        alert('上传失败：' + err.message);
     }
-    const obj = {id:Date.now(), name:name, file:file, url:URL.createObjectURL(file)};
-    photoList.push(obj);
-    renderPhotos();
-    alert('添加成功！');
 });
 
-function renderPhotos(){
-    const tbody = document.getElementById('photo-list');
-    if(photoList.length === 0){
-tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无照片</td></tr>`;
-        return;
-    }
-    tbody.innerHTML = '';
-    photoList.forEach(item=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td><img src="${item.url}" class="preview-img"></td>
-            <td>${item.name}</td>
-            <td><button class="del-btn" data-id="${item.id}">删除</button></td>
-        `;
-        tbody.appendChild(tr);
-    });
-    document.querySelectorAll('#photo-list .del-btn').forEach(btn=>{
-        btn.addEventListener('click', function(){
-            const id = Number(this.dataset.id);
-            photoList = photoList.filter(p=>p.id !== id);
-            renderPhotos();
-        });
-    });
+function addPhotoToTable(name, url, storagePath){
+    const tbody = document.getElementById('photos-body');
+    const emptyRow = tbody.querySelector('.empty-row');
+    if(emptyRow) emptyRow.remove();
+    const tr = document.createElement('tr');
+    tr.dataset.path = storagePath;
+    tr.innerHTML = `
+        <td><a href="${url}" target="_blank">${name}</a></td>
+        <td><button class="del-btn">删除</button></td>
+    `;
+    tr.querySelector('.del-btn').addEventListener('click', () => deletePhoto(tr, storagePath));
+    tbody.appendChild(tr);
 }
 
-// ========== 添加视频 ==========
-document.getElementById('add-video').addEventListener('click', function(){
-    const name = document.getElementById('video-name').value.trim();
-    const file = document.getElementById('video-file').files[0];
-if(!name || !file){
-        alert('请填写名称并且选择视频！');
-        return;
+async function deletePhoto(row, path){
+    if(!confirm('确定删除吗？')) return;
+    try {
+        const { error } = await supabase.storage.from(BUCKET_NAME).remove([path]);
+        if(error) throw error;
+        row.remove();
+        const tbody = document.getElementById('photos-body');
+        if(tbody.children.length === 0){
+            tbody.innerHTML = '<tr><td colspan="2" class="empty-row">暂无照片</td></tr>';
+        }
+    } catch(err) {
+        console.error(err);
+        alert('删除失败：' + err.message);
     }
-    const obj = {id:Date.now(), name:name, file:file, url:URL.createObjectURL(file)};
-    videoList.push(obj);
-    renderVideos();
-    alert('添加成功！');
-});
-
-function renderVideos(){
-    const tbody = document.getElementById('video-list');
-    if(videoList.length === 0){
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无视频</td></tr>`;
-        return;
-    }
-    tbody.innerHTML = '';
-    videoList.forEach(item=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td><video class="preview-img" src="${item.url}" controls></video></td>
-            <td>${item.name}</td>
-            <td><button class="del-btn" data-id="${item.id}">删除</button></td>
-        `;
-        tbody.appendChild(tr);
-    });
-    document.querySelectorAll('#video-list .del-btn').forEach(btn=>{
-        btn.addEventListener('click', function(){
-            const id = Number(this.dataset.id);
-videoList = videoList.filter(v=>v.id !== id);
-            renderVideos();
-        });
-    });
 }
 
-// ========== 添加音乐 ==========
-document.getElementById('add-music').addEventListener('click', function(){
-    const name = document.getElementById('music-name').value.trim();
-    const file = document.getElementById('music-file').files[0];
-    if(!name || !file){
-        alert('请填写名称并且选择音频！');
-        return;
+// ========== 视频库 ==========
+document.getElementById('add-video-btn').addEventListener('click', async function(){
+    const nameInput = document.getElementById('video-name');
+    const fileInput = document.getElementById('video-file');
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
+    if(!name || !file){ alert('请填写名称并选择视频！'); return; }
+    
+    try {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `videos/${Date.now()}_${name}.${fileExt}`;
+        const { data, error } = await supabase.storage
+            .from(BUCKET_NAME)
+            .upload(fileName, file);
+        if(error) throw error;
+        
+        const { data: { publicUrl } } = supabase.storage
+            .from(BUCKET_NAME)
+            .getPublicUrl(fileName);
+        
+        addVideoToTable(name, publicUrl, fileName);
+        nameInput.value = '';
+        fileInput.value = '';
+        alert('视频添加成功！');
+    } catch(err) {
+        console.error(err);
+        alert('上传失败：' + err.message);
     }
-    const obj = {id:Date.now(), name:name, file:file, url:URL.createObjectURL(file)};
-    musicList.push(obj);
-    renderMusic();
-    alert('添加成功！');
 });
 
-function renderMusic(){
-    const tbody = document.getElementById('music-list');
-    if(musicList.length === 0){
-        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:#888;padding:20px;">暂无音乐</td></tr>`;
-        return;
-    }
-    tbody.innerHTML = '';
-    musicList.forEach(item=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td><audio src="${item.url}" controls></td>
-<td>${item.name}</td>
-            <td><button class="del-btn" data-id="${item.id}">删除</button></td>
-        `;
-        tbody.appendChild(tr);
-    });
-    document.querySelectorAll('#music-list .del-btn').forEach(btn=>{
-        btn.addEventListener('click', function(){
-            const id = Number(this.dataset.id);
-            musicList = musicList.filter(m=>m.id !== id);
-            renderMusic();
-        });
-    });
+function addVideoToTable(name, url, storagePath){
+    const tbody = document.getElementById('videos-body');
+    const emptyRow = tbody.querySelector('.empty-row');
+    if(emptyRow) emptyRow.remove();
+    const tr = document.createElement('tr');
+    tr.dataset.path = storagePath;
+    tr.innerHTML = `
+        <td><a href="${url}" target="_blank">${name}</a></td>
+        <td><button class="del-btn">删除</button></td>
+    `;
+    tr.querySelector('.del-btn').addEventListener('click', () => deleteVideo(tr, storagePath));
+    tbody.appendChild(tr);
 }
 
-// ========== 右上角音乐播放器 ==========
-const audioPlayer = document.getElementById('audio-player');
-const musicBtn = document.getElementById('music-btn');
-const musicNameSpan = document.getElementById('music-name');
-const volumeBar = document.getElementById('volume-bar');
+async function deleteVideo(row, path){
+    if(!confirm('确定删除吗？')) return;
+    try {
+        const { error } = await supabase.storage.from(BUCKET_NAME).remove([path]);
+        if(error) throw error;
+        row.remove();
+        const tbody = document.getElementById('videos-body');
+        if(tbody.children.length === 0){
+            tbody.innerHTML = '<tr><td colspan="2" class="empty-row">暂无视频</td></tr>';
+        }
+    } catch(err) {
+        console.error(err);
+        alert('删除失败：' + err.message);
+    }
+}
 
-audioPlayer.volume = 0.5;
-volumeBar.value = 50;
+// ========== 留言板 ==========
+function loadMessages(){
+    const saved = localStorage.getItem('messages');
+    if(saved) JSON.parse(saved).forEach(msg => addMessageToTable(msg.content, msg.id));
+}
+function saveMessages(){
+    const rows = document.querySelectorAll('#messages-body tr');
+    const messages = [];
+    rows.forEach(row => {
+        if(row.dataset.id){
+            messages.push({ id: row.dataset.id, content: row.querySelector('td:first-child').textContent });
+        }
+    });
+    localStorage.setItem('messages', JSON.stringify(messages));
+}
+function addMessageToTable(content, id = Date.now()){
+    const tbody = document.getElementById('messages-body');
+    const emptyRow = tbody.querySelector('.empty-row');
+    if(emptyRow) emptyRow.remove();
+    const tr = document.createElement('tr');
+    tr.dataset.id = id;
+    tr.innerHTML = `
+        <td>${content}</td>
+        <td><button class="del-btn">删除</button></td>
+    `;
+    tr.querySelector('.del-btn').addEventListener('click', function(){
+        if(confirm('确定删除这条留言吗？')){
+            tr.remove();
+            saveMessages();
+            const tbody = document.getElementById('messages-body');
+            if(tbody.children.length === 0){
+                tbody.innerHTML = '<tr><td colspan="2" class="empty-row">暂无留言</td></tr>';
+            }
+        }
+    });
+    tbody.appendChild(tr);
+    saveMessages();
+}
+loadMessages();
 
-musicBtn.addEventListener('click', function(){
+// ========== 音乐管理 ==========
+document.getElementById('add-music-btn').addEventListener('click', async function(){
+    const nameInput = document.getElementById('music-name-input');
+    const fileInput = document.getElementById('music-file');
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
+    if(!name || !file){ alert('请填写名称并选择音乐文件！'); return; }
+    
+    try {
+        const fileExt = file.name.split('.').pop();
+        const fileName = `music/${Date.now()}_${name}.${fileExt}`;
+        const { data, error } = await supabase.storage
+            .from(BUCKET_NAME)
+            .upload(fileName, file);
+        if(error) throw error;
+        
+        const { data: { publicUrl } } = supabase.storage
+            .from(BUCKET_NAME)
+            .getPublicUrl(fileName);
+        
+        musicList.push({ name, url: publicUrl, path: fileName });
+        addMusicToTable(name, publicUrl, fileName);
+        nameInput.value = '';
+        fileInput.value = '';
+        alert('音乐添加成功！');
+    } catch(err) {
+        console.error(err);
+        alert('上传失败：' + err.message);
+    }
+});
+
+function addMusicToTable(name, url, storagePath){
+    const tbody = document.getElementById('music-body');
+    const emptyRow = tbody.querySelector('.empty-row');
+    if(emptyRow) emptyRow.remove();
+    const tr = document.createElement('tr');
+    tr.dataset.path = storagePath;
+    tr.innerHTML = `
+        <td><a href="${url}" target="_blank">${name}</a></td>
+        <td><button class="del-btn">删除</button></td>
+    `;
+    tr.querySelector('.del-btn').addEventListener('click', () => deleteMusic(tr, storagePath));
+    tbody.appendChild(tr);
+}
+
+async function deleteMusic(row, path){
+    if(!confirm('确定删除吗？')) return;
+    try {
+        const { error } = await supabase.storage.from(BUCKET_NAME).remove([path]);
+        if(error) throw error;
+        musicList = musicList.filter(m => m.path !== path);
+        if(currentMusicIndex >= musicList.length){
+            audioPlayer.pause();
+            currentMusicIndex = -1;
+            musicNameDisplay.textContent = '未播放';
+            playPauseBtn.innerHTML = '&#9658;';
+        }
+        row.remove();
+        const tbody = document.getElementById('music-body');
+        if(tbody.children.length === 0){
+            tbody.innerHTML = '<tr><td colspan="2" class="empty-row">暂无音乐</td></tr>';
+        }
+    } catch(err) {
+        console.error(err);
+        alert('删除失败：' + err.message);
+    }
+}
+
+// ========== 音乐播放控制 ==========
+playPauseBtn.addEventListener('click', function(){
+    if(musicList.length === 0){ alert('还没有添加任何音乐！'); return; }
+    if(currentMusicIndex === -1){
+        currentMusicIndex = 0;
+        audioPlayer.src = musicList[0].url;
+        musicNameDisplay.textContent = musicList[0].name;
+    }
     if(audioPlayer.paused){
         audioPlayer.play();
-        this.innerText = '暂停';
-    }else{
+        this.innerHTML = '&#10074;&#10074;';
+    } else {
         audioPlayer.pause();
-        this.innerText = '播放';
+        this.innerHTML = '&#9658;';
     }
 });
 
-volumeBar.addEventListener('input', function(){
-    audioPlayer.volume = this.value / 100;
+prevBtn.addEventListener('click', function(){
+    if(musicList.length === 0) return;
+    currentMusicIndex--;
+    if(currentMusicIndex < 0) currentMusicIndex = musicList.length - 1;
+    audioPlayer.src = musicList[currentMusicIndex].url;
+    musicNameDisplay.textContent = musicList[currentMusicIndex].name;
+    audioPlayer.play();
+    playPauseBtn.innerHTML = '&#10074;&#10074;';
 });
+
+nextBtn.addEventListener('click', function(){
+    if(musicList.length === 0) return;
+    currentMusicIndex++;
+    if(currentMusicIndex >= musicList.length) currentMusicIndex = 0;
+    audioPlayer.src = musicList[currentMusicIndex].url;
+    musicNameDisplay.textContent = musicList[currentMusicIndex].name;
+    audioPlayer.play();
+    playPauseBtn.innerHTML = '&#10074;&#10074;';
+});
+
+audioPlayer.addEventListener('ended', function(){ nextBtn.click(); });
+audioPlayer.addEventListener('pause', function(){ playPauseBtn.innerHTML = '&#9658;'; });
+audioPlayer.addEventListener('play', function(){ playPauseBtn.innerHTML = '&#10074;&#10074;'; });
 </script>
 
 </body>
-</html>                                                  
+</html>
