@@ -446,6 +446,9 @@
 <audio id="audio-player">
 
 <script>
+// 等页面完全加载好再执行
+document.addEventListener('DOMContentLoaded', function() {
+
 function showFileName(input, targetId) {
     const el = document.getElementById(targetId);
     if (!el) return;
@@ -509,10 +512,13 @@ document.querySelectorAll('.tab').forEach(tab => {
 document.getElementById('add-photo').onclick = function() {
     const nameInput = document.getElementById('photo-name');
     const fileInput = document.getElementById('photo-file');
-    const name = nameInput ? nameInput.value.trim() : '';
-    const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+    if (!nameInput || !fileInput) return alert('找不到元素！');
+    
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
     if (!name) return alert('请输入照片名称');
     if (!file) return alert('请选择照片文件');
+    
     const reader = new FileReader();
     reader.onload = function(e) {
         photos.push({id: Date.now(), name: name, url: e.target.result});
@@ -546,12 +552,15 @@ function renderPhotos() {
 document.getElementById('add-video').onclick = function() {
     const nameInput = document.getElementById('video-name');
     const fileInput = document.getElementById('video-file');
-    const name = nameInput ? nameInput.value.trim() : '';
-    const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+    if (!nameInput || !fileInput) return alert('找不到元素！');
+    
+    const name = nameInput.value.trim();
+    const file = fileInput.files[0];
     if (!name) return alert('请输入视频名称');
     if (!file) return alert('请选择视频文件');
+    
     const url = URL.createObjectURL(file);
-    videos.push({id: Date.now(), name: name, url: url, type: file.type});
+    videos.push({id: Date.now(), name: name, url: url});
     nameInput.value = '';
     fileInput.value = '';
     const showEl = document.getElementById('video-name-show');
@@ -591,13 +600,13 @@ function renderMessages() {
     ).join('');
 }
 
-// 🎵 音乐 - 修复 TypeError
+// 🎵 音乐 - 终极修复版
 document.getElementById('add-music').onclick = function() {
     const nameInput = document.getElementById('music-name');
     const fileInput = document.getElementById('music-file');
     
-    if (!nameInput) return alert('找不到名称输入框，请检查HTML');
-    if (!fileInput || !fileInput.files) return alert('找不到文件选择框，请检查HTML');
+    if (!nameInput) return alert('❌ 找不到输入框！请检查HTML里有 id="music-name"');
+    if (!fileInput) return alert('❌ 找不到文件选择框！请检查HTML里有 id="music-file"');
     
     const name = nameInput.value.trim();
     const file = fileInput.files[0];
@@ -606,7 +615,7 @@ document.getElementById('add-music').onclick = function() {
     if (!file) return alert('请先选择一个音乐文件');
     
     const url = URL.createObjectURL(file);
-    musicList.push({id: Date.now(), name: name, url: url, type: file.type});
+    musicList.push({id: Date.now(), name: name, url: url});
     
     nameInput.value = '';
     fileInput.value = '';
@@ -617,7 +626,7 @@ document.getElementById('add-music').onclick = function() {
     }
     renderMusic();
     
-    alert('✅ 音乐添加成功！\n文件名：' + file.name + '\n大小：' + (file.size/1024/1024).toFixed(2) + 'MB');
+    alert('✅ 音乐添加成功！\n歌曲：' + name + '\n文件：' + file.name);
 };
 
 window.delMusic = function(id) {
@@ -640,9 +649,7 @@ document.getElementById('music-btn').onclick = function() {
     if (!isPlaying) {
         audio.src = musicList[0].url;
         audio.load();
-        audio.play().catch(err => {
-            alert('播放失败：' + err.message);
-        });
+        audio.play().catch(err => alert('播放失败：' + err.message));
         isPlaying = true;
         this.textContent = '⏸️ 暂停';
         document.getElementById('music-name').textContent = '🎵 ' + musicList[0].name;
@@ -677,7 +684,9 @@ function formatTime(seconds) {
     const secs = Math.floor(seconds % 60);
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
 }
-</script>
 
+}); // DOMContentLoaded 结束
+</script>
+    
 </body>
 </html>
