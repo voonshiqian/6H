@@ -455,14 +455,12 @@ let musicList = [];
 let isPlaying = false;
 const audio = document.getElementById('audio-player');
 
-// 辅助函数：更新文件名显示
 function updateFileNameDisplay(fileInputId, targetId) {
-    const input = document.getElementById(fileInputId);
-    const el = document.getElementById(targetId);
-    if (!input || !el) return;
-    if (input.files && input.files[0]) {
-        el.textContent = '✅ ' + input.files[0].
-;
+  const input = document.getElementById(fileInputId);
+  const el = document.getElementById(targetId);
+  if (!input || !el) return;
+  if (input.files && input.files[0]) {
+    el.textContent = '✅ ' + input.files[0].name;
     el.style.color = '#00695c';
   } else {
     el.textContent = '未选择文件';
@@ -470,7 +468,6 @@ function updateFileNameDisplay(fileInputId, targetId) {
   }
 }
 
-// 绑定文件选择事件
 document.getElementById('photo-file').addEventListener('change', function() {
   updateFileNameDisplay('photo-file', 'photo-name-show');
 });
@@ -488,13 +485,11 @@ document.getElementById('btn-phone').onclick = function() {
   alert('🚧 正在开发中，敬请期待！');
 };
 
+// ========== 管理员登录 - 修复版 ==========
 document.getElementById('admin-btn').onclick = function() {
-  if (!isAdmin) {
-    document.getElementById('admin-login-box').classList.toggle('show');
-  } else {
-    document.getElementById('admin-panel').classList.add('show');
-  }
+  document.getElementById('admin-login-box').classList.toggle('show');
 };
+
 document.getElementById('admin-login-confirm').onclick = function() {
   const keyInput = document.getElementById('admin-key-input');
   if (keyInput.value === ADMIN_KEY) {
@@ -503,9 +498,10 @@ document.getElementById('admin-login-confirm').onclick = function() {
     document.getElementById('admin-login-box').classList.remove('show');
     document.getElementById('admin-panel').classList.add('show');
   } else {
-    alert('密钥错误');
+    alert('密钥错误，请重新输入');
   }
 };
+
 document.getElementById('close-panel').onclick = function() {
   document.getElementById('admin-panel').classList.remove('show');
 };
@@ -524,12 +520,10 @@ document.getElementById('add-photo').onclick = function() {
   const nameInput = document.getElementById('photo-name');
   const fileInput = document.getElementById('photo-file');
   if (!nameInput || !fileInput) return alert('找不到元素！');
-  
   const name = nameInput.value.trim();
   const file = fileInput.files[0];
   if (!name) return alert('请输入照片名称');
   if (!file) return alert('请选择照片文件');
-  
   const reader = new FileReader();
   reader.onload = function(e) {
     photos.push({id: Date.now(), name: name, url: e.target.result});
@@ -560,12 +554,10 @@ document.getElementById('add-video').onclick = function() {
   const nameInput = document.getElementById('video-name');
   const fileInput = document.getElementById('video-file');
   if (!nameInput || !fileInput) return alert('找不到元素！');
-  
   const name = nameInput.value.trim();
   const file = fileInput.files[0];
   if (!name) return alert('请输入视频名称');
   if (!file) return alert('请选择视频文件');
-  
   const url = URL.createObjectURL(file);
   videos.push({id: Date.now(), name: name, url: url});
   nameInput.value = '';
@@ -607,27 +599,20 @@ function renderMessages() {
 document.getElementById('add-music').onclick = function() {
   const nameInput = document.getElementById('music-name');
   const fileInput = document.getElementById('music-file');
-  
   if (!nameInput) return alert('❌ 找不到输入框！');
   if (!fileInput) return alert('❌ 找不到文件选择框！');
-  
   const name = nameInput.value.trim();
   const file = fileInput.files[0];
-  
   if (!name) return alert('请输入歌曲名称');
   if (!file) return alert('请先选择一个音乐文件');
-  
   const url = URL.createObjectURL(file);
   musicList.push({id: Date.now(), name: name, url: url});
-  
   nameInput.value = '';
   fileInput.value = '';
   updateFileNameDisplay('music-file', 'music-name-show');
   renderMusic();
-  
   alert('✅ 音乐添加成功！\n歌曲：' + name + '\n文件：' + file.name);
 };
-
 window.delMusic = function(id) {
   if (confirm('确定删除这首音乐吗？🗑️')) {
     musicList = musicList.filter(m => m.id !== id);
@@ -684,7 +669,8 @@ function formatTime(seconds) {
   return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
 }
 
-}); // DOMContentLoaded 结束
+});
 </script>
+    
 </body>
 </html>
