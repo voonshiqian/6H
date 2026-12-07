@@ -446,9 +446,7 @@
 <audio id="audio-player">
 
 <script>
-// 等页面完全加载好再执行
-document.addEventListener('DOMContentLoaded', function() {
-
+// ✅ 把这个函数放到全局作用域，HTML里的 onchange 才能找到
 function showFileName(input, targetId) {
     const el = document.getElementById(targetId);
     if (!el) return;
@@ -460,6 +458,9 @@ function showFileName(input, targetId) {
         el.style.color = '#546e7a';
     }
 }
+
+// 等页面完全加载好再执行其他代码
+document.addEventListener('DOMContentLoaded', function() {
 
 const ADMIN_KEY = 'VSQian6H';
 let isAdmin = false;
@@ -600,13 +601,13 @@ function renderMessages() {
     ).join('');
 }
 
-// 🎵 音乐 - 终极修复版
+// 🎵 音乐
 document.getElementById('add-music').onclick = function() {
     const nameInput = document.getElementById('music-name');
     const fileInput = document.getElementById('music-file');
     
-    if (!nameInput) return alert('❌ 找不到输入框！请检查HTML里有 id="music-name"');
-    if (!fileInput) return alert('❌ 找不到文件选择框！请检查HTML里有 id="music-file"');
+    if (!nameInput) return alert('❌ 找不到输入框！');
+    if (!fileInput) return alert('❌ 找不到文件选择框！');
     
     const name = nameInput.value.trim();
     const file = fileInput.files[0];
