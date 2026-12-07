@@ -466,7 +466,6 @@ let musicList = [];
 let isPlaying = false;
 const audio = document.getElementById('audio-player');
 
-// 首页按钮
 document.getElementById('btn-computer').onclick = function() {
     alert('🚧 正在开发中，敬请期待！');
 };
@@ -474,7 +473,6 @@ document.getElementById('btn-phone').onclick = function() {
     alert('🚧 正在开发中，敬请期待！');
 };
 
-// 管理员登录
 document.getElementById('admin-btn').onclick = function() {
     if (!isAdmin) {
         document.getElementById('admin-login-box').classList.toggle('show');
@@ -496,7 +494,6 @@ document.getElementById('close-panel').onclick = function() {
     document.getElementById('admin-panel').classList.remove('show');
 };
 
-// 标签切换
 document.querySelectorAll('.tab').forEach(tab => {
     tab.onclick = function() {
         document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -542,17 +539,14 @@ document.getElementById('add-video').onclick = function() {
     const file = document.getElementById('video-file').files[0];
     if (!name) return alert('请输入视频名称');
     if (!file) return alert('请选择视频文件');
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        videos.push({id: Date.now(), name: name, url: e.target.result});
-        document.getElementById('video-name').value = '';
-        document.getElementById('video-file').value = '';
-        document.getElementById('video-name-show').textContent = '未选择文件';
-        document.getElementById('video-name-show').style.color = '#546e7a';
-        renderVideos();
-        alert('✅ 视频添加成功！');
-    };
-    reader.readAsDataURL(file);
+    const url = URL.createObjectURL(file);
+    videos.push({id: Date.now(), name: name, url: url, type: file.type});
+    document.getElementById('video-name').value = '';
+    document.getElementById('video-file').value = '';
+    document.getElementById('video-name-show').textContent = '未选择文件';
+    document.getElementById('video-name-show').style.color = '#546e7a';
+    renderVideos();
+    alert('✅ 视频添加成功！');
 };
 window.delVideo = function(id) {
     if (confirm('确定删除这个视频吗？🗑️')) {
@@ -579,24 +573,27 @@ function renderMessages() {
     ).join('');
 }
 
-// 🎵 音乐
+// 🎵 音乐 - 修复版！不用转码，直接链接
 document.getElementById('add-music').onclick = function() {
     const name = document.getElementById('music-name').value.trim();
     const file = document.getElementById('music-file').files[0];
+    
     if (!name) return alert('请输入歌曲名称');
-    if (!file) return alert('请选择音乐文件');
-    const reader = new FileReader();
-    reader.onload = function(e) {
-        musicList.push({id: Date.now(), name: name, url: e.target.result});
-        document.getElementById('music-name').value = '';
-        document.getElementById('music-file').value = '';
-        document.getElementById('music-name-show').textContent = '未选择文件';
-        document.getElementById('music-name-show').style.color = '#546e7a';
-        renderMusic();
-        alert('✅ 音乐添加成功！共 ' + musicList.length + ' 首');
-    };
-    reader.readAsDataURL(file);
+    if (!file) return alert('请先选择一个音乐文件');
+    
+    // ✅ 用 createObjectURL，不占内存，3MB完全没问题！
+    const url = URL.createObjectURL(file);
+    musicList.push({id: Date.now(), name: name, url: url, type: file.type});
+    
+    document.getElementById('music-name').value = '';
+    document.getElementById('music-file').value = '';
+    document.getElementById('music-name-show').textContent = '未选择文件';
+    document.getElementById('music-name-show').style.color = '#546e7a';
+    renderMusic();
+    
+    alert('✅ 音乐添加成功！\n文件名：' + file.name + '\n大小：' + (file.size/1024/1024).toFixed(2) + 'MB');
 };
+
 window.delMusic = function(id) {
     if (confirm('确定删除这首音乐吗？🗑️')) {
         musicList = musicList.filter(m => m.id !== id);
@@ -614,7 +611,10 @@ document.getElementById('music-btn').onclick = function() {
     if (musicList.length === 0) return alert('请先添加音乐🎵');
     if (!isPlaying) {
         audio.src = musicList[0].url;
-        audio.play();
+        audio.load(); // ✅ 确保重新加载
+        audio.play().catch(err => {
+            alert('播放失败：' + err.message + '\n请重新添加一次音乐试试');
+        });
         isPlaying = true;
         this.textContent = '⏸️ 暂停';
         document.getElementById('music-name').textContent = '🎵 ' + musicList[0].name;
@@ -625,7 +625,6 @@ document.getElementById('music-btn').onclick = function() {
     }
 };
 
-// 进度条更新
 audio.addEventListener('timeupdate', function() {
     if (audio.duration) {
         const progress = (audio.currentTime / audio.duration) * 100;
@@ -635,14 +634,12 @@ audio.addEventListener('timeupdate', function() {
     }
 });
 
-// 点击进度条跳转
 document.getElementById('progress-bar').addEventListener('input', function() {
     if (audio.duration) {
         audio.currentTime = (this.value / 100) * audio.duration;
     }
 });
 
-// 音量控制
 document.getElementById('volume-bar').addEventListener('input', function() {
     audio.volume = this.value / 100;
 });
