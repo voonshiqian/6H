@@ -310,7 +310,6 @@
 </head>
 <body>
 
-<!-- 右上角音乐控制 -->
 <div id="music-control">
     <button class="music-btn" id="prev-btn">&#9664;</button>
     <button class="music-btn music-main-btn" id="play-pause-btn">&#9658;</button>
@@ -318,7 +317,6 @@
     <span id="music-name">未播放</span>
 </div>
 
-<!-- 首页 -->
 <div id="home-page">
     <div class="photo-area">
         <img src="images/poster.png" alt="毕业回忆录">
@@ -329,7 +327,6 @@
     </div>
 </div>
 
-<!-- 右下角管理员入口 -->
 <div id="admin-btn-wrap">
     <button id="admin-btn">🔒 管理员</button>
     <div id="admin-login-box">
@@ -339,7 +336,6 @@
     </div>
 </div>
 
-<!-- 管理侧栏 -->
 <div id="adminSidebarOverlay"></div>
 <div id="adminSidebar">
     <div class="sidebar-header">
@@ -354,7 +350,6 @@
         <div class="sidebar-item" data-section="music">🎵 音乐管理</div>
     </div>
     <div class="sidebar-content-area">
-        <!-- 照片库 -->
         <div class="sidebar-section active" id="section-photos">
             <h3>🖼️ 照片库</h3>
             <div class="add-form">
@@ -370,7 +365,6 @@
             </table>
         </div>
 
-        <!-- 视频库 -->
         <div class="sidebar-section" id="section-videos">
             <h3>🎬 视频库</h3>
             <div class="add-form">
@@ -386,7 +380,6 @@
             </table>
         </div>
 
-        <!-- 留言板 -->
         <div class="sidebar-section" id="section-messages">
             <h3>💬 留言板</h3>
             <table>
@@ -397,7 +390,6 @@
             </table>
         </div>
 
-        <!-- 音乐管理 -->
         <div class="sidebar-section" id="section-music">
             <h3>🎵 音乐管理</h3>
             <div class="add-form">
@@ -418,7 +410,7 @@
 <audio id="audio-player">
 
 <script>
-// ========== 配置 ==========
+// ========== 配置 - 只声明一次！ ==========
 const SUPABASE_URL = 'https://bajjdevbrxspucypptpv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_BU-NpmCjrvSi2iLzUdD4xw_gTxbSPEG';
 const BUCKET_NAME = 'graduation-files';
@@ -436,12 +428,11 @@ const nextBtn = document.getElementById('next-btn');
 const musicNameDisplay = document.getElementById('music-name');
 
 const adminBtn = document.getElementById('admin-btn');
-const adminLoginBox = document.getElementById
-('admin-login-box');
+const adminLoginBox = document.getElementById('admin-login-box');
 const adminKeyInput = document.getElementById('admin-key-input');
 const adminLoginConfirm = document.getElementById('admin-login-confirm');
 const adminSidebar = document.getElementById('adminSidebar');
-const adminOverlay = document.getElementById('adminSidebarOverlay');
+const adminOverlay = document
 const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 
 // ========== 电脑版 / 手机版 按钮提示 ==========
