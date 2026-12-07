@@ -78,7 +78,7 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.2);
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 12px;
         }
         .music-btn {
             background: transparent;
@@ -96,16 +96,17 @@
         }
         .music-btn:hover {background: rgba(255,255,255,0.15);}
         .music-main-btn {
-            width: 44px;
-            height: 44px;
+            width: 40px;
+            height: 40px;
             background: #4f46e5;
-            font-size: 18px;
+            font-size: 16px;
+            border-radius: 50%;
         }
         .music-main-btn:hover {background: #4338ca;}
         #music-name {
             color: #fff;
             font-size: 13px;
-            max-width: 120px;
+            max-width: 100px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -309,6 +310,7 @@
 </head>
 <body>
 
+<!-- 右上角音乐控制 -->
 <div id="music-control">
     <button class="music-btn" id="prev-btn">&#9664;</button>
     <button class="music-btn music-main-btn" id="play-pause-btn">&#9658;</button>
@@ -316,10 +318,10 @@
     <span id="music-name">未播放</span>
 </div>
 
+<!-- 首页 -->
 <div id="home-page">
     <div class="photo-area">
-        <!-- ⚠️ 把这里换成你 Supabase 里 poster.png 的 Public URL -->
-        <img src="https://raw.githubusercontent.com/voonshiqian/6H/main/images/poster.png" alt="毕业回忆录" id="poster-img">
+        <img src="images/poster.png" alt="毕业回忆录">
     </div>
     <div class="btns-area">
         <button class="page-btn" id="btn-computer">电脑版<br><span class="en">Desktop</span></button>
@@ -327,6 +329,7 @@
     </div>
 </div>
 
+<!-- 右下角管理员入口 -->
 <div id="admin-btn-wrap">
     <button id="admin-btn">🔒 管理员</button>
     <div id="admin-login-box">
@@ -336,6 +339,7 @@
     </div>
 </div>
 
+<!-- 管理侧栏 -->
 <div id="adminSidebarOverlay"></div>
 <div id="adminSidebar">
     <div class="sidebar-header">
@@ -350,6 +354,7 @@
         <div class="sidebar-item" data-section="music">🎵 音乐管理</div>
     </div>
     <div class="sidebar-content-area">
+        <!-- 照片库 -->
         <div class="sidebar-section active" id="section-photos">
             <h3>🖼️ 照片库</h3>
             <div class="add-form">
@@ -365,6 +370,7 @@
             </table>
         </div>
 
+        <!-- 视频库 -->
         <div class="sidebar-section" id="section-videos">
             <h3>🎬 视频库</h3>
             <div class="add-form">
@@ -380,6 +386,7 @@
             </table>
         </div>
 
+        <!-- 留言板 -->
         <div class="sidebar-section" id="section-messages">
             <h3>💬 留言板</h3>
             <table>
@@ -390,6 +397,7 @@
             </table>
         </div>
 
+        <!-- 音乐管理 -->
         <div class="sidebar-section" id="section-music">
             <h3>🎵 音乐管理</h3>
             <div class="add-form">
@@ -410,6 +418,7 @@
 <audio id="audio-player">
 
 <script>
+// ========== 配置 ==========
 const SUPABASE_URL = 'https://bajjdevbrxspucypptpv.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_BU-NpmCjrvSi2iLzUdD4xw_gTxbSPEG';
 const BUCKET_NAME = 'graduation-files';
@@ -418,12 +427,24 @@ const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const ADMIN_PASSWORD = 'VSQian6H';
 let musicList = [];
 let currentMusicIndex = -1;
+
+// ========== 元素声明 ==========
 const audioPlayer = document.getElementById('audio-player');
 const playPauseBtn = document.getElementById('play-pause-btn');
 const prevBtn = document.getElementById('prev-btn');
 const nextBtn = document.getElementById('next-btn');
 const musicNameDisplay = document.getElementById('music-name');
 
+const adminBtn = document.getElementById('admin-btn');
+const adminLoginBox = document.getElementById
+('admin-login-box');
+const adminKeyInput = document.getElementById('admin-key-input');
+const adminLoginConfirm = document.getElementById('admin-login-confirm');
+const adminSidebar = document.getElementById('adminSidebar');
+const adminOverlay = document.getElementById('adminSidebarOverlay');
+const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+
+// ========== 电脑版 / 手机版 按钮提示 ==========
 document.getElementById('btn-computer').addEventListener('click', function(){
     alert('电脑版正在开发中！');
 });
@@ -431,15 +452,7 @@ document.getElementById('btn-phone').addEventListener('click', function(){
     alert('手机版正在开发中！');
 });
 
-const adminBtn = document.getElementById('admin-btn');
-const admin
-LoginBox = document.getElementById('admin-login-box');
-const adminKeyInput = document.getElementById('admin-key-input');
-const adminLoginConfirm = document.getElementById('admin-login-confirm');
-const adminSidebar = document.getElementById('adminSidebar');
-const adminOverlay = document.getElementById('adminSidebarOverlay');
-const closeSidebarBtn = document.getElementById('close-sidebar-btn');
-
+// ========== 管理员登录框 显示/隐藏 ==========
 adminBtn.addEventListener('click', function(e){
     e.stopPropagation();
     adminLoginBox.classList.toggle('show');
@@ -451,6 +464,7 @@ document.addEventListener('click', function(e){
     }
 });
 
+// 验证密码，打开侧栏
 adminLoginConfirm.addEventListener('click', function(){
     if(adminKeyInput.value === ADMIN_PASSWORD){
         adminLoginBox.classList.remove('show');
@@ -462,6 +476,7 @@ adminLoginConfirm.addEventListener('click', function(){
     }
 });
 
+// 关闭侧栏
 function closeSidebar(){
     adminSidebar.classList.remove('show');
     adminOverlay.classList.remove('show');
@@ -469,6 +484,7 @@ function closeSidebar(){
 closeSidebarBtn.addEventListener('click', closeSidebar);
 adminOverlay.addEventListener('click', closeSidebar);
 
+// ========== 侧栏菜单切换 ==========
 const menuItems = document.querySelectorAll('.sidebar-item');
 const sections = document.querySelectorAll('.sidebar-section');
 menuItems.forEach(item => {
