@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>毕业回忆录</title>
-    <!-- 引入 Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <style>
         * {margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif;}
@@ -339,6 +338,8 @@
 </head>
 <body>
 
+<audio id="audio-player">
+
 <div id="music-control">
     <div class="music-top">
         <button id="music-btn">播放</button>
@@ -447,8 +448,7 @@
         </div>
         <table>
             <thead><tr><th>🎵 试听</th><th>📋 名字</th><th style="width:100px;">⚙️ 操作</th></tr></thead>
-            <tbody
-</tbody>
+            <tbody id="music-list"></tbody>
         </table>
     </div>
 </div>
@@ -514,7 +514,6 @@ document.getElementById('admin-login-confirm').onclick = function() {
     keyInput.value = '';
     document.getElementById('admin-login-box').classList.remove('show');
     document.getElementById('admin-panel').classList.add('show');
-    loadAllFromSupabase(); // 登录后加载数据
   } else {
     alert('密钥错误，请重新输入');
   }
@@ -582,7 +581,7 @@ document.getElementById('add-photo').onclick = async function() {
   }
 };
 
-window.delPhoto = async function(id) {
+window.delPhoto = function(id) {
   if (!confirm('确定删除这张照片吗？🗑️')) return;
   photos = photos.filter(p => p.id !== id);
   renderPhotos();
@@ -634,7 +633,7 @@ document.getElementById('add-video').onclick = async function() {
   }
 };
 
-window.delVideo = async function(id) {
+window.delVideo = function(id) {
   if (!confirm('确定删除这个视频吗？🗑️')) return;
   videos = videos.filter(v => v.id !== id);
   renderVideos();
@@ -649,7 +648,7 @@ function renderVideos() {
   }
   list.innerHTML = videos.map(v =>
     `<tr>
-      <td>🎬 <a href="${v.url}" target="_blank" style="color:#00838f;">打开</a></td>
+      <td>🎬 <a href="${v.url}" target="_blank" style="color:#00838f;text-decoration:none;">打开</a></td>
       <td>${v.name}</td>
       <td><button class="del-btn" onclick="delVideo(${v.id})">🗑️ 删除</button></td>
     </tr>`
@@ -741,14 +740,16 @@ window.playMusicByUrl = function(url, name) {
 
 // 音乐播放控制
 document.getElementById('music-btn').onclick = function() {
-  if (musicList.length === 0) return alert('请先添加音乐🎵');
+  if (musicList.length === 0 && !audio.src) return alert('请先添加音乐🎵');
   if (!isPlaying) {
-    audio.src = musicList[0].url;
+    if (!audio.src && musicList.length > 0) {
+      audio.src = musicList[0].url;
+      document.getElementById('music-name').textContent = '🎵 ' + musicList[0].name;
+    }
     audio.load();
     audio.play().catch(err => alert('播放失败：' + err.message));
     isPlaying = true;
     this.textContent = '⏸️ 暂停';
-    document.getElementById('music-name').textContent = '🎵 ' + musicList[0].name;
   } else {
     audio.pause();
     isPlaying = false;
@@ -779,13 +780,6 @@ function formatTime(seconds) {
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
   return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
-}
-
-// 加载云端数据（目前本地存储，后续可改为从数据库读取）
-async function loadAllFromSupabase() {
-  // 目前数据保存在内存里，刷新后重新上传
-  // 如需永久保存列表，需要建数据库表
-  console.log('数据加载完成');
 }
 
 });
