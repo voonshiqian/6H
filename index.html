@@ -48,22 +48,96 @@
             .btns-area {width: 100%; align-items: center; gap: 24px;}
             .page-btn {width: 90%; max-width: 300px; padding: 20px 40px; font-size: 20px;}
         }
-        #music-control {
-            position: fixed; top: 16px; right: 20px; z-index: 1000;
-            background: #1f2937; padding: 10px 20px; border-radius: 50px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-            display: flex; align-items: center; gap: 12px;
-        }
-        .music-btn {
-            background: transparent; border: none; color: #fff; font-size: 20px;
-            cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            transition: background 0.2s;
-        }
-        .music-btn:hover {background: rgba(255,255,255,0.15);}
-        .music-main-btn {width: 40px; height: 40px; background: #4f46e5; border-radius: 50%; font-size: 16px;}
-        .music-main-btn:hover {background: #4338ca;}
-        #music-name {color: #fff; font-size: 13px; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+        /* 音乐控制区 — 纯黑背景 + 自定义图片按钮 */
+#music-control {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 1000;
+    background: #000000;
+    padding: 10px 16px;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.music-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+}
+
+.music-btn:hover {
+    opacity: 0.7;
+}
+
+.music-btn img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+}
+
+#play-pause-btn img {
+    width: 36px;
+    height: 36px;
+}
+
+#music-name {
+    color: #ffffff;
+    font-size: 13px;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.volume-icon {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+#volume-slider {
+    width: 70px;
+    height: 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #444;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#volume-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+#volume-value {
+    color: #ffffff;
+    font-size: 12px;
+    min-width: 32px;
+    display: inline-block;
+}
         #admin-btn-wrap {position: fixed; bottom: 24px; right: 24px; z-index: 1000;}
         #admin-btn {
             padding: 12px 22px; border: none; border-radius: 12px;
@@ -164,12 +238,24 @@
 </head>
 <body>
 
+<!-- 右上角音乐控制 -->
 <div id="music-control">
-    <button class="music-btn" id="prev-btn">&#9664;</button>
-    <button class="music-btn music-main-btn" id="play-pause-btn">&#9658;</button>
-    <button class="music-btn" id="next-btn">&#9654;</button>
+    <button class="music-btn" id="prev-btn">
+        <img src="image/music/上一首.png" alt="上一首">
+    </button>
+    <button class="music-btn" id="play-pause-btn">
+        <img src="image/music/继续.png" alt="播放" id="play-pause-icon">
+    </button>
+    <button class="music-btn" id="next-btn">
+        <img src="image/music/下一首.png" alt="下一首">
+    </button>
     <span id="music-name">未播放</span>
+    <span class="volume-icon">🔊</span>
+    <input type="range" id="volume-slider" min="0" max="100" value="80">
+    <span id="volume-value">80%</span>
 </div>
+
+<audio id="audio-player">
 
 <div id="home-page">
     <div class="photo-area">
@@ -438,29 +524,75 @@ async function deleteMusicRow(row, path){
     } catch(err) { alert('删除失败：' + err.message); }
 }
 
-// ===== 音乐播放控制 =====
-playPauseBtn.addEventListener('click', ()=>{
-    if(musicList.length===0) return alert('还没有添加任何音乐！');
-    if(currentMusicIndex===-1){ currentMusicIndex=0; audioPlayer.src=musicList[0].url; musicNameDisplay.textContent=musicList[0].name; }
-    if(audioPlayer.paused){ audioPlayer.play(); playPauseBtn.innerHTML='&#10074;&#10074;'; }
-    else { audioPlayer.pause(); playPauseBtn.innerHTML='&#9658;'; }
+// ===== 音乐控制（自定义图片按钮 + 音量）=====
+const playPauseIcon = document.getElementById('play-pause-icon');
+const volumeSlider = document.getElementById('volume-slider');
+const volumeValue = document.getElementById('volume-value');
+
+// 你的图片路径
+const ICONS = {
+    play: 'image/music/继续.png',
+    pause: 'image/music/暂停.png'
+};
+
+// 初始化音量
+audioPlayer.volume = 0.8;
+
+// 音量调节
+volumeSlider.addEventListener('input', function(){
+    const vol = parseInt(this.value);
+    volumeValue.textContent = vol + '%';
+    audioPlayer.volume = vol / 100;
 });
-prevBtn.addEventListener('click', ()=>{
-    if(musicList.length===0) return;
-    currentMusicIndex--; if(currentMusicIndex<0) currentMusicIndex=musicList.length-1;
-    audioPlayer.src=musicList[currentMusicIndex].url; musicNameDisplay.textContent=musicList[currentMusicIndex].name;
-    audioPlayer.play(); playPauseBtn.innerHTML='&#10074;&#10074;';
+
+// 播放/暂停 — 切换图片
+playPauseBtn.addEventListener('click', () => {
+    if (musicList.length === 0) {
+        alert('请先在管理面板添加音乐！');
+        return;
+    }
+    if (currentMusicIndex === -1) {
+        currentMusicIndex = 0;
+        audioPlayer.src = musicList[0].url;
+        musicNameDisplay.textContent = musicList[0].name;
+    }
+    if (audioPlayer.paused) {
+        audioPlayer.play();
+        playPauseIcon.src = ICONS.pause;
+    } else {
+        audioPlayer.pause();
+        playPauseIcon.src = ICONS.play;
+    }
 });
-nextBtn.addEventListener('click', ()=>{
-    if(musicList.length===0) return;
-    currentMusicIndex++; if(currentMusicIndex>=musicList.length) currentMusicIndex=0;
-    audioPlayer.src=musicList[currentMusicIndex].url; musicNameDisplay.textContent=musicList[currentMusicIndex].name;
-    audioPlayer.play(); playPauseBtn.innerHTML='&#10074;&#10074;';
+
+// 上一首
+prevBtn.addEventListener('click', () => {
+    if (musicList.length === 0) return;
+    currentMusicIndex--;
+    if (currentMusicIndex < 0) currentMusicIndex = musicList.length - 1;
+    audioPlayer.src = musicList[currentMusicIndex].url;
+    musicNameDisplay.textContent = musicList[currentMusicIndex].name;
+    audioPlayer.play();
+    playPauseIcon.src = ICONS.pause;
 });
-audioPlayer.addEventListener('ended', ()=> nextBtn.click());
-audioPlayer.addEventListener('pause', ()=> playPauseBtn.innerHTML='&#9658;');
-audioPlayer.addEventListener('play', ()=> playPauseBtn.innerHTML='&#10074;&#10074;');
+
+// 下一首
+nextBtn.addEventListener('click', () => {
+    if (musicList.length === 0) return;
+    currentMusicIndex++;
+    if (currentMusicIndex >= musicList.length) currentMusicIndex = 0;
+    audioPlayer.src = musicList[currentMusicIndex].url;
+    musicNameDisplay.textContent = musicList[currentMusicIndex].name;
+    audioPlayer.play();
+    playPauseIcon.src = ICONS.pause;
+});
+
+// 自动下一首 + 自动切回播放图标
+audioPlayer.addEventListener('ended', () => nextBtn.click());
+audioPlayer.addEventListener('pause', () => playPauseIcon.src = ICONS.play);
+audioPlayer.addEventListener('play', () => playPauseIcon.src = ICONS.pause);
 </script>
 
 </body>
 </html>
+·
