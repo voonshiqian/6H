@@ -366,6 +366,7 @@ const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 // 点击管理员按钮
 adminBtn.addEventListener('click', e => {
     e.stopPropagation();
+    adminLoginBox.classList.toggle('show');
 });
 
 // 点击页面其他地方：关闭密码框
