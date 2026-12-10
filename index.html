@@ -331,39 +331,122 @@
             gap: 10px;
         }
 
-/* ===== 美化文件选择框 ===== */
-.add-form input[type="file"] {
-    padding: 0;
-    font-size: 14px;
-    color: #374151;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    margin-right: 0;
-    margin-bottom: 16px;
-    cursor: pointer;
-    width: 100%;
-}
-.add-form input[type="file"]::file-selector-button {
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #ede9fe, #ddd6fe);
-    color: #4f46e5;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    margin-right: 12px;
-    transition: all 0.2s;
-}
-.add-form input[type="file"]::file-selector-button:hover {
-    background: linear-gradient(135deg, #ddd6fe, #c4b5fd);
-    transform: translateY(-1px);
-}
-.add-form input[type="file"]:hover {
-    background: transparent;
-    border: none;
-}
+        /* ===== 添加表单 ===== */
+        .add-form {
+            background: #fff;
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px rgba(79,70,229,0.08);
+            border: 1px solid #ede9fe;
+        }
+        .add-form h4 {
+            font-size: 17px;
+            color: #4f46e5;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+        .add-form input[type="text"] {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-right: 12px;
+            margin-bottom: 16px;
+            width: 260px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .add-form input[type="text"]:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+
+        /* ===== 隐藏原生输入框 ===== */
+        .hidden-input {
+            display: none;
+        }
+
+        /* ===== 自定义文件选择按钮 ===== */
+        .custom-file-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+            color: #4f46e5;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-right: 12px;
+            border: none;
+        }
+        .custom-file-btn:hover {
+            background: linear-gradient(135deg, #ddd6fe, #c4b5fd);
+            transform: translateY(-1px);
+        }
+
+        /* ===== 文件名显示 ===== */
+        .file-name {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .add-btn {
+            padding: 12px 26px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s;
+            margin-top: 12px;
+        }
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79,70,229,0.35);
+        }
+        .add-btn:active {
+            transform: translateY(0);
+        }
+
+        table {
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        th, td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+        .delete-btn {
+            padding: 6px 14px;
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+        .empty-tip {
+            text-align: center;
+            padding: 40px;
+            color: #9ca3af;
+            font-size: 15px;
+        }
     </style>
 </head>
 <body>
@@ -425,7 +508,10 @@
         <div class="add-form">
             <h4>添加新照片</h4>
             <input type="text" id="photoName" placeholder="照片名称">
-            <input type="file" id="photoFile" accept="image/*">
+            <label for="photoFile" class="custom-file-btn">📁 选择文件</label>
+            <span id="photoFileName" class="file-name">未选择文件</span>
+            <input type="file" id="photoFile" accept="image/*" class="hidden-input">
+            <br>
             <button class="add-btn" id="add-photo-btn">+ 添加照片</button>
         </div>
         <table>
@@ -438,8 +524,7 @@
             <tbody id="photos-body">
                 <tr class="empty-tip"><td colspan="2">暂无照片，快去添加第一张吧~ 📷</td></tr>
             </tbody>
-        </table>
-    </div>
+           </div>
 
     <!-- 视频库 -->
     <div id="sec-videos" class="admin-section">
@@ -447,7 +532,10 @@
         <div class="add-form">
             <h4>添加新视频</h4>
             <input type="text" id="videoName" placeholder="视频名称">
-            <input type="file" id="videoFile" accept="video/*">
+            <label for="videoFile" class="custom-file-btn">📁 选择文件</label>
+            <span id="videoFileName" class="file-name">未选择文件</span>
+            <input type="file" id="videoFile" accept="video/*" class="hidden-input">
+            <br>
             <button class="add-btn" id="add-video-btn">+ 添加视频</button>
         </div>
         <table>
@@ -485,7 +573,10 @@
         <div class="add-form">
             <h4>添加新音乐</h4>
             <input type="text" id="musicName" placeholder="歌曲名称">
-            <input type="file" id="musicFile" accept="audio/*">
+            <label for="musicFile" class="custom-file-btn">📁 选择文件</label>
+            <span id="musicFileName" class="file-name">未选择文件</span>
+            <input type="file" id="musicFile" accept="audio/*" class="hidden-input">
+            <br>
             <button class="add-btn" id="add-music-btn">+ 添加音乐</button>
         </div>
         <table>
@@ -603,6 +694,20 @@ document.querySelectorAll('.sidebar-item').forEach(item => {
     });
 });
 
+// ========== 更新文件名显示 ==========
+document.getElementById('photoFile').addEventListener('change', e => {
+    const name = e.target.files[0] ? e.target.files[0].name : '未选择文件';
+    document.getElementById('photoFileName').textContent = name;
+});
+document.getElementById('videoFile').addEventListener('change', e => {
+    const name = e.target.files[0] ? e.target.files[0].name : '未选择文件';
+    document.getElementById('videoFileName').textContent = name;
+});
+document.getElementById('musicFile').addEventListener('change', e => {
+    const name = e.target.files[0] ? e.target.files[0].name : '未选择文件';
+    document.getElementById('musicFileName').textContent = name;
+});
+
 // ========== 照片库功能 ==========
 document.getElementById('add-photo-btn').addEventListener('click', () => {
     const name = document.getElementById('photoName').value.trim();
@@ -613,6 +718,7 @@ document.getElementById('add-photo-btn').addEventListener('click', () => {
     renderPhotos();
     document.getElementById('photoName').value = '';
     document.getElementById('photoFile').value = '';
+    document.getElementById('photoFileName').textContent = '未选择文件';
 });
 
 function renderPhotos() {
@@ -648,6 +754,7 @@ document.getElementById('add-video-btn').addEventListener('click', () => {
     renderVideos();
     document.getElementById('videoName').value = '';
     document.getElementById('videoFile').value = '';
+    document.getElementById('videoFileName').textContent = '未选择文件';
 });
 
 function renderVideos() {
@@ -683,6 +790,7 @@ document.getElementById('add-music-btn').addEventListener('click', () => {
     renderMusic();
     document.getElementById('musicName').value = '';
     document.getElementById('musicFile').value = '';
+    document.getElementById('musicFileName').textContent = '未选择文件';
 });
 
 function renderMusic() {
