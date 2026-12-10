@@ -353,6 +353,7 @@ document.getElementById('go-back').addEventListener('click', () => switchPage('p
 
 // 管理员密码
 const ADMIN_PASSWORD = 'VSQian6H';
+let isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
 
 // 元素
 const adminBtn = document.getElementById('admin-btn');
@@ -363,10 +364,17 @@ const adminOverlay = document.getElementById('adminOverlay');
 const adminSidebar = document.getElementById('adminSidebar');
 const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 
-// 点击管理员按钮：显示密码框
+// 点击管理员按钮
 adminBtn.addEventListener('click', e => {
     e.stopPropagation();
-    adminLoginBox.classList.toggle('show');
+    if (isLoggedIn) {
+        // 已登录：直接打开菜单
+        adminOverlay.classList.add('show');
+        adminSidebar.classList.add('show');
+    } else {
+        // 未登录：显示密码框
+        adminLoginBox.classList.toggle('show');
+    }
 });
 
 // 点击页面其他地方：关闭密码框
@@ -379,6 +387,8 @@ document.addEventListener('click', e => {
 // 确认密码
 adminLoginConfirm.addEventListener('click', () => {
     if (adminPasswordInput.value === ADMIN_PASSWORD) {
+        isLoggedIn = true;
+        localStorage.setItem('isLoggedIn', 'true'); // 记住登录状态
         adminLoginBox.classList.remove('show');
         adminPasswordInput.value = '';
         adminOverlay.classList.add('show');
