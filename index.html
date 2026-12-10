@@ -201,114 +201,105 @@
         }
 
         /* ===== 遮罩层 ===== */
-#adminOverlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.18); /* 淡淡的黑，能看到下面的首页 */
-    z-index: 999990;
-    display: none;
-    pointer-events: none;
-    transition: background 0.3s ease;
-}
-#adminOverlay.show {
-    display: block;
-}
-/* 选内容后：内容区背景变白，遮罩消失 */
-#adminOverlay.content-open {
-    background: transparent;
-}
+        #adminOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.18);
+            z-index: 999990;
+            display: none;
+            pointer-events: none;
+            transition: background 0.3s ease;
+        }
+        #adminOverlay.show {
+            display: block;
+        }
+        #adminOverlay.content-open {
+            background: transparent;
+        }
 
-/* ===== 侧边管理菜单 - 关闭按钮确保可点击 ===== */
-.close-sidebar {
-    position: absolute;
-    top: 14px;
-    right: 16px;
-    background: rgba(255,255,255,0.25);
-    border: none;
-    font-size: 22px;
-    color: #fff;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-}
-.close-sidebar:hover {
-    background: rgba(255,255,255,0.4);
-    transform: scale(1.1);
-}
+        /* ===== 侧边管理菜单 ===== */
+        #adminSidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100vh;
+            background: #fff;
+            box-shadow: 4px 0 24px rgba(0,0,0,0.1);
+            z-index: 1000000;
+            transition: left 0.35s cubic-bezier(0.4,0,0.2,1);
+            overflow-y: auto;
+        }
+        #adminSidebar.show {
+            left: 0;
+        }
 
-/* ===== 美化：添加表单 ===== */
-.add-form {
-    background: #fff;
-    padding: 28px;
-    border-radius: 16px;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 16px rgba(79,70,229,0.08);
-    border: 1px solid #ede9fe;
-}
-.add-form h4 {
-    font-size: 17px;
-    color: #4f46e5;
-    margin-bottom: 18px;
-    font-weight: 600;
-}
-.add-form input[type="text"] {
-    padding: 12px 16px;
-    border: 2px solid #e5e7eb;
-    border-radius: 10px;
-    font-size: 15px;
-    margin-right: 12px;
-    margin-bottom: 12px;
-    width: 260px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-.add-form input[type="text"]:focus {
-    outline: none;
-    border-color: #4f46e5;
-    box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
-}
-.add-form input[type="file"] {
-    padding: 8px 12px;
-    font-size: 14px;
-    color: #374151;
-    background: #f9fafb;
-    border: 2px solid #e5e7eb;
-    border-radius: 10px;
-    margin-right: 12px;
-    margin-bottom: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-.add-form input[type="file"]:hover {
-    border-color: #4f46e5;
-    background: #f5f3ff;
-}
-.add-btn {
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: 600;
-    transition: all 0.2s;
-}
-.add-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(79,70,229,0.35);
-}
-.add-btn:active {
-    transform: translateY(0);
-}
+        .sidebar-header {
+            padding: 28px 24px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            position: relative;
+        }
+        .sidebar-header h2 {
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+        .sidebar-header p {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+        .close-sidebar {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: rgba(255,255,255,0.25);
+            border: none;
+            font-size: 22px;
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .close-sidebar:hover {
+            background: rgba(255,255,255,0.4);
+            transform: scale(1.1);
+        }
+
+        .sidebar-menu {
+            padding: 20px 16px;
+        }
+        .sidebar-item {
+            padding: 16px 20px;
+            margin-bottom: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .sidebar-item:hover {
+            background: #f3f4f6;
+            color: #4f46e5;
+        }
+        .sidebar-item.active {
+            background: #ede9fe;
+            color: #7c3aed;
+            font-weight: 600;
+        }
+
         /* ===== 管理内容区 ===== */
         .admin-content {
             position: fixed;
@@ -325,9 +316,6 @@
         .admin-content.show {
             display: block;
         }
-        .admin-content.hidden-section {
-            display: none;
-        }
         .admin-section {
             display: none;
         }
@@ -342,40 +330,72 @@
             align-items: center;
             gap: 10px;
         }
+
+        /* ===== 添加表单 - 美化版 ===== */
         .add-form {
             background: #fff;
-            padding: 24px;
-            border-radius: 12px;
+            padding: 28px;
+            border-radius: 16px;
             margin-bottom: 30px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 4px 16px rgba(79,70,229,0.08);
+            border: 1px solid #ede9fe;
         }
         .add-form h4 {
-            font-size: 16px;
+            font-size: 17px;
             color: #4f46e5;
-            margin-bottom: 15px;
+            margin-bottom: 18px;
+            font-weight: 600;
         }
-        .add-form input {
-            padding: 10px 14px;
+        .add-form input[type="text"] {
+            padding: 12px 16px;
             border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 14px;
-            margin-right: 10px;
-            margin-bottom: 10px;
+            border-radius: 10px;
+            font-size: 15px;
+            margin-right: 12px;
+            margin-bottom: 12px;
+            width: 260px;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .add-form input:focus {
+        .add-form input[type="text"]:focus {
             outline: none;
             border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        }
+        .add-form input[type="file"] {
+            padding: 10px 14px;
+            font-size: 14px;
+            color: #374151;
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            margin-right: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .add-form input[type="file"]:hover {
+            border-color: #4f46e5;
+            background: #f5f3ff;
         }
         .add-btn {
-            padding: 10px 20px;
+            padding: 12px 26px;
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s;
         }
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79,70,229,0.35);
+        }
+        .add-btn:active {
+            transform: translateY(0);
+        }
+
         table {
             width: 100%;
             background: #fff;
@@ -536,7 +556,7 @@
             <button class="add-btn" id="add-music-btn">+ 添加音乐</button>
         </div>
         <table>
-                        <thead>
+            <thead>
                 <tr>
                     <th>歌曲名称</th>
                     <th style="width: 100px;">操作</th>
@@ -549,6 +569,7 @@
     </div>
 </div>
 <!-- ========== 管理内容区 结束 ========== -->
+
 <script>
 let isUnlocked = false;
 
@@ -574,7 +595,7 @@ const adminSidebar = document.getElementById('adminSidebar');
 const adminContent = document.getElementById('admin-content');
 const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 
-// 数据存储（临时，刷新会清空）
+// 数据存储
 let photos = [];
 let videos = [];
 let messages = [];
@@ -590,27 +611,27 @@ adminBtn.addEventListener('click', e => {
     }
 });
 
+// 打开管理菜单
 function openAdminSidebar() {
-    adminOverlay.classList.add('show');          // 显示淡黑遮罩 → 能看到首页
-    adminOverlay.classList.remove('content-open'); // 确保是淡黑状态
+    adminOverlay.classList.add('show');
+    adminOverlay.classList.remove('content-open');
     adminSidebar.classList.add('show');
-    adminContent.classList.remove('show');       // 右边先空白，不显示内容区
+    adminContent.classList.remove('show');
 }
 
+// 选择类别
 function showSection(name) {
-    // 先重置所有状态
     document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
     document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
     
-    // 选内容后：淡黑消失，显示白色内容区
     adminOverlay.classList.add('content-open');
     adminContent.classList.add('show');
     
-    // 高亮并显示当前板块
     document.querySelector(`.sidebar-item[data-section="${name}"]`).classList.add('active');
     document.getElementById(`sec-${name}`).classList.add('active');
 }
 
+// 关闭管理菜单
 function closeSidebar() {
     adminOverlay.classList.remove('show', 'content-open');
     adminSidebar.classList.remove('show');
@@ -618,18 +639,18 @@ function closeSidebar() {
     document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
     document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
 }
-// 确保关闭按钮事件只绑定一次
-closeSidebarBtn.onclick = closeSidebar;
-adminOverlay.onclick = null; // 遮罩层不要绑定关闭事件
 
-// 点击页面其他地方：关闭密码框
+// 绑定关闭按钮
+closeSidebarBtn.addEventListener('click', closeSidebar);
+
+// 点击页面其他地方关闭密码框
 document.addEventListener('click', e => {
     if (!adminBtn.contains(e.target) && !adminLoginBox.contains(e.target)) {
         adminLoginBox.classList.remove('show');
     }
 });
 
-// 确认密码
+// 确认密码登录
 adminLoginConfirm.addEventListener('click', () => {
     if (adminPasswordInput.value === ADMIN_PASSWORD) {
         isUnlocked = true;
@@ -641,32 +662,13 @@ adminLoginConfirm.addEventListener('click', () => {
     }
 });
 
-// 关闭侧边菜单
-function closeSidebar() {
-    adminOverlay.classList.remove('show', 'light-bg');
-    adminSidebar.classList.remove('show');
-    adminContent.classList.remove('show');
-    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
-}
-// 切换管理板块
+// 侧边栏项目点击
 document.querySelectorAll('.sidebar-item').forEach(item => {
     item.addEventListener('click', () => {
-        const section = item.dataset.section;
+        const section = item.getAttribute('data-section');
         showSection(section);
     });
 });
-
-function showSection(name) {
-    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
-    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-    
-    // 选内容后：遮罩变成白色
-    adminOverlay.classList.add('light-bg');
-    
-    document.querySelector(`.sidebar-item[data-section="${name}"]`).classList.add('active');
-    document.getElementById(`sec-${name}`).classList.add('active');
-}
 
 // ========== 照片库功能 ==========
 document.getElementById('add-photo-btn').addEventListener('click', () => {
@@ -695,7 +697,6 @@ function renderPhotos() {
         `;
         tbody.appendChild(tr);
     });
-    // 绑定删除事件
     tbody.querySelectorAll('.delete-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             photos.splice(parseInt(btn.dataset.idx), 1);
@@ -774,3 +775,5 @@ function renderMusic() {
     });
 }
 </script>
+</body>
+</html>
