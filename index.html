@@ -342,6 +342,7 @@
 </div>
 
 <script>
+let isUnlocked = false;
 // 页面切换
 function switchPage(pageId) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -366,7 +367,14 @@ const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 // 点击管理员按钮
 adminBtn.addEventListener('click', e => {
     e.stopPropagation();
-    adminLoginBox.classList.toggle('show');
+    if (isUnlocked) {
+        // 已经解锁：直接开菜单
+        adminOverlay.classList.add('show');
+        adminSidebar.classList.add('show');
+    } else {
+        // 没解锁：显示密码框
+        adminLoginBox.classList.toggle('show');
+    }
 });
 
 // 点击页面其他地方：关闭密码框
