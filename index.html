@@ -18,7 +18,7 @@
             overflow-x: hidden;
         }
 
-        /* ===== 悬浮音乐控制条 ===== */
+        /* ===== 悬浮音乐控制条样式 ===== */
         #floating-music-bar {
             position: fixed;
             top: 15px;
@@ -32,11 +32,6 @@
             gap: 12px;
             box-shadow: 0 4px 20px rgba(79,70,229,0.15);
             border: 1px solid #ede9fe;
-            transition: all 0.3s ease;
-        }
-        #floating-music-bar:hover {
-            box-shadow: 0 6px 24px rgba(79,70,229,0.2);
-            transform: translateY(-2px);
         }
         .music-btn {
             width: 36px;
@@ -45,23 +40,13 @@
             border: none;
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
-            font-size: 16px;
+            font-size: 14px;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-        }
-        .music-btn:hover {
-            transform: scale(1.1);
-        }
-        .music-btn:active {
-            transform: scale(0.95);
         }
         #song-name {
             font-size: 14px;
             color: #374151;
-            max-width: 160px;
+            max-width: 140px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -71,29 +56,9 @@
             align-items: center;
             gap: 6px;
         }
-        .volume-icon {
-            font-size: 16px;
-        }
         #volume-slider {
-            width: 80px;
-            cursor: pointer;
+            width: 70px;
         }
-
-        /* ===== 页面容器 ===== */
-        .page {
-            min-height: 100vh;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-        .page.active {
-            display: flex;
-            opacity: 1;
-        }
-
         /* ===== 开场动画 ===== */
         .content-box {
             display: flex;
@@ -512,7 +477,7 @@
 </head>
 <body>
 
-<!-- ========== 悬浮音乐控制条 ========== -->
+<!-- ========== 悬浮音乐控制条 - 右上角 ========== -->
 <div id="floating-music-bar">
     <button class="music-btn" id="prev-btn">⏮</button>
     <button class="music-btn" id="play-btn">▶</button>
@@ -551,7 +516,7 @@
     <button id="admin-btn">🔒 管理员</button>
     <div id="admin-login-box">
         <p>请输入管理员密码</p>
-        <input type="password" id="admin-password" placeholder="输入密码...">
+                <input type="password" id="admin-password" placeholder="输入密码...">
         <button id="admin-login-confirm">进入管理</button>
     </div>
 </div>
@@ -669,11 +634,68 @@
 </div>
 
 <script>
-// ========== 音乐播放器全局变量 ==========
+// ========== 音乐播放器 ==========
 const audioPlayer = document.getElementById('audio-player');
+const playBtn = document.getElementById('play-btn');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const songNameEl = document.getElementById('song-name');
+const volumeSlider = document.getElementById('volume-slider');
+
 let musicList = [];
 let currentMusicIndex = -1;
 let isPlaying = false;
+
+audioPlayer.volume = 0.7;
+volumeSlider.value = 70;
+
+volumeSlider.addEventListener('input', () => {
+    audioPlayer.volume = volumeSlider.value / 100;
+});
+
+function loadMusic(index) {
+    if (index < 0 || index >= musicList.length) return;
+    currentMusicIndex = index;
+    audioPlayer.src = musicList[index].url;
+    songNameEl.textContent = musicList[index].name;
+    isPlaying = false;
+    playBtn.textContent = '▶';
+}
+
+playBtn.addEventListener('click', () => {
+    if (musicList.length === 0) { alert('请先在管理面板添加音乐！'); return; }
+    if (currentMusicIndex === -1) loadMusic(0);
+    
+    if (isPlaying) {
+        audioPlayer.pause();
+        playBtn.textContent = '▶';
+        isPlaying = false;
+    } else {
+        audioPlayer.play();
+        playBtn.textContent = '⏸';
+        isPlaying = true;
+    }
+});
+
+prevBtn.addEventListener('click', () => {
+    if (musicList.length === 0) return;
+    let newIndex = currentMusicIndex - 1;
+    if (newIndex < 0) newIndex = musicList.length - 1;
+    loadMusic(newIndex);
+    if (isPlaying) { audioPlayer.play(); playBtn.textContent = '⏸'; isPlaying = true; }
+});
+
+nextBtn.addEventListener('click', () => {
+    if (musicList.length === 0) return;
+    let newIndex = currentMusicIndex + 1;
+    if (newIndex >= musicList.length) newIndex = 0;
+    loadMusic(newIndex);
+    if (isPlaying) { audioPlayer.play(); playBtn.textContent = '⏸'; isPlaying = true; }
+});
+
+audioPlayer.addEventListener('ended', () => {
+    nextBtn.click();
+});
 
 // ========== 页面切换 ==========
 function switchPage(pageId) {
@@ -739,6 +761,7 @@ function closeAdminPanel() {
     document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
 }
 closeSidebarBtn.addEventListener('click', closeAdminPanel);
+adminOverlay.addEventListener('click', closeAdminPanel);
 
 function showSection(name) {
     document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
@@ -847,15 +870,17 @@ document.getElementById('add-music-btn').addEventListener('click', () => {
     
     const url = URL.createObjectURL(file);
     musicList.push({ id: Date.now(), name, url, file });
-    renderMusic();
-    document.getElementById('musicName').value = '';
-    document.getElementById('musicFile').value = '';
-    document.getElementById('musicFileName').textContent = '未选择文件';
     
     if (musicList.length === 1) {
         loadMusic(0);
     }
+    
+    renderMusic();
+    document.getElementById('musicName').value = '';
+    document.getElementById('musicFile').value = '';
+    document.getElementById('musicFileName').textContent = '未选择文件';
 });
+
 function renderMusic() {
     const tbody = document.getElementById('music-body');
     tbody.innerHTML = '';
@@ -879,8 +904,8 @@ function renderMusic() {
                 audioPlayer.pause();
                 currentMusicIndex = -1;
                 isPlaying = false;
-                document.getElementById('song-name').textContent = '未播放音乐';
-                document.getElementById('play-btn').textContent = '▶';
+                songNameEl.textContent = '未播放音乐';
+                playBtn.textContent = '▶';
             } else if (currentMusicIndex > idx) {
                 currentMusicIndex--;
             }
@@ -888,64 +913,7 @@ function renderMusic() {
         });
     });
 }
-
-// ========== 音乐播放器控制 ==========
-const playBtn = document.getElementById('play-btn');
-const prevBtn = document.getElementById('prev-btn');
-const nextBtn = document.getElementById('next-btn');
-const songNameEl = document.getElementById('song-name');
-const volumeSlider = document.getElementById('volume-slider');
-
-audioPlayer.volume = 0.7;
-volumeSlider.value = 70;
-
-volumeSlider.addEventListener('input', () => {
-    audioPlayer.volume = volumeSlider.value / 100;
-});
-
-function loadMusic(index) {
-    if (index < 0 || index >= musicList.length) return;
-    currentMusicIndex = index;
-    audioPlayer.src = musicList[index].url;
-    songNameEl.textContent = musicList[index].name;
-    isPlaying = false;
-    playBtn.textContent = '▶';
-}
-
-playBtn.addEventListener('click', () => {
-    if (musicList.length === 0) { alert('请先在管理面板添加音乐！'); return; }
-    if (currentMusicIndex === -1) loadMusic(0);
-    
-    if (isPlaying) {
-        audioPlayer.pause();
-        playBtn.textContent = '▶';
-        isPlaying = false;
-    } else {
-        audioPlayer.play();
-        playBtn.textContent = '⏸';
-        isPlaying = true;
-    }
-});
-
-prevBtn.addEventListener('click', () => {
-    if (musicList.length === 0) return;
-    let newIndex = currentMusicIndex - 1;
-    if (newIndex < 0) newIndex = musicList.length - 1;
-    loadMusic(newIndex);
-    if (isPlaying) { audioPlayer.play(); playBtn.textContent = '⏸'; }
-});
-
-nextBtn.addEventListener('click', () => {
-    if (musicList.length === 0) return;
-    let newIndex = currentMusicIndex + 1;
-    if (newIndex >= musicList.length) newIndex = 0;
-    loadMusic(newIndex);
-    if (isPlaying) { audioPlayer.play(); playBtn.textContent = '⏸'; }
-});
-
-audioPlayer.addEventListener('ended', () => {
-    nextBtn.click();
-});
 </script>
+
 </body>
 </html>
