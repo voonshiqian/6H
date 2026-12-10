@@ -207,16 +207,19 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0,0,0,0.4);
-    z-index: 999999;
+    background: rgba(0,0,0,0.2); /* 淡淡的黑 */
+    z-index: 999990;
     display: none;
-    pointer-events: none;  /* ← 加上这行：允许点击穿透 */
+    pointer-events: none;
+    transition: background 0.3s ease;
 }
 #adminOverlay.show {
     display: block;
-    pointer-events: none;  /* ← 加上这行 */
 }
-
+/* 选内容后：背景变白 */
+#adminOverlay.light-bg {
+    background: #f9fafb;
+}
         /* ===== 侧边管理菜单 ===== */
         #adminSidebar {
             position: fixed;
@@ -573,7 +576,8 @@ adminBtn.addEventListener('click', e => {
 });
 
 function openAdminSidebar() {
-    adminOverlay.classList.add('show');
+    adminOverlay.classList.add('show'); // 显示淡黑
+    adminOverlay.classList.remove('light-bg'); // 确保是淡黑状态
     adminSidebar.classList.add('show');
     adminContent.classList.add('show');
 }
@@ -599,16 +603,12 @@ adminLoginConfirm.addEventListener('click', () => {
 
 // 关闭侧边菜单
 function closeSidebar() {
-    adminOverlay.classList.remove('show');
+    adminOverlay.classList.remove('show', 'light-bg');
     adminSidebar.classList.remove('show');
     adminContent.classList.remove('show');
-    // 隐藏所有内容区
     document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-    // 取消所有菜单高亮
     document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
 }
-closeSidebarBtn.addEventListener('click', closeSidebar);
-
 // 切换管理板块
 document.querySelectorAll('.sidebar-item').forEach(item => {
     item.addEventListener('click', () => {
@@ -618,11 +618,12 @@ document.querySelectorAll('.sidebar-item').forEach(item => {
 });
 
 function showSection(name) {
-    // 取消所有高亮、隐藏所有板块
     document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
     document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
     
-    // 高亮当前、显示当前板块
+    // 选内容后：遮罩变成白色
+    adminOverlay.classList.add('light-bg');
+    
     document.querySelector(`.sidebar-item[data-section="${name}"]`).classList.add('active');
     document.getElementById(`sec-${name}`).classList.add('active');
 }
