@@ -201,19 +201,21 @@
         }
 
         /* ===== 遮罩层 ===== */
-        #adminOverlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.4);
-            z-index: 999999;
-            display: none;
-        }
-        #adminOverlay.show {
-            display: block;
-        }
+       #adminOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 999999;
+    display: none;
+    pointer-events: none;  /* ← 加上这行：允许点击穿透 */
+}
+#adminOverlay.show {
+    display: block;
+    pointer-events: none;  /* ← 加上这行 */
+}
 
         /* ===== 侧边管理菜单 ===== */
         #adminSidebar {
@@ -249,7 +251,7 @@
         .close-sidebar {
             position: absolute;
             top: 20px;
-            left: 20px;
+            right: 20px;
             background: rgba(255,255,255,0.2);
             border: none;
             font-size: 24px;
@@ -574,7 +576,6 @@ function openAdminSidebar() {
     adminOverlay.classList.add('show');
     adminSidebar.classList.add('show');
     adminContent.classList.add('show');
-    showSection('photos'); // 默认打开照片库
 }
 
 // 点击页面其他地方：关闭密码框
@@ -607,7 +608,6 @@ function closeSidebar() {
     document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
 }
 closeSidebarBtn.addEventListener('click', closeSidebar);
-adminOverlay.addEventListener('click', closeSidebar);
 
 // 切换管理板块
 document.querySelectorAll('.sidebar-item').forEach(item => {
