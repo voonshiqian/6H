@@ -18,47 +18,21 @@
             overflow-x: hidden;
         }
 
-        /* ===== 悬浮音乐控制条样式 ===== */
-        #floating-music-bar {
-            position: fixed;
-            top: 15px;
-            right: 20px;
-            z-index: 999999;
-            background: #fff;
-            padding: 10px 18px;
-            border-radius: 50px;
-            display: flex;
+        /* ===== 页面基础样式 ===== */
+        .page {
+            min-height: 100vh;
+            display: none;
+            justify-content: center;
             align-items: center;
-            gap: 12px;
-            box-shadow: 0 4px 20px rgba(79,70,229,0.15);
-            border: 1px solid #ede9fe;
+            padding: 40px 20px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
         }
-        .music-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: none;
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            color: #fff;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        #song-name {
-            font-size: 14px;
-            color: #374151;
-            max-width: 140px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .volume-wrap {
+        .page.active {
             display: flex;
-            align-items: center;
-            gap: 6px;
+            opacity: 1;
         }
-        #volume-slider {
-            width: 70px;
-        }
+
         /* ===== 开场动画 ===== */
         .content-box {
             display: flex;
@@ -75,10 +49,11 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== 照片：从左滑入 ===== */
+        /* ===== 照片区域 ===== */
         .photo-wrapper {
-            width: 280px;
-            height: 370px;
+            width: 33.33%;
+            min-width: 280px;
+            max-width: 400px;
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 6px 20px rgba(0,0,0,0.15);
@@ -87,48 +62,62 @@
             animation: photoSlideIn 1.2s ease-out 0.3s forwards;
         }
         @keyframes photoSlideIn {
-            from { opacity: 0; transform: translateX(-60px); }
             to { opacity: 1; transform: translateX(0); }
         }
         .photo-wrapper img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
+            display: block;
         }
 
-        /* ===== 主按钮：从右滑入 ===== */
-        .main-btn-wrapper {
+        /* ===== 主按钮 ===== */
+        .main-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
             opacity: 0;
             transform: translateX(60px);
             animation: btnSlideIn 1.2s ease-out 0.6s forwards;
         }
         @keyframes btnSlideIn {
-            from { opacity: 0; transform: translateX(60px); }
             to { opacity: 1; transform: translateX(0); }
         }
-
         .main-btn, .back-btn {
-            padding: 22px 50px;
-            font-size: 22px;
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 600;
             border: none;
-            border-radius: 14px;
+            border-radius: 12px;
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
             cursor: pointer;
-            font-weight: 600;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
         }
         .main-btn:hover, .back-btn:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(79,70,229,0.35);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
         }
         .back-btn {
             background: linear-gradient(135deg, #6b7280, #4b5563);
-            padding: 16px 36px;
-            font-size: 18px;
+            box-shadow: 0 4px 15px rgba(107, 114, 128, 0.3);
+        }
+        .back-btn:hover {
+            box-shadow: 0 6px 20px rgba(107, 114, 128, 0.4);
         }
 
-        /* ===== 第二页占位 ===== */
+        /* ===== 电脑/手机版布局 ===== */
+        @media (min-width: 900px) {
+            .content-box {
+                flex-direction: row;
+                gap: 60px;
+            }
+            .photo-wrapper {
+                width: 33.33%;
+            }
+        }
+
+        /* ===== 第二页内容 ===== */
         .second-page-content {
             text-align: center;
             padding: 40px;
@@ -144,54 +133,89 @@
             margin-bottom: 30px;
         }
 
-        /* ===== 电脑版：左右布局 ===== */
-        @media (min-width: 900px) {
-            .content-box {
-                flex-direction: row;
-                gap: 80px;
-            }
-            .photo-wrapper {
-                width: 340px;
-                height: 450px;
-            }
+        /* ===== 悬浮音乐控制条 ===== */
+        #floating-music-bar {
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            z-index: 999999;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+        }
+        .music-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+        #song-name {
+            font-size: 14px;
+            color: #374151;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .volume-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #volume-slider {
+            width: 80px;
+            cursor: pointer;
         }
 
-        /* ===== 右下角管理员按钮 ===== */
-        #admin-btn-wrap {
+        /* ===== 右下角管理员入口 ===== */
+        #admin-entry-wrap {
             position: fixed;
             bottom: 24px;
             right: 24px;
             z-index: 99999;
         }
-        #admin-btn {
-            padding: 12px 22px;
-            border: 3px solid #374151;
-            border-radius: 12px;
+        #admin-open-btn {
+            padding: 10px 20px;
+            border: 2px solid #374151;
+            border-radius: 8px;
             background: #fff;
             color: #374151;
-            cursor: pointer;
             font-size: 15px;
             font-weight: 600;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
             transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-        #admin-btn:hover {
+        #admin-open-btn:hover {
             background: #374151;
             color: #fff;
-            transform: scale(1.05);
         }
-
-        /* ===== 管理员密码框 ===== */
         #admin-login-box {
-            display: none;
             position: absolute;
-            bottom: 56px;
+            bottom: 50px;
             right: 0;
+            width: 260px;
             background: #fff;
             padding: 20px;
-            border-radius: 14px;
-            box-shadow: 0 8px 28px rgba(0,0,0,0.15);
-            width: 260px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: none;
         }
         #admin-login-box.show {
             display: block;
@@ -200,253 +224,182 @@
             font-size: 14px;
             color: #374151;
             margin-bottom: 10px;
-            font-weight: 500;
         }
-        #admin-login-box input {
+        #admin-key-input {
             width: 100%;
-            padding: 11px 14px;
-            margin-bottom: 14px;
+            padding: 10px 12px;
             border: 2px solid #e5e7eb;
-            border-radius: 10px;
+            border-radius: 8px;
             font-size: 14px;
-        }
-        #admin-login-box input:focus {
+            margin-bottom: 12px;
             outline: none;
+            transition: border-color 0.2s;
+        }
+        #admin-key-input:focus {
             border-color: #4f46e5;
         }
-        #admin-login-box button {
+        #admin-enter-btn {
             width: 100%;
             padding: 10px;
             border: none;
-            border-radius: 10px;
+            border-radius: 8px;
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
-            cursor: pointer;
             font-size: 14px;
             font-weight: 500;
+            cursor: pointer;
         }
 
         /* ===== 遮罩层 ===== */
-        #adminOverlay {
+        #admin-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.18);
-            z-index: 999990;
+            background: rgba(0,0,0,0.4);
+            z-index: 99998;
             display: none;
-            pointer-events: none;
-            transition: background 0.3s ease;
         }
-        #adminOverlay.show {
+        #admin-overlay.show {
             display: block;
-        }
-        #adminOverlay.content-open {
-            background: transparent;
         }
 
         /* ===== 侧边管理菜单 ===== */
-        #adminSidebar {
+        #admin-sidebar {
             position: fixed;
             top: 0;
-            left: -320px;
+            right: -320px;
             width: 300px;
             height: 100vh;
             background: #fff;
-            box-shadow: 4px 0 24px rgba(0,0,0,0.1);
-            z-index: 1000000;
-            transition: left 0.35s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+            z-index: 100000;
+            transition: right 0.35s ease;
             overflow-y: auto;
         }
-        #adminSidebar.show {
-            left: 0;
+        #admin-sidebar.show {
+            right: 0;
         }
-
         .sidebar-header {
-            padding: 28px 24px;
+            padding: 24px;
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
             position: relative;
         }
+        #close-sidebar-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         .sidebar-header h2 {
-            font-size: 22px;
+            font-size: 20px;
             margin-bottom: 4px;
         }
         .sidebar-header p {
             font-size: 13px;
             opacity: 0.85;
         }
-        .close-sidebar {
-            position: absolute;
-            top: 14px;
-            right: 16px;
-            background: rgba(255,255,255,0.25);
-            border: none;
-            font-size: 22px;
-            color: #fff;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            cursor: pointer;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
+        .sidebar-nav {
+            padding: 16px;
         }
-        .close-sidebar:hover {
-            background: rgba(255,255,255,0.4);
-            transform: scale(1.1);
-        }
-
-        .sidebar-menu {
-            padding: 20px 16px;
-        }
-        .sidebar-item {
-            padding: 16px 20px;
+        .sidebar-tab {
+            padding: 14px 18px;
             margin-bottom: 8px;
-            border-radius: 12px;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 15px;
             color: #374151;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             transition: all 0.2s;
             font-weight: 500;
         }
-        .sidebar-item:hover {
+        .sidebar-tab:hover {
             background: #f3f4f6;
-            color: #4f46e5;
         }
-        .sidebar-item.active {
+        .sidebar-tab.active {
             background: #ede9fe;
-            color: #7c3aed;
+            color: #4f46e5;
             font-weight: 600;
         }
 
         /* ===== 管理内容区 ===== */
-        .admin-content {
-            position: fixed;
-            top: 0;
-            left: 300px;
-            right: 0;
-            bottom: 0;
-            background: #f9fafb;
-            z-index: 999990;
-            padding: 30px 40px;
-            overflow-y: auto;
+        .admin-content-wrap {
+            padding: 24px;
             display: none;
         }
-        .admin-content.show {
-            display: block;
-        }
-        .admin-section {
-            display: none;
-        }
-        .admin-section.active {
+        .admin-content-wrap.active {
             display: block;
         }
         .section-title {
-            font-size: 24px;
-            color: #374151;
-            margin-bottom: 25px;
+            font-size: 20px;
+            color: #4f46e5;
+            margin-bottom: 20px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
-
-        /* ===== 添加表单 ===== */
-        .add-form {
-            background: #fff;
-            padding: 28px;
-            border-radius: 16px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 16px rgba(79,70,229,0.08);
-            border: 1px solid #ede9fe;
+        .form-group {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
         }
-        .add-form h4 {
-            font-size: 17px;
-            color: #4f46e5;
-            margin-bottom: 18px;
-            font-weight: 600;
-        }
-        .add-form input[type="text"] {
-            padding: 12px 16px;
-            border: 2px solid #e5e7eb;
-            border-radius: 10px;
+        .form-group h4 {
             font-size: 15px;
-            margin-right: 12px;
-            margin-bottom: 16px;
-            width: 260px;
-            transition: border-color 0.2s, box-shadow 0.2s;
+            color: #374151;
+            margin-bottom: 14px;
         }
-        .add-form input[type="text"]:focus {
-            outline: none;
-            border-color: #4f46e5;
-            box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
-        }
-
-        /* ===== 隐藏原生输入框 ===== */
-        .hidden-input {
-            display: none;
-        }
-
-        /* ===== 自定义文件选择按钮 ===== */
-        .custom-file-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            background: linear-gradient(135deg, #ede9fe, #ddd6fe);
-            color: #4f46e5;
+        input[type="text"], input[type="file"] {
+            padding: 10px 14px;
+            border: 2px solid #e5e7eb;
             border-radius: 8px;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 12px;
+            width: calc(100% - 130px);
+            max-width: 300px;
+        }
+        input[type="file"] {
+            width: auto;
+        }
+        .add-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
-            margin-right: 12px;
-            border: none;
-        }
-        .custom-file-btn:hover {
-            background: linear-gradient(135deg, #ddd6fe, #c4b5fd);
-            transform: translateY(-1px);
-        }
-
-        /* ===== 文件名显示 ===== */
-        .file-name {
-            font-size: 14px;
-            color: #6b7280;
-        }
-
-        .add-btn {
-            padding: 12px 26px;
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            color: #fff;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: 600;
-            transition: all 0.2s;
-            margin-top: 12px;
+            transition: transform 0.2s;
         }
         .add-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(79,70,229,0.35);
         }
-        .add-btn:active {
-            transform: translateY(0);
-        }
-
         table {
             width: 100%;
+            border-collapse: collapse;
             background: #fff;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
         th, td {
-            padding: 14px 20px;
+            padding: 14px 18px;
             text-align: left;
             border-bottom: 1px solid #f3f4f6;
         }
@@ -455,19 +408,20 @@
             font-weight: 600;
             color: #374151;
         }
-        .delete-btn {
+        .del-btn {
             padding: 6px 14px;
             background: #ef4444;
             color: #fff;
             border: none;
             border-radius: 6px;
-            cursor: pointer;
             font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
         }
-        .delete-btn:hover {
+        .del-btn:hover {
             background: #dc2626;
         }
-        .empty-tip {
+        .empty-hint {
             text-align: center;
             padding: 40px;
             color: #9ca3af;
@@ -477,157 +431,134 @@
 </head>
 <body>
 
-<!-- ========== 悬浮音乐控制条 - 右上角 ========== -->
+<!-- ===== 悬浮音乐控制条 ===== -->
 <div id="floating-music-bar">
     <button class="music-btn" id="prev-btn">⏮</button>
-    <button class="music-btn" id="play-btn">▶</button>
+    <button class="music-btn" id="play-toggle-btn">▶</button>
     <button class="music-btn" id="next-btn">⏭</button>
     <span id="song-name">未播放音乐</span>
     <div class="volume-wrap">
-        <span class="volume-icon">🔊</span>
+        <span>🔊</span>
         <input type="range" id="volume-slider" min="0" max="100" value="70">
     </div>
 </div>
 <audio id="audio-player">
 
-<!-- ========== 第一页：首页 ========== -->
+<!-- ===== 第一页：首页 ===== -->
 <div id="page-home" class="page active">
     <div class="content-box">
         <div class="photo-wrapper">
-            <img src="images/poster.png" alt="毕业回忆录" onerror="this.src='https://via.placeholder.com/340x450/e0f2fe/4f46e5?text=毕业回忆录'">
+            <img src="images/poster.png" alt="毕业回忆录" onerror="this.style.background='#e5e7eb'; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><rect fill=%23e5e7eb width=%22300%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%23999 font-size=%2218%22>封面照片</text></svg>'">
         </div>
-        <div class="main-btn-wrapper">
-            <button class="main-btn" id="enter-btn">✨ 进入回忆</button>
+        <div class="main-btn-group">
+            <button class="main-btn" id="btn-desktop">💻 电脑版 Desktop</button>
+            <button class="main-btn" id="btn-mobile">📱 手机版 Mobile</button>
         </div>
     </div>
 </div>
 
-<!-- ========== 第二页 ========== -->
+<!-- ===== 第二页 ===== -->
 <div id="page-second" class="page">
     <div class="second-page-content">
-        <h2>📖 回忆空间</h2>
-        <p>这里存放着我们的美好时光 ✨</p>
-        <button class="back-btn" id="back-btn">← 返回首页</button>
+        <h2>🚧 正在开发中...</h2>
+        <p>敬请期待更多精彩内容 ✨</p>
+        <button class="back-btn" id="btn-back">← 返回首页</button>
     </div>
 </div>
 
-<!-- ========== 管理员入口 ========== -->
-<div id="admin-btn-wrap">
-    <button id="admin-btn">🔒 管理员</button>
+<!-- ===== 管理员入口 ===== -->
+<div id="admin-entry-wrap">
+    <button id="admin-open-btn">🔒 管理菜单</button>
     <div id="admin-login-box">
-        <p>请输入管理员密码</p>
-                <input type="password" id="admin-password" placeholder="输入密码...">
-        <button id="admin-login-confirm">进入管理</button>
+        <p>请输入管理员密码：</p>
+        <input type="password" id="admin-key-input" placeholder="输入密码...">
+        <button id="admin-enter-btn">进入管理</button>
     </div>
 </div>
 
-<!-- ========== 遮罩层 ========== -->
-<div id="adminOverlay"></div>
+<!-- ===== 遮罩层 ===== -->
+<div id="admin-overlay"></div>
 
-<!-- ========== 侧边管理菜单 ========== -->
-<div id="adminSidebar">
+<!-- ===== 侧边管理菜单 ===== -->
+<div id="admin-sidebar">
     <div class="sidebar-header">
-        <button class="close-sidebar" id="close-sidebar-btn">&times;</button>
+        <button id="close-sidebar-btn">×</button>
         <h2>📋 管理菜单</h2>
-        <p>毕业回忆录 · 后台管理</p>
+        <p>管理所有素材</p>
     </div>
-    <div class="sidebar-menu">
-        <div class="sidebar-item active" data-section="photos">🖼️ 照片库</div>
-        <div class="sidebar-item" data-section="videos">🎬 视频库</div>
-        <div class="sidebar-item" data-section="messages">💬 留言板</div>
-        <div class="sidebar-item" data-section="music">🎵 音乐管理</div>
+    <div class="sidebar-nav">
+        <div class="sidebar-tab active" data-tab="photos">🖼️ 照片库</div>
+        <div class="sidebar-tab" data-tab="videos">🎬 视频库</div>
+        <div class="sidebar-tab" data-tab="messages">💬 留言板</div>
+        <div class="sidebar-tab" data-tab="music">🎵 音乐库</div>
     </div>
-</div>
 
-<!-- ========== 管理内容区 ========== -->
-<div class="admin-content" id="admin-content">
-    <!-- 照片库 -->
-    <div id="sec-photos" class="admin-section active">
-        <h3 class="section-title">🖼️ 照片库</h3>
-        <div class="add-form">
+    <!-- ===== 照片库管理 ===== -->
+    <div class="admin-content-wrap active" id="tab-photos">
+        <h3 class="section-title">🖼️ 照片管理</h3>
+        <div class="form-group">
             <h4>添加新照片</h4>
-            <input type="text" id="photoName" placeholder="照片名称">
-            <label for="photoFile" class="custom-file-btn">📁 选择文件</label>
-            <span id="photoFileName" class="file-name">未选择文件</span>
-            <input type="file" id="photoFile" accept="image/*" class="hidden-input">
-            <br>
+            <input type="text" id="photo-name-in" placeholder="照片名称">
+            <input type="file" id="photo-file-in" accept="image/*">
             <button class="add-btn" id="add-photo-btn">+ 添加照片</button>
         </div>
         <table>
             <thead>
-                <tr>
-                    <th>名称</th>
-                    <th style="width: 100px;">操作</th>
-                </tr>
+                <tr><th>📝 名称</th><th style="width: 100px;">⚙️ 操作</th></tr>
             </thead>
-            <tbody id="photos-body">
-                <tr class="empty-tip"><td colspan="2">暂无照片，快去添加第一张吧~ 📷</td></tr>
+            <tbody id="photos-list-body">
+                <tr class="empty-hint"><td colspan="2">暂无照片，快去添加第一张吧~ 📷</td></tr>
             </tbody>
         </table>
     </div>
 
-    <!-- 视频库 -->
-    <div id="sec-videos" class="admin-section">
-        <h3 class="section-title">🎬 视频库</h3>
-        <div class="add-form">
+    <!-- ===== 视频库管理 ===== -->
+    <div class="admin-content-wrap" id="tab-videos">
+        <h3 class="section-title">🎬 视频管理</h3>
+        <div class="form-group">
             <h4>添加新视频</h4>
-            <input type="text" id="videoName" placeholder="视频名称">
-            <label for="videoFile" class="custom-file-btn">📁 选择文件</label>
-            <span id="videoFileName" class="file-name">未选择文件</span>
-            <input type="file" id="videoFile" accept="video/*" class="hidden-input">
-            <br>
+            <input type="text" id="video-name-in" placeholder="视频名称">
+            <input type="file" id="video-file-in" accept="video/*">
             <button class="add-btn" id="add-video-btn">+ 添加视频</button>
         </div>
         <table>
             <thead>
-                <tr>
-                    <th>名称</th>
-                    <th style="width: 100px;">操作</th>
-                </tr>
+                <tr><th>📝 名称</th><th style="width: 100px;">⚙️ 操作</th></tr>
             </thead>
-            <tbody id="videos-body">
-                <tr class="empty-tip"><td colspan="2">暂无视频，快去添加第一个吧~ 🎬</td></tr>
+            <tbody id="videos-list-body">
+                <tr class="empty-hint"><td colspan="2">暂无视频，快去添加第一个吧~ 🎬</td></tr>
             </tbody>
         </table>
     </div>
 
-    <!-- 留言板 -->
-    <div id="sec-messages" class="admin-section">
+    <!-- ===== 留言板管理 ===== -->
+    <div class="admin-content-wrap" id="tab-messages">
         <h3 class="section-title">💬 留言管理</h3>
         <table>
             <thead>
-                <tr>
-                    <th>留言内容</th>
-                    <th style="width: 100px;">操作</th>
-                </tr>
+                <tr><th>💬 留言内容</th><th style="width: 100px;">⚙️ 操作</th></tr>
             </thead>
-            <tbody id="msgs-body">
-                <tr class="empty-tip"><td colspan="2">暂无留言~ 💬</td></tr>
+            <tbody id="messages-list-body">
+                <tr class="empty-hint"><td colspan="2">暂无留言~ 💬</td></tr>
             </tbody>
         </table>
     </div>
 
-    <!-- 音乐管理 -->
-    <div id="sec-music" class="admin-section">
+    <!-- ===== 音乐库管理 ===== -->
+    <div class="admin-content-wrap" id="tab-music">
         <h3 class="section-title">🎵 音乐管理</h3>
-        <div class="add-form">
+        <div class="form-group">
             <h4>添加新音乐</h4>
-            <input type="text" id="musicName" placeholder="歌曲名称">
-            <label for="musicFile" class="custom-file-btn">📁 选择文件</label>
-            <span id="musicFileName" class="file-name">未选择文件</span>
-            <input type="file" id="musicFile" accept="audio/*" class="hidden-input">
-            <br>
+            <input type="text" id="music-name-in" placeholder="歌曲名称">
+            <input type="file" id="music-file-in" accept="audio/*">
             <button class="add-btn" id="add-music-btn">+ 添加音乐</button>
         </div>
         <table>
             <thead>
-                <tr>
-                    <th>歌曲名称</th>
-                    <th style="width: 100px;">操作</th>
-                </tr>
+                <tr><th>🎵 歌曲名称</th><th style="width: 100px;">⚙️ 操作</th></tr>
             </thead>
-            <tbody id="music-body">
-                <tr class="empty-tip"><td colspan="2">暂无音乐，快去添加第一首吧~ 🎵</td></tr>
+            <tbody id="music-list-body">
+                <tr class="empty-hint"><td colspan="2">暂无音乐，快去添加第一首吧~ 🎵</td></tr>
             </tbody>
         </table>
     </div>
@@ -636,7 +567,7 @@
 <script>
 // ========== 音乐播放器 ==========
 const audioPlayer = document.getElementById('audio-player');
-const playBtn = document.getElementById('play-btn');
+const playToggleBtn = document.getElementById('play-toggle-btn');
 const prevBtn = document.getElementById('prev-btn');
 const nextBtn = document.getElementById('next-btn');
 const songNameEl = document.getElementById('song-name');
@@ -656,23 +587,25 @@ volumeSlider.addEventListener('input', () => {
 function loadMusic(index) {
     if (index < 0 || index >= musicList.length) return;
     currentMusicIndex = index;
-    audioPlayer.src = musicList[index].url;
-    songNameEl.textContent = musicList[index].name;
-    isPlaying = false;
-    playBtn.textContent = '▶';
+    const music = musicList[index];
+    audioPlayer.src = music.url;
+    songNameEl.textContent = music.name;
 }
 
-playBtn.addEventListener('click', () => {
-    if (musicList.length === 0) { alert('请先在管理面板添加音乐！'); return; }
+playToggleBtn.addEventListener('click', () => {
+    if (musicList.length === 0) {
+        alert('请先在管理面板添加音乐！');
+        return;
+    }
     if (currentMusicIndex === -1) loadMusic(0);
     
     if (isPlaying) {
         audioPlayer.pause();
-        playBtn.textContent = '▶';
+        playToggleBtn.textContent = '▶';
         isPlaying = false;
     } else {
         audioPlayer.play();
-        playBtn.textContent = '⏸';
+        playToggleBtn.textContent = '⏸';
         isPlaying = true;
     }
 });
@@ -682,7 +615,7 @@ prevBtn.addEventListener('click', () => {
     let newIndex = currentMusicIndex - 1;
     if (newIndex < 0) newIndex = musicList.length - 1;
     loadMusic(newIndex);
-    if (isPlaying) { audioPlayer.play(); playBtn.textContent = '⏸'; isPlaying = true; }
+    if (isPlaying) audioPlayer.play();
 });
 
 nextBtn.addEventListener('click', () => {
@@ -690,7 +623,7 @@ nextBtn.addEventListener('click', () => {
     let newIndex = currentMusicIndex + 1;
     if (newIndex >= musicList.length) newIndex = 0;
     loadMusic(newIndex);
-    if (isPlaying) { audioPlayer.play(); playBtn.textContent = '⏸'; isPlaying = true; }
+    if (isPlaying) audioPlayer.play();
 });
 
 audioPlayer.addEventListener('ended', () => {
@@ -703,216 +636,218 @@ function switchPage(pageId) {
     document.getElementById(pageId).classList.add('active');
     window.scrollTo(0, 0);
 }
-document.getElementById('enter-btn').addEventListener('click', () => switchPage('page-second'));
-document.getElementById('back-btn').addEventListener('click', () => switchPage('page-home'));
+
+document.getElementById('btn-desktop').addEventListener('click', () => {
+    alert('💻 电脑版正在开发中，敬请期待~');
+});
+document.getElementById('btn-mobile').addEventListener('click', () => {
+    alert('📱 手机版正在开发中，敬请期待~');
+});
+document.getElementById('btn-back').addEventListener('click', () => {
+    switchPage('page-home');
+});
 
 // ========== 管理员登录 ==========
 const ADMIN_PASSWORD = 'VSQian6H';
 let isAdminLoggedIn = false;
 
-const adminBtn = document.getElementById('admin-btn');
+const adminOpenBtn = document.getElementById('admin-open-btn');
 const adminLoginBox = document.getElementById('admin-login-box');
-const adminPasswordInput = document.getElementById('admin-password');
-const adminLoginConfirm = document.getElementById('admin-login-confirm');
-const adminOverlay = document.getElementById('adminOverlay');
-const adminSidebar = document.getElementById('adminSidebar');
-const adminContent = document.getElementById('admin-content');
+const adminKeyInput = document.getElementById('admin-key-input');
+const adminEnterBtn = document.getElementById('admin-enter-btn');
+const adminOverlay = document.getElementById('admin-overlay');
+const adminSidebar = document.getElementById('admin-sidebar');
 const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 
-adminBtn.addEventListener('click', e => {
-    e.stopPropagation();
-    if (isAdminLoggedIn) {
-        openAdminPanel();
-    } else {
-        adminLoginBox.classList.toggle('show');
-    }
+adminOpenBtn.addEventListener('click', () => {
+    adminLoginBox.classList.toggle('show');
 });
 
-document.addEventListener('click', e => {
-    if (!adminBtn.contains(e.target) && !adminLoginBox.contains(e.target)) {
+document.addEventListener('click', (e) => {
+    if (!adminOpenBtn.contains(e.target) && !adminLoginBox.contains(e.target)) {
         adminLoginBox.classList.remove('show');
     }
 });
 
-adminLoginConfirm.addEventListener('click', () => {
-    if (adminPasswordInput.value === ADMIN_PASSWORD) {
+adminEnterBtn.addEventListener('click', () => {
+    if (adminKeyInput.value === ADMIN_PASSWORD) {
         isAdminLoggedIn = true;
         adminLoginBox.classList.remove('show');
-        adminPasswordInput.value = '';
+        adminKeyInput.value = '';
         openAdminPanel();
     } else {
-        alert('密码错误！');
+        alert('❌ 密码错误！');
     }
 });
 
 function openAdminPanel() {
     adminOverlay.classList.add('show');
     adminSidebar.classList.add('show');
-    adminContent.classList.add('show');
-    document.querySelector('.sidebar-item[data-section="photos"]').classList.add('active');
-    showSection('photos');
 }
 
 function closeAdminPanel() {
-    adminOverlay.classList.remove('show', 'content-open');
+    adminOverlay.classList.remove('show');
     adminSidebar.classList.remove('show');
-    adminContent.classList.remove('show');
-    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
 }
+
 closeSidebarBtn.addEventListener('click', closeAdminPanel);
 adminOverlay.addEventListener('click', closeAdminPanel);
 
-function showSection(name) {
-    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
-    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
-    document.querySelector(`.sidebar-item[data-section="${name}"]`).classList.add('active');
-    document.getElementById(`sec-${name}`).classList.add('active');
-}
-document.querySelectorAll('.sidebar-item').forEach(item => {
-    item.addEventListener('click', () => {
-        const section = item.getAttribute('data-section');
-        showSection(section);
+// ========== 侧边栏切换 ==========
+document.querySelectorAll('.sidebar-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        document.querySelectorAll('.sidebar-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        const tabId = tab.getAttribute('data-tab');
+        document.querySelectorAll('.admin-content-wrap').forEach(c => c.classList.remove('active'));
+        document.getElementById(`tab-${tabId}`).classList.add('active');
     });
-});
-
-// ========== 文件名显示更新 ==========
-document.getElementById('photoFile').addEventListener('change', e => {
-    const name = e.target.files[0] ? e.target.files[0].name : '未选择文件';
-    document.getElementById('photoFileName').textContent = name;
-});
-document.getElementById('videoFile').addEventListener('change', e => {
-    const name = e.target.files[0] ? e.target.files[0].name : '未选择文件';
-    document.getElementById('videoFileName').textContent = name;
-});
-document.getElementById('musicFile').addEventListener('change', e => {
-    const name = e.target.files[0] ? e.target.files[0].name : '未选择文件';
-    document.getElementById('musicFileName').textContent = name;
 });
 
 // ========== 照片库功能 ==========
 let photos = [];
-document.getElementById('add-photo-btn').addEventListener('click', () => {
-    const name = document.getElementById('photoName').value.trim();
-    const file = document.getElementById('photoFile').files[0];
-    if (!name || !file) { alert('请填写名称并选择文件！'); return; }
-    
-    photos.push({ id: Date.now(), name, file });
-    renderPhotos();
-    document.getElementById('photoName').value = '';
-    document.getElementById('photoFile').value = '';
-    document.getElementById('photoFileName').textContent = '未选择文件';
-});
+const photosListBody = document.getElementById('photos-list-body');
+
 function renderPhotos() {
-    const tbody = document.getElementById('photos-body');
-    tbody.innerHTML = '';
+    photosListBody.innerHTML = '';
     if (photos.length === 0) {
-        tbody.innerHTML = '<tr class="empty-tip"><td colspan="2">暂无照片，快去添加第一张吧~ 📷</td></tr>';
+        photosListBody.innerHTML = '<tr class="empty-hint"><td colspan="2">暂无照片，快去添加第一张吧~ 📷</td></tr>';
         return;
     }
-    photos.forEach((p, idx) => {
+    photos.forEach((photo, index) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td>${p.name}</td>
-            <td><button class="delete-btn" data-idx="${idx}">删除</button></td>
+            <td>${photo.name}</td>
+            <td><button class="del-btn" data-index="${index}">删除</button></td>
         `;
-        tbody.appendChild(tr);
+        photosListBody.appendChild(tr);
     });
-    tbody.querySelectorAll('.delete-btn').forEach(btn => {
+    
+    document.querySelectorAll('#photos-list-body .del-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            photos.splice(parseInt(btn.dataset.idx), 1);
+            const idx = parseInt(btn.getAttribute('data-index'));
+            photos.splice(idx, 1);
             renderPhotos();
         });
     });
 }
 
-// ========== 视频库功能 ==========
-let videos = [];
-document.getElementById('add-video-btn').addEventListener('click', () => {
-    const name = document.getElementById('videoName').value.trim();
-    const file = document.getElementById('videoFile').files[0];
-    if (!name || !file) { alert('请填写名称并选择文件！'); return; }
+document.getElementById('add-photo-btn').addEventListener('click', () => {
+    const name = document.getElementById('photo-name-in').value.trim();
+    const file = document.getElementById('photo-file-in').files[0];
     
-    videos.push({ id: Date.now(), name, file });
-    renderVideos();
-    document.getElementById('videoName').value = '';
-    document.getElementById('videoFile').value = '';
-    document.getElementById('videoFileName').textContent = '未选择文件';
-});
-function renderVideos() {
-    const tbody = document.getElementById('videos-body');
-    tbody.innerHTML = '';
-    if (videos.length === 0) {
-        tbody.innerHTML = '<tr class="empty-tip"><td colspan="2">暂无视频，快去添加第一个吧~ 🎬</td></tr>';
+    if (!name || !file) {
+        alert('请填写名称并选择文件！');
         return;
     }
-    videos.forEach((v, idx) => {
+    
+    photos.push({ id: Date.now(), name, file });
+    renderPhotos();
+    
+    document.getElementById('photo-name-in').value = '';
+    document.getElementById('photo-file-in').value = '';
+    alert('✅ 照片添加成功！');
+});
+
+// ========== 视频库功能 ==========
+let videos = [];
+const videosListBody = document.getElementById('videos-list-body');
+
+function renderVideos() {
+    videosListBody.innerHTML = '';
+    if (videos.length === 0) {
+        videosListBody.innerHTML = '<tr class="empty-hint"><td colspan="2">暂无视频，快去添加第一个吧~ 🎬</td></tr>';
+        return;
+    }
+    videos.forEach((video, index) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td>${v.name}</td>
-            <td><button class="delete-btn" data-idx="${idx}">删除</button></td>
+            <td>${video.name}</td>
+            <td><button class="del-btn" data-index="${index}">删除</button></td>
         `;
-        tbody.appendChild(tr);
+        videosListBody.appendChild(tr);
     });
-    tbody.querySelectorAll('.delete-btn').forEach(btn => {
+    
+    document.querySelectorAll('#videos-list-body .del-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            videos.splice(parseInt(btn.dataset.idx), 1);
+            const idx = parseInt(btn.getAttribute('data-index'));
+            videos.splice(idx, 1);
             renderVideos();
         });
     });
 }
 
-// ========== 音乐管理功能 ==========
-document.getElementById('add-music-btn').addEventListener('click', () => {
-    const name = document.getElementById('musicName').value.trim();
-    const file = document.getElementById('musicFile').files[0];
-    if (!name || !file) { alert('请填写名称并选择文件！'); return; }
+document.getElementById('add-video-btn').addEventListener('click', () => {
+    const name = document.getElementById('video-name-in').value.trim();
+    const file = document.getElementById('video-file-in').files[0];
     
-    const url = URL.createObjectURL(file);
-    musicList.push({ id: Date.now(), name, url, file });
-    
-    if (musicList.length === 1) {
-        loadMusic(0);
-    }
-    
-    renderMusic();
-    document.getElementById('musicName').value = '';
-    document.getElementById('musicFile').value = '';
-    document.getElementById('musicFileName').textContent = '未选择文件';
-});
-
-function renderMusic() {
-    const tbody = document.getElementById('music-body');
-    tbody.innerHTML = '';
-    if (musicList.length === 0) {
-        tbody.innerHTML = '<tr class="empty-tip"><td colspan="2">暂无音乐，快去添加第一首吧~ 🎵</td></tr>';
+    if (!name || !file) {
+        alert('请填写名称并选择文件！');
         return;
     }
-    musicList.forEach((m, idx) => {
+    
+    videos.push({ id: Date.now(), name, file });
+    renderVideos();
+    
+    document.getElementById('video-name-in').value = '';
+    document.getElementById('video-file-in').value = '';
+    alert('✅ 视频添加成功！');
+});
+
+// ========== 音乐库功能 ==========
+const musicListBody = document.getElementById('music-list-body');
+
+function renderMusicList() {
+    musicListBody.innerHTML = '';
+    if (musicList.length === 0) {
+        musicListBody.innerHTML = '<tr class="empty-hint"><td colspan="2">暂无音乐，快去添加第一首吧~ 🎵</td></tr>';
+        return;
+    }
+    musicList.forEach((music, index) => {
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td>${m.name}</td>
-            <td><button class="delete-btn" data-idx="${idx}">删除</button></td>
+            <td>🎵 ${music.name}</td>
+            <td><button class="del-btn" data-index="${index}">删除</button></td>
         `;
-        tbody.appendChild(tr);
+        musicListBody.appendChild(tr);
     });
-    tbody.querySelectorAll('.delete-btn').forEach(btn => {
+    
+    document.querySelectorAll('#music-list-body .del-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-            const idx = parseInt(btn.dataset.idx);
+            const idx = parseInt(btn.getAttribute('data-index'));
             musicList.splice(idx, 1);
             if (currentMusicIndex === idx) {
                 audioPlayer.pause();
                 currentMusicIndex = -1;
-                isPlaying = false;
                 songNameEl.textContent = '未播放音乐';
-                playBtn.textContent = '▶';
+                playToggleBtn.textContent = '▶';
+                isPlaying = false;
             } else if (currentMusicIndex > idx) {
                 currentMusicIndex--;
             }
-            renderMusic();
+            renderMusicList();
         });
     });
 }
+
+document.getElementById('add-music-btn').addEventListener('click', () => {
+    const name = document.getElementById('music-name-in').value.trim();
+    const file = document.getElementById('music-file-in').files[0];
+    
+    if (!name || !file) {
+        alert('请填写名称并选择文件！');
+        return;
+    }
+    
+    const url = URL.createObjectURL(file);
+    musicList.push({ id: Date.now(), name, url, file });
+    renderMusicList();
+    
+    document.getElementById('music-name-in').value = '';
+    document.getElementById('music-file-in').value = '';
+    alert('✅ 音乐添加成功！');
+});
 </script>
 
 </body>
