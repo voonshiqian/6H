@@ -343,7 +343,7 @@
 
 <script>
 let isUnlocked = false;
-// 页面切换
+
 function switchPage(pageId) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(pageId).classList.add('active');
@@ -352,10 +352,8 @@ function switchPage(pageId) {
 document.getElementById('enter-btn').addEventListener('click', () => switchPage('page-second'));
 document.getElementById('go-back').addEventListener('click', () => switchPage('page-home'));
 
-// 管理员密码
 const ADMIN_PASSWORD = 'VSQian6H';
 
-// 元素
 const adminBtn = document.getElementById('admin-btn');
 const adminLoginBox = document.getElementById('admin-login-box');
 const adminPasswordInput = document.getElementById('admin-password');
@@ -364,30 +362,25 @@ const adminOverlay = document.getElementById('adminOverlay');
 const adminSidebar = document.getElementById('adminSidebar');
 const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 
-// 点击管理员按钮
 adminBtn.addEventListener('click', e => {
     e.stopPropagation();
     if (isUnlocked) {
-        // 已经解锁：直接开菜单
         adminOverlay.classList.add('show');
         adminSidebar.classList.add('show');
     } else {
-        // 没解锁：显示密码框
         adminLoginBox.classList.toggle('show');
     }
 });
 
-// 点击页面其他地方：关闭密码框
 document.addEventListener('click', e => {
     if (!adminBtn.contains(e.target) && !adminLoginBox.contains(e.target)) {
         adminLoginBox.classList.remove('show');
     }
 });
 
-// 确认密码
 adminLoginConfirm.addEventListener('click', () => {
     if (adminPasswordInput.value === ADMIN_PASSWORD) {
-        isUnlocked = true;  // ← 加上这行
+        isUnlocked = true;
         adminLoginBox.classList.remove('show');
         adminPasswordInput.value = '';
         adminOverlay.classList.add('show');
@@ -397,7 +390,6 @@ adminLoginConfirm.addEventListener('click', () => {
     }
 });
 
-// 关闭侧边菜单
 function closeSidebar() {
     adminOverlay.classList.remove('show');
     adminSidebar.classList.remove('show');
