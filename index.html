@@ -288,6 +288,109 @@
             color: #7c3aed;
             font-weight: 600;
         }
+
+        /* ===== 管理内容区 ===== */
+        .admin-content {
+            position: fixed;
+            top: 0;
+            left: 300px;
+            right: 0;
+            bottom: 0;
+            background: #f9fafb;
+            z-index: 999990;
+            padding: 30px 40px;
+            overflow-y: auto;
+            display: none;
+        }
+        .admin-content.show {
+            display: block;
+        }
+        .admin-content.hidden-section {
+            display: none;
+        }
+        .admin-section {
+            display: none;
+        }
+        .admin-section.active {
+            display: block;
+        }
+        .section-title {
+            font-size: 24px;
+            color: #374151;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .add-form {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .add-form h4 {
+            font-size: 16px;
+            color: #4f46e5;
+            margin-bottom: 15px;
+        }
+        .add-form input {
+            padding: 10px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .add-form input:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+        .add-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        table {
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        th, td {
+            padding: 14px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+        .delete-btn {
+            padding: 6px 14px;
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+        .empty-tip {
+            text-align: center;
+            padding: 40px;
+            color: #9ca3af;
+            font-size: 15px;
+        }
     </style>
 </head>
 <body>
@@ -334,16 +437,102 @@
         <p>毕业回忆录 · 后台管理</p>
     </div>
     <div class="sidebar-menu">
-        <div class="sidebar-item">🖼️ 照片库</div>
-        <div class="sidebar-item">🎬 视频库</div>
-        <div class="sidebar-item">💬 留言板</div>
-        <div class="sidebar-item">🎵 音乐管理</div>
+        <div class="sidebar-item" data-section="photos">🖼️ 照片库</div>
+        <div class="sidebar-item" data-section="videos">🎬 视频库</div>
+        <div class="sidebar-item" data-section="messages">💬 留言板</div>
+        <div class="sidebar-item" data-section="music">🎵 音乐管理</div>
     </div>
 </div>
 
+<!-- ========== 管理内容区 ========== -->
+<div id="admin-content" class="admin-content">
+    <!-- 照片库 -->
+    <div id="sec-photos" class="admin-section">
+        <h3 class="section-title">🖼️ 照片库</h3>
+        <div class="add-form">
+            <h4>添加新照片</h4>
+            <input type="text" id="photoName" placeholder="照片名称">
+            <input type="file" id="photoFile" accept="image/*">
+            <button class="add-btn" id="add-photo-btn">+ 添加照片</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>名称</th>
+                    <th style="width: 100px;">操作</th>
+                </tr>
+            </thead>
+            <tbody id="photos-body">
+                <tr class="empty-tip"><td colspan="2">暂无照片，快去添加第一张吧~ 📷</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 视频库 -->
+    <div id="sec-videos" class="admin-section">
+        <h3 class="section-title">🎬 视频库</h3>
+        <div class="add-form">
+            <h4>添加新视频</h4>
+            <input type="text" id="videoName" placeholder="视频名称">
+            <input type="file" id="videoFile" accept="video/*">
+            <button class="add-btn" id="add-video-btn">+ 添加视频</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>名称</th>
+                    <th style="width: 100px;">操作</th>
+                </tr>
+            </thead>
+            <tbody id="videos-body">
+                <tr class="empty-tip"><td colspan="2">暂无视频，快去添加第一个吧~ 🎬</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 留言板 -->
+    <div id="sec-messages" class="admin-section">
+        <h3 class="section-title">💬 留言管理</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>留言内容</th>
+                    <th style="width: 100px;">操作</th>
+                </tr>
+            </thead>
+            <tbody id="msgs-body">
+                <tr class="empty-tip"><td colspan="2">暂无留言~ 💬</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 音乐管理 -->
+    <div id="sec-music" class="admin-section">
+        <h3 class="section-title">🎵 音乐管理</h3>
+        <div class="add-form">
+            <h4>添加新音乐</h4>
+            <input type="text" id="musicName" placeholder="歌曲名称">
+            <input type="file" id="musicFile" accept="audio/*">
+            <button class="add-btn" id="add-music-btn">+ 添加音乐</button>
+        </div>
+        <table>
+                        <thead>
+                <tr>
+                    <th>歌曲名称</th>
+                    <th style="width: 100px;">操作</th>
+                </tr>
+            </thead>
+            <tbody id="music-body">
+                <tr class="empty-tip"><td colspan="2">暂无音乐，快去添加第一首吧~ 🎵</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- ========== 管理内容区 结束 ========== -->
 <script>
 let isUnlocked = false;
 
+// 页面切换
 function switchPage(pageId) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(pageId).classList.add('active');
@@ -352,51 +541,195 @@ function switchPage(pageId) {
 document.getElementById('enter-btn').addEventListener('click', () => switchPage('page-second'));
 document.getElementById('go-back').addEventListener('click', () => switchPage('page-home'));
 
+// 管理员密码
 const ADMIN_PASSWORD = 'VSQian6H';
 
+// 元素
 const adminBtn = document.getElementById('admin-btn');
 const adminLoginBox = document.getElementById('admin-login-box');
 const adminPasswordInput = document.getElementById('admin-password');
 const adminLoginConfirm = document.getElementById('admin-login-confirm');
 const adminOverlay = document.getElementById('adminOverlay');
 const adminSidebar = document.getElementById('adminSidebar');
+const adminContent = document.getElementById('admin-content');
 const closeSidebarBtn = document.getElementById('close-sidebar-btn');
 
+// 数据存储（临时，刷新会清空）
+let photos = [];
+let videos = [];
+let messages = [];
+let musicList = [];
+
+// 点击管理员按钮
 adminBtn.addEventListener('click', e => {
     e.stopPropagation();
     if (isUnlocked) {
-        adminOverlay.classList.add('show');
-        adminSidebar.classList.add('show');
+        openAdminSidebar();
     } else {
         adminLoginBox.classList.toggle('show');
     }
 });
 
+function openAdminSidebar() {
+    adminOverlay.classList.add('show');
+    adminSidebar.classList.add('show');
+    adminContent.classList.add('show');
+    showSection('photos'); // 默认打开照片库
+}
+
+// 点击页面其他地方：关闭密码框
 document.addEventListener('click', e => {
     if (!adminBtn.contains(e.target) && !adminLoginBox.contains(e.target)) {
         adminLoginBox.classList.remove('show');
     }
 });
 
+// 确认密码
 adminLoginConfirm.addEventListener('click', () => {
     if (adminPasswordInput.value === ADMIN_PASSWORD) {
         isUnlocked = true;
         adminLoginBox.classList.remove('show');
         adminPasswordInput.value = '';
-        adminOverlay.classList.add('show');
-        adminSidebar.classList.add('show');
+        openAdminSidebar();
     } else {
         alert('密码错误！');
     }
 });
 
+// 关闭侧边菜单
 function closeSidebar() {
     adminOverlay.classList.remove('show');
     adminSidebar.classList.remove('show');
+    adminContent.classList.remove('show');
+    // 隐藏所有内容区
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    // 取消所有菜单高亮
+    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
 }
 closeSidebarBtn.addEventListener('click', closeSidebar);
 adminOverlay.addEventListener('click', closeSidebar);
-</script>
 
-</body>
-</html>
+// 切换管理板块
+document.querySelectorAll('.sidebar-item').forEach(item => {
+    item.addEventListener('click', () => {
+        const section = item.dataset.section;
+        showSection(section);
+    });
+});
+
+function showSection(name) {
+    // 取消所有高亮、隐藏所有板块
+    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    
+    // 高亮当前、显示当前板块
+    document.querySelector(`.sidebar-item[data-section="${name}"]`).classList.add('active');
+    document.getElementById(`sec-${name}`).classList.add('active');
+}
+
+// ========== 照片库功能 ==========
+document.getElementById('add-photo-btn').addEventListener('click', () => {
+    const name = document.getElementById('photoName').value.trim();
+    const file = document.getElementById('photoFile').files[0];
+    if (!name || !file) { alert('请填写名称并选择文件！'); return; }
+    
+    photos.push({ id: Date.now(), name, file });
+    renderPhotos();
+    document.getElementById('photoName').value = '';
+    document.getElementById('photoFile').value = '';
+});
+
+function renderPhotos() {
+    const tbody = document.getElementById('photos-body');
+    tbody.innerHTML = '';
+    if (photos.length === 0) {
+        tbody.innerHTML = '<tr class="empty-tip"><td colspan="2">暂无照片，快去添加第一张吧~ 📷</td></tr>';
+        return;
+    }
+    photos.forEach((p, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${p.name}</td>
+            <td><button class="delete-btn" data-idx="${idx}">删除</button></td>
+        `;
+        tbody.appendChild(tr);
+    });
+    // 绑定删除事件
+    tbody.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            photos.splice(parseInt(btn.dataset.idx), 1);
+            renderPhotos();
+        });
+    });
+}
+
+// ========== 视频库功能 ==========
+document.getElementById('add-video-btn').addEventListener('click', () => {
+    const name = document.getElementById('videoName').value.trim();
+    const file = document.getElementById('videoFile').files[0];
+    if (!name || !file) { alert('请填写名称并选择文件！'); return; }
+    
+    videos.push({ id: Date.now(), name, file });
+    renderVideos();
+    document.getElementById('videoName').value = '';
+    document.getElementById('videoFile').value = '';
+});
+
+function renderVideos() {
+    const tbody = document.getElementById('videos-body');
+    tbody.innerHTML = '';
+    if (videos.length === 0) {
+        tbody.innerHTML = '<tr class="empty-tip"><td colspan="2">暂无视频，快去添加第一个吧~ 🎬</td></tr>';
+        return;
+    }
+    videos.forEach((v, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${v.name}</td>
+            <td><button class="delete-btn" data-idx="${idx}">删除</button></td>
+        `;
+        tbody.appendChild(tr);
+    });
+    tbody.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            videos.splice(parseInt(btn.dataset.idx), 1);
+            renderVideos();
+        });
+    });
+}
+
+// ========== 音乐管理功能 ==========
+document.getElementById('add-music-btn').addEventListener('click', () => {
+    const name = document.getElementById('musicName').value.trim();
+    const file = document.getElementById('musicFile').files[0];
+    if (!name || !file) { alert('请填写名称并选择文件！'); return; }
+    
+    musicList.push({ id: Date.now(), name, file });
+    renderMusic();
+    document.getElementById('musicName').value = '';
+    document.getElementById('musicFile').value = '';
+});
+
+function renderMusic() {
+    const tbody = document.getElementById('music-body');
+    tbody.innerHTML = '';
+    if (musicList.length === 0) {
+        tbody.innerHTML = '<tr class="empty-tip"><td colspan="2">暂无音乐，快去添加第一首吧~ 🎵</td></tr>';
+        return;
+    }
+    musicList.forEach((m, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${m.name}</td>
+            <td><button class="delete-btn" data-idx="${idx}">删除</button></td>
+        `;
+        tbody.appendChild(tr);
+    });
+    tbody.querySelectorAll('.delete-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            musicList.splice(parseInt(btn.dataset.idx), 1);
+            renderMusic();
+        });
+    });
+}
+</script>
