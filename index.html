@@ -118,6 +118,29 @@
                 width: 280px;
             }
         }
+
+        /* ===== 右下角管理员按钮 ===== */
+        #admin-btn-wrap {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+        }
+        #admin-btn {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #374151, #1f2937);
+            color: #fff;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+        #admin-btn:hover {
+            transform: scale(1.05);
+        }
     </style>
 </head>
 <body>
@@ -135,6 +158,11 @@
             <button class="page-btn">手机版<br><small>Mobile</small></button>
         </div>
     </div>
+</div>
+
+<!-- 右下角管理员按钮 -->
+<div id="admin-btn-wrap">
+    <button id="admin-btn">🔒 管理员</button>
 </div>
 
 </body>
