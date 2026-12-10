@@ -300,7 +300,10 @@
 </div>
 
 <script>
-//临时方案删除suspabase的code\\
+const SUPABASE_URL = 'https://bajjdevbrxspucypptpv.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_BU-NpmCjrvSi2iLzUdD4xw_gTxbSPEG';
+const BUCKET_NAME = 'graduation-files';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const ADMIN_PASSWORD = 'VSQian6H';
 let musicList = [];
@@ -645,3 +648,5 @@ audioPlayer.addEventListener('play', () => {
     playPauseIcon.src = ICONS.pause;
 });
 </script>
+</body>
+</html>
