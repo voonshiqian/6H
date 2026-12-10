@@ -15,24 +15,41 @@
             font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
             background: linear-gradient(135deg, #e0f7ff 0%, #ffeef8 50%, #f0fff4 100%);
             background-attachment: fixed;
+            overflow-x: hidden;
         }
 
-        /* ===== 开场动画：整体淡入 ===== */
-        #home-container {
+        /* ===== 页面容器 ===== */
+        .page {
             min-height: 100vh;
-            display: flex;
+            display: none;
             justify-content: center;
             align-items: center;
             padding: 40px 20px;
             opacity: 0;
-            animation: pageFadeIn 1.5s ease-out forwards;
+            transition: opacity 0.5s ease;
         }
-        @keyframes pageFadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        .page.active {
+            display: flex;
+            opacity: 1;
         }
 
-        /* ===== 照片：从左滑入 + 渐显 ===== */
+        /* ===== 开场动画 ===== */
+        .content-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 45px;
+            text-align: center;
+        }
+        .page.active .content-box {
+            animation: pageFadeIn 1s ease-out forwards;
+        }
+        @keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== 照片：从左滑入 ===== */
         .photo-wrapper {
             width: 280px;
             height: 370px;
@@ -44,14 +61,8 @@
             animation: photoSlideIn 1.2s ease-out 0.3s forwards;
         }
         @keyframes photoSlideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+            from { opacity: 0; transform: translateX(-60px); }
+            to { opacity: 1; transform: translateX(0); }
         }
         .photo-wrapper img {
             width: 100%;
@@ -59,49 +70,52 @@
             object-fit: cover;
         }
 
-        /* ===== 按钮区域：从右滑入 + 渐显 ===== */
-        .btns-wrapper {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-            width: 260px;
+        /* ===== 按钮：从右滑入 ===== */
+        .main-btn-wrapper {
             opacity: 0;
             transform: translateX(60px);
-            animation: btnsSlideIn 1.2s ease-out 0.6s forwards;
+            animation: btnSlideIn 1.2s ease-out 0.6s forwards;
         }
-        @keyframes btnsSlideIn {
-            from {
-                opacity: 0;
-                transform: translateX(60px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        @keyframes btnSlideIn {
+            from { opacity: 0; transform: translateX(60px); }
+            to { opacity: 1; transform: translateX(0); }
         }
 
-        .page-btn {
-            padding: 20px 30px;
-            font-size: 20px;
+        .main-btn, .back-btn {
+            padding: 22px 50px;
+            font-size: 22px;
             border: none;
-            border-radius: 12px;
+            border-radius: 14px;
             background: linear-gradient(135deg, #4f46e5, #7c3aed);
             color: #fff;
             cursor: pointer;
             font-weight: 600;
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .page-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(79,70,229,0.3);
+        .main-btn:hover, .back-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(79,70,229,0.35);
+        }
+        .back-btn {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            padding: 16px 36px;
+            font-size: 18px;
         }
 
-        .content-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 45px;
+        /* ===== 第二页内容 ===== */
+        .second-page-content {
             text-align: center;
+            padding: 40px;
+        }
+        .second-page-content h2 {
+            font-size: 28px;
+            color: #4f46e5;
+            margin-bottom: 20px;
+        }
+        .second-page-content p {
+            font-size: 18px;
+            color: #374151;
+            margin-bottom: 30px;
         }
 
         /* ===== 电脑版：左右布局 ===== */
@@ -114,9 +128,6 @@
                 width: 340px;
                 height: 450px;
             }
-            .btns-wrapper {
-                width: 280px;
-            }
         }
 
         /* ===== 右下角管理员按钮 ===== */
@@ -124,46 +135,68 @@
             position: fixed;
             bottom: 24px;
             right: 24px;
-            z-index: 100;
+            z-index: 99999;
         }
         #admin-btn {
             padding: 12px 22px;
-            border: none;
+            border: 3px solid #374151;
             border-radius: 12px;
-            background: linear-gradient(135deg, #374151, #1f2937);
-            color: #fff;
+            background: #fff;
+            color: #374151;
             cursor: pointer;
             font-size: 15px;
-            font-weight: 500;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
             transition: all 0.2s;
         }
         #admin-btn:hover {
+            background: #374151;
+            color: #fff;
             transform: scale(1.05);
         }
     </style>
 </head>
 <body>
 
-<div id="home-container">
+<!-- ========== 第一页：首页 ========== -->
+<div id="page-home" class="page active">
     <div class="content-box">
-        <!-- 照片：从左边划出来 -->
         <div class="photo-wrapper">
             <img src="image/poster.png" alt="毕业回忆录">
         </div>
-
-        <!-- 按钮：从右边划出来 -->
-        <div class="btns-wrapper">
-            <button class="page-btn">电脑版<br><small>Desktop</small></button>
-            <button class="page-btn">手机版<br><small>Mobile</small></button>
+        <div class="main-btn-wrapper">
+            <button class="main-btn" id="enter-btn">✨ 进入回忆</button>
         </div>
     </div>
 </div>
 
-<!-- 右下角管理员按钮 -->
+<!-- ========== 第二页 ========== -->
+<div id="page-second" class="page">
+    <div class="second-page-content">
+        <h2>📖 回忆空间</h2>
+        <p>这里以后放照片、视频、音乐、留言板<br>电脑手机自动适配 ✨</p>
+        <button class="back-btn" id="go-back">← 返回首页</button>
+    </div>
+</div>
+
+<!-- 管理员按钮 -->
 <div id="admin-btn-wrap">
     <button id="admin-btn">🔒 管理员</button>
 </div>
+
+<script>
+function switchPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+document.getElementById('enter-btn').addEventListener('click', () => switchPage('page-second'));
+document.getElementById('go-back').addEventListener('click', () => switchPage('page-home'));
+document.getElementById('admin-btn').addEventListener('click', () => {
+    alert('管理员入口');
+});
+</script>
 
 </body>
 </html>
