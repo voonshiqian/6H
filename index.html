@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>毕业回忆录 ✨</title>
     <style>
-                * {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -18,7 +18,7 @@
             overflow-x: hidden;
         }
 
-        /* ===== 页面基础样式 - 关键！===== */
+        /* ===== 页面基础样式 ===== */
         .page {
             min-height: 100vh;
             display: none;
@@ -69,6 +69,8 @@
             width: 100%;
             height: auto;
             display: block;
+            min-height: 200px;
+            background: #e5e7eb;
         }
 
         /* ===== 主按钮 ===== */
@@ -445,7 +447,7 @@
 <div id="page-home" class="page active">
     <div class="content-box">
         <div class="photo-wrapper">
-            <img src="images/poster.png" alt="毕业回忆录" onerror="this.style.background='#e5e7eb'; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><rect fill=%23e5e7eb width=%22300%22 height=%22400%22/><text x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%23999 font-size=%2218%22>封面照片</text></svg>'">
+            <img src="images/poster.png" alt="毕业回忆录" onerror="this.src='https://via.placeholder.com/340x450/e5e7eb/999?text=封面照片'">
         </div>
         <div class="main-btn-group">
             <button class="main-btn" id="btn-desktop">💻 电脑版 Desktop</button>
