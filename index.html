@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>毕业回忆录 ✨</title>
     <style>
-        * {
+                * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -18,7 +18,7 @@
             overflow-x: hidden;
         }
 
-        /* ===== 页面基础样式 ===== */
+        /* ===== 页面基础样式 - 关键！===== */
         .page {
             min-height: 100vh;
             display: none;
@@ -62,6 +62,7 @@
             animation: photoSlideIn 1.2s ease-out 0.3s forwards;
         }
         @keyframes photoSlideIn {
+            from { opacity: 0; transform: translateX(-60px); }
             to { opacity: 1; transform: translateX(0); }
         }
         .photo-wrapper img {
@@ -80,6 +81,7 @@
             animation: btnSlideIn 1.2s ease-out 0.6s forwards;
         }
         @keyframes btnSlideIn {
+            from { opacity: 0; transform: translateX(60px); }
             to { opacity: 1; transform: translateX(0); }
         }
         .main-btn, .back-btn {
@@ -370,11 +372,6 @@
             font-size: 14px;
             margin-right: 10px;
             margin-bottom: 12px;
-            width: calc(100% - 130px);
-            max-width: 300px;
-        }
-        input[type="file"] {
-            width: auto;
         }
         .add-btn {
             padding: 10px 20px;
