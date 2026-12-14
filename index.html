@@ -18,7 +18,6 @@
             overflow-x: hidden;
         }
 
-        /* ===== 页面基础样式 ===== */
         .page {
             min-height: 100vh;
             display: none;
@@ -33,7 +32,6 @@
             opacity: 1;
         }
 
-        /* ===== 开场动画 ===== */
         .content-box {
             display: flex;
             flex-direction: column;
@@ -49,7 +47,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ===== 照片区域 ===== */
         .photo-wrapper {
             width: 33.33%;
             min-width: 280px;
@@ -73,7 +70,6 @@
             background: #e5e7eb;
         }
 
-        /* ===== 主按钮 ===== */
         .main-btn-group {
             display: flex;
             flex-direction: column;
@@ -110,7 +106,6 @@
             box-shadow: 0 6px 20px rgba(107, 114, 128, 0.4);
         }
 
-        /* ===== 电脑/手机版布局 ===== */
         @media (min-width: 900px) {
             .content-box {
                 flex-direction: row;
@@ -121,7 +116,6 @@
             }
         }
 
-        /* ===== 第二页内容 ===== */
         .second-page-content {
             text-align: center;
             padding: 40px;
@@ -137,7 +131,6 @@
             margin-bottom: 30px;
         }
 
-        /* ===== 悬浮音乐控制条 ===== */
         #floating-music-bar {
             position: fixed;
             top: 15px;
@@ -187,7 +180,6 @@
             cursor: pointer;
         }
 
-        /* ===== 右下角管理员入口 ===== */
         #admin-entry-wrap {
             position: fixed;
             bottom: 24px;
@@ -254,7 +246,6 @@
             cursor: pointer;
         }
 
-        /* ===== 遮罩层 ===== */
         #admin-overlay {
             position: fixed;
             top: 0;
@@ -269,7 +260,6 @@
             display: block;
         }
 
-        /* ===== 侧边管理菜单 ===== */
         #admin-sidebar {
             position: fixed;
             top: 0;
@@ -340,7 +330,6 @@
             font-weight: 600;
         }
 
-        /* ===== 管理内容区 ===== */
         .admin-content-wrap {
             padding: 24px;
             display: none;
@@ -430,7 +419,6 @@
 </head>
 <body>
 
-<!-- ===== 悬浮音乐控制条 ===== -->
 <div id="floating-music-bar">
     <button class="music-btn" id="prev-btn">⏮</button>
     <button class="music-btn" id="play-toggle-btn">▶</button>
@@ -443,7 +431,6 @@
 </div>
 <audio id="audio-player">
 
-<!-- ===== 第一页：首页 ===== -->
 <div id="page-home" class="page active">
     <div class="content-box">
         <div class="photo-wrapper">
@@ -456,7 +443,6 @@
     </div>
 </div>
 
-<!-- ===== 第二页 ===== -->
 <div id="page-second" class="page">
     <div class="second-page-content">
         <h2>🚧 正在开发中...</h2>
@@ -465,7 +451,6 @@
     </div>
 </div>
 
-<!-- ===== 管理员入口 ===== -->
 <div id="admin-entry-wrap">
     <button id="admin-open-btn">🔒 管理菜单</button>
     <div id="admin-login-box">
@@ -475,10 +460,8 @@
     </div>
 </div>
 
-<!-- ===== 遮罩层 ===== -->
 <div id="admin-overlay"></div>
 
-<!-- ===== 侧边管理菜单 ===== -->
 <div id="admin-sidebar">
     <div class="sidebar-header">
         <button id="close-sidebar-btn">×</button>
@@ -492,7 +475,6 @@
         <div class="sidebar-tab" data-tab="music">🎵 音乐库</div>
     </div>
 
-    <!-- ===== 照片库管理 ===== -->
     <div class="admin-content-wrap active" id="tab-photos">
         <h3 class="section-title">🖼️ 照片管理</h3>
         <div class="form-group">
@@ -511,7 +493,6 @@
         </table>
     </div>
 
-    <!-- ===== 视频库管理 ===== -->
     <div class="admin-content-wrap" id="tab-videos">
         <h3 class="section-title">🎬 视频管理</h3>
         <div class="form-group">
@@ -525,7 +506,7 @@
                 <tr><th>📝 名称</th><th style="width: 100px;">⚙️ 操作</th></tr>
             </thead>
             <tbody id="videos-list-body">
-                <tr class="empty-hint"><td colspan="2">暂无视频，快去添加第一个吧~ 🎬</td></tr>
+               <tr class="empty-hint"><td colspan="2">暂无视频，快去添加第一个吧~ 🎬</td></tr>
             </tbody>
         </table>
     </div>
