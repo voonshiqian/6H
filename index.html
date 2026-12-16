@@ -619,8 +619,8 @@ function showPage(id) {
   $(id).classList.add('active');
   window.scrollTo(0, 0);
 }
-$('btn-desktop').addEventListener('click', () => { document.body.classList.remove('mobile-mode'); showPage('page-main'); });
-$('btn-mobile').addEventListener('click', () => { document.body.classList.add('mobile-mode'); showPage('page-main'); });
+$('btn-desktop').addEventListener('click', () => alert('正在开发'));
+$('btn-mobile').addEventListener('click', () => alert('正在开发'));
 $('btn-back').addEventListener('click', () => showPage('page-home'));
 
 document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
