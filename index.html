@@ -619,8 +619,8 @@ function showPage(id) {
   $(id).classList.add('active');
   window.scrollTo(0, 0);
 }
-$('btn-desktop').addEventListener('click', () => alert('正在开发'));
-$('btn-mobile').addEventListener('click', () => alert('正在开发'));
+$('btn-desktop').addEventListener('click', () => alert('正在开发 🏗️'));
+$('btn-mobile').addEventListener('click', () => alert('正在开发 🏗️'));
 $('btn-back').addEventListener('click', () => showPage('page-home'));
 
 document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -634,6 +634,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click
    ⚠️ 以前密码直接写在代码里,而 GitHub 仓库是公开的,所有人都能看到。
    现在改成:第一次使用时自己设置密码,密码只保存在你自己的浏览器里(不是明文)。 */
 const PW_KEY = 'graduation-admin-hash';
+let adminAuthenticated = false;
 async function hashText(t) {
   if (window.crypto && crypto.subtle) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
@@ -649,6 +650,10 @@ function updateLoginHint() {
   $('admin-enter-btn').textContent = has ? '进入管理' : '设置密码并进入';
 }
 $('admin-open-btn').addEventListener('click', () => {
+  if (adminAuthenticated) {
+    openAdminPanel();
+    return;
+  }
   updateLoginHint();
   $('admin-login-box').classList.toggle('show');
 });
@@ -669,6 +674,7 @@ async function tryLogin() {
   }
   $('admin-key-input').value = '';
   $('admin-login-box').classList.remove('show');
+  adminAuthenticated = true;
   openAdminPanel();
 }
 $('admin-enter-btn').addEventListener('click', tryLogin);
