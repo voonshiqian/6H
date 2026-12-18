@@ -159,9 +159,9 @@
   #admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 99998; display: none; }
   #admin-overlay.show { display: block; }
   #admin-sidebar {
-    position: fixed; top: 70px; right: 0; width: min(760px, 96vw); height: calc(100vh - 70px); background: #fff;
-    box-shadow: -4px 0 20px rgba(0,0,0,.15); z-index: 100000; overflow-y: auto;
-    transform: translateX(110%); transition: transform .35s ease;
+    position: fixed; top: 70px; left: 0; width: min(760px, 96vw); height: calc(100vh - 70px); background: #fff;
+    box-shadow: 4px 0 20px rgba(0,0,0,.15); z-index: 100000; overflow-y: auto;
+    transform: translateX(-110%); transition: transform .35s ease;
     display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-rows: auto 1fr;
   }
   #admin-sidebar.show { transform: translateX(0); }
