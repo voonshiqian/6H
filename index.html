@@ -159,8 +159,8 @@
   #admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 99998; display: none; }
   #admin-overlay.show { display: block; }
   #admin-sidebar {
-    position: fixed; top: 0; left: 0; width: 240px; height: 100vh; background: #fff;
-    box-shadow: 4px 0 20px rgba(0,0,0,.15); z-index: 100000; overflow-y: auto;
+    position: fixed; top: 0; left: 0; width: 320px; height: 100vh; background: #fff;
+    box-shadow: 4px 0 20px rgba(0,0,0,.15); z-index: 100000; overflow: hidden;
     transform: translateX(-110%); transition: transform .35s ease;
     display: flex; flex-direction: column;
   }
@@ -172,12 +172,12 @@
     position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%;
     border: none; background: rgba(255,255,255,.2); color: #fff; font-size: 18px; cursor: pointer;
   }
-  .sidebar-nav { flex: 1 1 auto; padding: 16px; background: #f9fafb; }
-  .sidebar-tab { padding: 12px 16px; margin-bottom: 6px; border-radius: 10px; cursor: pointer; font-size: 15px; font-weight: 500; }
+  .sidebar-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px; background: #f9fafb; }
+  .sidebar-tab { padding: 14px 16px; margin-bottom: 8px; border-radius: 10px; cursor: pointer; font-size: 18px; font-weight: 500; }
   .sidebar-tab:hover { background: #f3f4f6; }
   .sidebar-tab.active { background: #ede9fe; color: #4f46e5; font-weight: 600; }
   .admin-content-wrap {
-    position: fixed; top: 0; left: 240px; width: min(540px, calc(96vw - 240px)); height: 100vh;
+    position: fixed; top: 0; left: 320px; width: min(540px, calc(96vw - 320px)); height: 100vh;
     padding: 20px 24px 40px; display: none; background: #fff; overflow-y: auto;
     box-shadow: 4px 0 20px rgba(0,0,0,.15);
   }
@@ -190,22 +190,22 @@
   }
   .note { font-size: 12px; color: #6b7280; background: #fef9c3; padding: 10px; border-radius: 8px; margin-bottom: 16px; line-height: 1.6; }
   table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
-  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #f3f4f6; font-size: 14px; word-break: break-all; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #f3f4f6; font-size: 16px; word-break: break-all; }
   th { background: #f9fafb; }
-  .del-btn { padding: 6px 12px; background: #ef4444; color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; }
+  .del-btn { padding: 8px 14px; background: #ef4444; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
   .del-btn:hover { background: #dc2626; }
   .empty-hint td { text-align: center; padding: 30px; color: #9ca3af; }
   .preset-tag { color: #9ca3af; font-size: 12px; }
   @media (max-width: 700px) {
     #admin-sidebar {
-      width: 160px;
+      width: 200px;
     }
-    .admin-content-wrap { left: 160px; width: calc(100vw - 160px); }
+    .admin-content-wrap { left: 200px; width: calc(100vw - 200px); }
     .sidebar-header { padding: 14px 18px; }
     .sidebar-header h2 { font-size: 17px; }
     .sidebar-header p { display: none; }
     .sidebar-nav { padding: 10px 8px; }
-    .sidebar-tab { padding: 10px 8px; font-size: 13px; }
+    .sidebar-tab { padding: 12px 8px; font-size: 16px; }
     .admin-content-wrap { padding: 16px 12px 32px; }
   }
 </style>
