@@ -183,6 +183,7 @@
   }
   .admin-content-wrap.active { display: block; }
   .section-title { font-size: 19px; color: #4f46e5; margin-bottom: 16px; }
+  #tab-photos .section-title { position: absolute; top: 20px; left: 24px; margin: 0; }
   .form-group { background: #f9fafb; padding: 16px; border-radius: 12px; margin-bottom: 20px; }
   .form-group h4 { font-size: 15px; margin-bottom: 12px; }
   .form-group input[type="text"], .form-group input[type="file"] {
@@ -206,7 +207,11 @@
     .sidebar-header p { display: none; }
     .sidebar-nav { padding: 10px 8px; }
     .sidebar-tab { padding: 12px 8px; font-size: 16px; }
-    .admin-content-wrap { padding: 16px 12px 32px; }
+    .admin-content-wrap { padding: 130px 12px 32px; }
+  }
+  @media (max-width: 900px) {
+    .admin-content-wrap { padding-top: 130px; }
+    #tab-photos .section-title { top: 82px; left: 12px; }
   }
 </style>
 </head>
