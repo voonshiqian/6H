@@ -233,8 +233,7 @@
       <img id="poster-img" src="images/poster.png" alt="毕业回忆录">
     </div>
     <div class="main-btn-group">
-      <button class="main-btn" id="btn-desktop">💻 电脑版 Desktop</button>
-      <button class="main-btn" id="btn-mobile">📱 手机版 Mobile</button>
+      <button class="main-btn" id="btn-memories">✨ 进入回忆</button>
     </div>
   </div>
 </div>
@@ -636,8 +635,7 @@ function showPage(id) {
   $(id).classList.add('active');
   window.scrollTo(0, 0);
 }
-$('btn-desktop').addEventListener('click', () => alert('正在开发 🏗️'));
-$('btn-mobile').addEventListener('click', () => alert('正在开发 🏗️'));
+$('btn-memories').addEventListener('click', () => alert('正在开发 🏗️'));
 $('btn-back').addEventListener('click', () => showPage('page-home'));
 
 document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
