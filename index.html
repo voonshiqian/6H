@@ -177,8 +177,8 @@
   .sidebar-tab:hover { background: #f3f4f6; }
   .sidebar-tab.active { background: #ede9fe; color: #4f46e5; font-weight: 600; }
   .admin-content-wrap {
-    position: fixed; top: 90px; left: 320px; width: calc(100vw - 320px); height: calc(100vh - 90px);
-    padding: 20px 24px 40px; display: none; background: #fff; overflow-y: auto;
+    position: fixed; top: 0; left: 320px; width: calc(100vw - 320px); height: 100vh;
+    padding: 100px 24px 40px; display: none; background: #fff; overflow-y: auto;
     box-shadow: 4px 0 20px rgba(0,0,0,.15);
   }
   .admin-content-wrap.active { display: block; }
@@ -200,7 +200,7 @@
     #admin-sidebar {
       width: 200px;
     }
-    .admin-content-wrap { top: 90px; left: 200px; width: calc(100vw - 200px); height: calc(100vh - 90px); }
+    .admin-content-wrap { top: 0; left: 200px; width: calc(100vw - 200px); height: 100vh; padding-top: 90px; }
     .sidebar-header { padding: 14px 18px; }
     .sidebar-header h2 { font-size: 17px; }
     .sidebar-header p { display: none; }
