@@ -700,7 +700,11 @@ $('admin-enter-btn').addEventListener('click', tryLogin);
 $('admin-key-input').addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
 
 function openAdminPanel() { $('admin-overlay').classList.add('show'); $('admin-sidebar').classList.add('show'); }
-function closeAdminPanel() { $('admin-overlay').classList.remove('show'); $('admin-sidebar').classList.remove('show'); }
+function closeAdminPanel() {
+  $('admin-overlay').classList.remove('show');
+  $('admin-sidebar').classList.remove('show');
+  document.querySelectorAll('.sidebar-tab, .admin-content-wrap').forEach(el => el.classList.remove('active'));
+}
 $('close-sidebar-btn').addEventListener('click', closeAdminPanel);
 $('admin-overlay').addEventListener('click', closeAdminPanel);
 
