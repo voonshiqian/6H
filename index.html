@@ -159,7 +159,7 @@
   #admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 99998; display: none; }
   #admin-overlay.show { display: block; }
   #admin-sidebar {
-    position: fixed; top: 70px; left: 0; width: 220px; height: calc(100vh - 70px); background: #fff;
+    position: fixed; top: 0; left: 0; width: 240px; height: 100vh; background: #fff;
     box-shadow: 4px 0 20px rgba(0,0,0,.15); z-index: 100000; overflow-y: auto;
     transform: translateX(-110%); transition: transform .35s ease;
     display: flex; flex-direction: column;
@@ -177,7 +177,7 @@
   .sidebar-tab:hover { background: #f3f4f6; }
   .sidebar-tab.active { background: #ede9fe; color: #4f46e5; font-weight: 600; }
   .admin-content-wrap {
-    position: fixed; top: 70px; left: 220px; width: min(540px, calc(96vw - 220px)); height: calc(100vh - 70px);
+    position: fixed; top: 0; left: 240px; width: min(540px, calc(96vw - 240px)); height: 100vh;
     padding: 20px 24px 40px; display: none; background: #fff; overflow-y: auto;
     box-shadow: 4px 0 20px rgba(0,0,0,.15);
   }
@@ -198,9 +198,9 @@
   .preset-tag { color: #9ca3af; font-size: 12px; }
   @media (max-width: 700px) {
     #admin-sidebar {
-      top: 64px; width: 150px; height: calc(100vh - 64px);
+      width: 160px;
     }
-    .admin-content-wrap { top: 64px; left: 150px; width: calc(100vw - 150px); height: calc(100vh - 64px); }
+    .admin-content-wrap { left: 160px; width: calc(100vw - 160px); }
     .sidebar-header { padding: 14px 18px; }
     .sidebar-header h2 { font-size: 17px; }
     .sidebar-header p { display: none; }
