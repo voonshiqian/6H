@@ -131,8 +131,76 @@
     #song-name { max-width: 100px; }
   }
 
+  /* ===== 语言选择页 ===== */
+  #page-language {
+    overflow: hidden;
+  }
+  .language-picker {
+    width: min(520px, 92vw);
+    text-align: center;
+    opacity: 0;
+    transform: translateX(-80px);
+  }
+  #page-language.active .language-picker {
+    animation: languageSlideIn .8s ease-out forwards;
+  }
+  @keyframes languageSlideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .language-picker h1 {
+    color: #4f46e5;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.25;
+    margin-bottom: 28px;
+  }
+  .language-picker h1 span {
+    display: block;
+    margin-top: 8px;
+  }
+  .language-picker h1 small {
+    display: block;
+    color: #6b7280;
+    font-size: .58em;
+    font-weight: 500;
+  }
+  .language-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .language-option {
+    min-height: 110px;
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    background: #fff;
+    color: #374151;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(79,70,229,.10);
+    transition: transform .2s, border-color .2s, background .2s;
+  }
+  .language-option small {
+    display: block;
+    margin-top: 6px;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .language-option:hover {
+    transform: translateY(-4px);
+    border-color: #7c3aed;
+    background: #faf9ff;
+  }
+  @media (max-width: 520px) {
+    .language-options { grid-template-columns: 1fr; }
+    .language-option { min-height: 92px; }
+  }
+
   /* ===== 管理入口 ===== */
-  #admin-entry-wrap { position: fixed; bottom: 24px; right: 24px; z-index: 99999; }
+  #admin-entry-wrap { display: none; position: fixed; bottom: 24px; right: 24px; z-index: 99999; }
+  #admin-entry-wrap.language-visible { display: block; }
   #admin-open-btn {
     padding: 10px 20px; border: 2px solid #374151; border-radius: 8px; background: #fff;
     color: #374151; font-size: 15px; font-weight: 600; cursor: pointer; transition: all .2s;
@@ -244,8 +312,28 @@
 <!-- ✅ 修复:原来这里的 <audio> 没有关闭,会把后面的页面全部吞掉 -->
 <audio id="audio-player"></audio>
 
+<!-- 语言选择页 -->
+<div id="page-language" class="page active">
+  <div class="language-picker">
+    <h1>
+      请选择你的语言
+      <small>Please select your language</small>
+    </h1>
+    <div class="language-options">
+      <button class="language-option" id="lang-zh" type="button">
+        中文版
+        <small>Chinese</small>
+      </button>
+      <button class="language-option" id="lang-en" type="button">
+        英文版
+        <small>English</small>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- 首页 -->
-<div id="page-home" class="page active">
+<div id="page-home" class="page">
   <div class="content-box">
     <div class="photo-wrapper">
       <img id="poster-img" src="images/poster.png" alt="毕业回忆录">
@@ -650,10 +738,48 @@ function handleMusicRemoved(idx) {
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   $(id).classList.add('active');
+  const onLanguagePage = id === 'page-language';
+  $('admin-entry-wrap').classList.toggle('language-visible', onLanguagePage);
+  $('floating-music-bar').style.display = onLanguagePage ? 'none' : 'flex';
+  closeAdminPanel();
   window.scrollTo(0, 0);
 }
-$('btn-memories').addEventListener('click', () => alert('正在开发 🏗️'));
+$('btn-memories').addEventListener('click', () => showPage('page-main'));
 $('btn-back').addEventListener('click', () => showPage('page-home'));
+
+function applyLanguage(language) {
+  try { localStorage.setItem('graduation-language', language); } catch (e) {}
+  document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+  if (language === 'en') {
+    $('btn-memories').innerHTML = '✨ Enter Memories';
+    document.querySelector('#page-main h2').textContent = '🎓 Graduation Memories';
+    document.querySelector('.tab-btn[data-view="photos"]').textContent = '🖼️ Photos';
+    document.querySelector('.tab-btn[data-view="videos"]').textContent = '🎬 Videos';
+    document.querySelector('.tab-btn[data-view="messages"]').textContent = '💬 Guestbook';
+    $('btn-back').textContent = '← Back to Home';
+    $('msg-name').placeholder = 'Your name (optional)';
+    $('msg-text').placeholder = 'Write your graduation wishes...';
+    $('msg-send').textContent = 'Send Wishes 💌';
+  } else {
+    $('btn-memories').innerHTML = '✨ 进入回忆';
+    document.querySelector('#page-main h2').textContent = '🎓 毕业回忆录';
+    document.querySelector('.tab-btn[data-view="photos"]').textContent = '🖼️ 照片';
+    document.querySelector('.tab-btn[data-view="videos"]').textContent = '🎬 视频';
+    document.querySelector('.tab-btn[data-view="messages"]').textContent = '💬 留言板';
+    $('btn-back').textContent = '← 返回首页';
+    $('msg-name').placeholder = '你的昵称(不用写真名哦)';
+    $('msg-text').placeholder = '写下你的毕业祝福...';
+    $('msg-send').textContent = '发送祝福 💌';
+  }
+}
+$('lang-zh').addEventListener('click', () => {
+  applyLanguage('zh');
+  showPage('page-home');
+});
+$('lang-en').addEventListener('click', () => {
+  applyLanguage('en');
+  showPage('page-home');
+});
 
 document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -729,6 +855,7 @@ document.querySelectorAll('.sidebar-tab').forEach(tab => tab.addEventListener('c
 }));
 
 /* ===== 启动 ===== */
+showPage('page-language');
 loadLibrary();
 renderMessages();
 </script>
