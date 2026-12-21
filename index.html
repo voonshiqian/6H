@@ -755,7 +755,7 @@ function showPage(id) {
   $(id).classList.add('active');
   const onLanguagePage = id === 'page-language';
   $('admin-entry-wrap').classList.toggle('language-visible', onLanguagePage);
-  $('floating-music-bar').style.display = onLanguagePage ? 'flex' : 'none';
+  $('floating-music-bar').style.display = 'flex';
   closeAdminPanel();
   window.scrollTo(0, 0);
 }
@@ -879,6 +879,11 @@ document.querySelectorAll('.sidebar-tab').forEach(tab => tab.addEventListener('c
 showPage('page-language');
 loadLibrary();
 renderMessages();
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    if (lib.music.length) safePlay();
+  }, 300);
+});
 </script>
 </body>
 </html
