@@ -751,6 +751,8 @@ function applyLanguage(language) {
   try { localStorage.setItem('graduation-language', language); } catch (e) {}
   document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
   if (language === 'en') {
+    $('poster-img').src = 'images/poster(english).png';
+    $('poster-img').alt = 'Graduation Memories';
     $('btn-memories').innerHTML = '✨ Enter Memories';
     document.querySelector('#page-main h2').textContent = '🎓 Graduation Memories';
     document.querySelector('.tab-btn[data-view="photos"]').textContent = '🖼️ Photos';
@@ -761,6 +763,8 @@ function applyLanguage(language) {
     $('msg-text').placeholder = 'Write your graduation wishes...';
     $('msg-send').textContent = 'Send Wishes 💌';
   } else {
+    $('poster-img').src = 'images/poster(chinese).png';
+    $('poster-img').alt = '毕业回忆录';
     $('btn-memories').innerHTML = '✨ 进入回忆';
     document.querySelector('#page-main h2').textContent = '🎓 毕业回忆录';
     document.querySelector('.tab-btn[data-view="photos"]').textContent = '🖼️ 照片';
