@@ -453,6 +453,7 @@ const $ = (id) => document.getElementById(id);
 const TYPES = ['photos', 'videos', 'music'];
 const LABEL = { photos: '照片', videos: '视频', music: '音乐' };
 const lib = { photos: [], videos: [], music: [] };
+let libraryReady = Promise.resolve();
 
 function emptyBox(text) {
   const d = document.createElement('div');
@@ -696,8 +697,9 @@ function loadMusic(i) {
   $('song-name').textContent = lib.music[i].name;
 }
 async function safePlay() {
+  await libraryReady;
+  if (!lib.music.length || !audio.paused) return;
   if (currentIndex === -1) {
-    if (!lib.music.length) return;
     loadMusic(0);
   }
   try {
@@ -737,7 +739,7 @@ playBtn.addEventListener('click', () => {
 });
 prevBtn.addEventListener('click', () => step(-1));
 nextBtn.addEventListener('click', () => step(1));
-audio.addEventListener('ended', () => { step(1); safePlay(); });
+audio.addEventListener('ended', () => step(1));
 
 function handleMusicRemoved(idx) {
   if (currentIndex === idx) {
@@ -877,12 +879,10 @@ document.querySelectorAll('.sidebar-tab').forEach(tab => tab.addEventListener('c
 
 /* ===== 启动 ===== */
 showPage('page-language');
-loadLibrary();
+libraryReady = loadLibrary();
 renderMessages();
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    if (lib.music.length) safePlay();
-  }, 300);
+libraryReady.then(() => {
+  if (lib.music.length) safePlay();
 });
 </script>
 </body>
