@@ -123,11 +123,8 @@
   .music-btn img { width: 100%; height: 100%; object-fit: contain; }
   .music-btn:hover { transform: scale(1.12); }
   #song-name { font-size: 14px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .volume-wrap { display: flex; align-items: center; gap: 6px; }
-  #volume-slider { width: 80px; cursor: pointer; }
   @media (max-width: 600px) {
     #floating-music-bar { right: 10px; left: 10px; justify-content: center; padding: 6px 12px; }
-    .volume-wrap { display: none; }
     #song-name { max-width: 100px; }
   }
 
@@ -304,10 +301,6 @@
   <button class="music-btn" id="play-toggle-btn" title="播放/暂停"></button>
   <button class="music-btn" id="next-btn" title="下一首"></button>
   <span id="song-name">未播放音乐</span>
-  <div class="volume-wrap">
-    <span>🔊</span>
-    <input type="range" id="volume-slider" min="0" max="100" value="70">
-  </div>
 </div>
 <!-- ✅ 修复:原来这里的 <audio> 没有关闭,会把后面的页面全部吞掉 -->
 <audio id="audio-player"></audio>
@@ -696,9 +689,6 @@ refreshPlayIcon();
 audio.addEventListener('play', refreshPlayIcon);
 audio.addEventListener('pause', refreshPlayIcon);
 
-audio.volume = 0.7;
-$('volume-slider').addEventListener('input', e => { audio.volume = e.target.value / 100; });
-
 function loadMusic(i) {
   if (i < 0 || i >= lib.music.length) return;
   currentIndex = i;
@@ -706,7 +696,32 @@ function loadMusic(i) {
   $('song-name').textContent = lib.music[i].name;
 }
 async function safePlay() {
-  try { await audio.play(); } catch (e) { console.warn('播放失败', e); }
+  if (currentIndex === -1) {
+    if (!lib.music.length) return;
+    loadMusic(0);
+  }
+  try {
+    audio.volume = 0;
+    await audio.play();
+    fadeMusicIn();
+  } catch (e) { console.warn('播放失败', e); }
+}
+let musicFadeFrame = null;
+function fadeMusicIn(duration = 2500) {
+  if (musicFadeFrame) cancelAnimationFrame(musicFadeFrame);
+  const start = performance.now();
+  audio.volume = 0;
+  function fade(now) {
+    if (audio.paused) {
+      musicFadeFrame = null;
+      return;
+    }
+    const progress = Math.min((now - start) / duration, 1);
+    audio.volume = progress;
+    if (progress < 1) musicFadeFrame = requestAnimationFrame(fade);
+    else musicFadeFrame = null;
+  }
+  musicFadeFrame = requestAnimationFrame(fade);
 }
 function step(delta) {
   if (!lib.music.length) return;
@@ -740,7 +755,7 @@ function showPage(id) {
   $(id).classList.add('active');
   const onLanguagePage = id === 'page-language';
   $('admin-entry-wrap').classList.toggle('language-visible', onLanguagePage);
-  $('floating-music-bar').style.display = onLanguagePage ? 'none' : 'flex';
+  $('floating-music-bar').style.display = onLanguagePage ? 'flex' : 'none';
   closeAdminPanel();
   window.scrollTo(0, 0);
 }
@@ -778,10 +793,12 @@ function applyLanguage(language) {
 }
 $('lang-zh').addEventListener('click', () => {
   applyLanguage('zh');
+  safePlay();
   showPage('page-home');
 });
 $('lang-en').addEventListener('click', () => {
   applyLanguage('en');
+  safePlay();
   showPage('page-home');
 });
 
