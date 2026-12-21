@@ -123,6 +123,8 @@
   .music-btn img { width: 100%; height: 100%; object-fit: contain; }
   .music-btn:hover { transform: scale(1.12); }
   #song-name { font-size: 14px; max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.intro-pending #floating-music-bar { pointer-events: none; }
+  body.intro-pending #play-toggle-btn { pointer-events: auto; }
   @media (max-width: 600px) {
     #floating-music-bar { right: 10px; left: 10px; justify-content: center; padding: 6px 12px; }
     #song-name { max-width: 100px; }
@@ -140,6 +142,11 @@
   }
   #page-language.active .language-picker {
     animation: languageSlideIn .8s ease-out forwards;
+  }
+  body.intro-pending #page-language.active .language-picker {
+    animation: none;
+    opacity: 0;
+    transform: translateX(-80px);
   }
   @keyframes languageSlideIn {
     to { opacity: 1; transform: translateX(0); }
@@ -193,6 +200,33 @@
   @media (max-width: 520px) {
     .language-options { grid-template-columns: 1fr; }
     .language-option { min-height: 92px; }
+  }
+
+  /* ===== 音乐启动提示遮罩 ===== */
+  #music-start-overlay {
+    position: fixed; inset: 0; z-index: 999998;
+    background: rgba(31, 31, 45, .58); backdrop-filter: blur(6px);
+    opacity: 1; visibility: visible; transition: opacity .4s ease, visibility .4s ease;
+  }
+  #music-start-overlay.dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
+  #music-start-arrow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  #music-start-arrow-path {
+    fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,.5));
+  }
+  #music-start-card {
+    position: absolute; top: 104px; right: 24px; width: min(340px, calc(100vw - 32px));
+    padding: 18px 20px; border: 1px solid rgba(255,255,255,.75); border-radius: 16px;
+    background: rgba(255,255,255,.96); color: #374151; text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,.25); font-size: 17px; font-weight: 700;
+    animation: promptFloat 2s ease-in-out infinite;
+  }
+  #music-start-card small { display: block; margin-top: 6px; color: #6b7280; font-size: 14px; font-weight: 500; }
+  #music-start-card .music-start-hint { margin-top: 10px; color: #4f46e5; font-size: 13px; }
+  @keyframes promptFloat { 50% { transform: translateY(5px); } }
+  .music-btn:disabled { cursor: wait; opacity: .55; }
+  @media (max-width: 600px) {
+    #music-start-card { top: 100px; right: 16px; }
   }
 
   /* ===== 管理入口 ===== */
@@ -293,7 +327,7 @@
   }
 </style>
 </head>
-<body>
+<body class="intro-pending">
 
 <!-- 音乐条 -->
 <div id="floating-music-bar">
@@ -304,6 +338,22 @@
 </div>
 <!-- ✅ 修复:原来这里的 <audio> 没有关闭,会把后面的页面全部吞掉 -->
 <audio id="audio-player"></audio>
+
+<div id="music-start-overlay">
+  <svg id="music-start-arrow" aria-hidden="true">
+    <defs>
+      <marker id="music-arrowhead" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="10" refY="6" orient="auto">
+        <path d="M 0 0 L 12 6 L 0 12 z" fill="#fff"></path>
+      </marker>
+    </defs>
+    <path id="music-start-arrow-path" marker-end="url(#music-arrowhead)"></path>
+  </svg>
+  <div id="music-start-card">
+    开启音乐，取得更好的体验
+    <small>Turn on the music for a better experience</small>
+    <div class="music-start-hint">点击音乐条中的播放按钮开始 · Click ▶ to start</div>
+  </div>
+</div>
 
 <!-- 语言选择页 -->
 <div id="page-language" class="page active">
@@ -454,6 +504,7 @@ const TYPES = ['photos', 'videos', 'music'];
 const LABEL = { photos: '照片', videos: '视频', music: '音乐' };
 const lib = { photos: [], videos: [], music: [] };
 let libraryReady = Promise.resolve();
+let libraryLoaded = false;
 
 function emptyBox(text) {
   const d = document.createElement('div');
@@ -670,6 +721,8 @@ $('msg-send').addEventListener('click', () => {
 const audio = $('audio-player');
 const playBtn = $('play-toggle-btn'), prevBtn = $('prev-btn'), nextBtn = $('next-btn');
 let currentIndex = -1;
+let introPending = true;
+playBtn.disabled = true;
 
 // 用你上传的图标(images/music/xxx.png);图片不存在就用表情符号
 function setIcon(btn, file, emoji) {
@@ -690,6 +743,33 @@ refreshPlayIcon();
 audio.addEventListener('play', refreshPlayIcon);
 audio.addEventListener('pause', refreshPlayIcon);
 
+function positionMusicStartArrow() {
+  const card = $('music-start-card').getBoundingClientRect();
+  const button = playBtn.getBoundingClientRect();
+  const svg = $('music-start-arrow');
+  const startX = card.left + card.width / 2;
+  const startY = card.top;
+  const endX = button.left + button.width / 2;
+  const endY = button.top + button.height / 2;
+  const offset = Math.max(36, (startY - endY) * .45);
+  svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+  $('music-start-arrow-path').setAttribute(
+    'd',
+    `M ${startX} ${startY} C ${startX} ${startY - offset}, ${endX} ${endY + offset}, ${endX} ${endY}`
+  );
+}
+function dismissMusicIntro() {
+  if (!introPending) return;
+  introPending = false;
+  document.body.classList.remove('intro-pending');
+  $('music-start-overlay').classList.add('dismissed');
+  const languagePage = $('page-language');
+  languagePage.classList.remove('active');
+  void languagePage.offsetWidth;
+  languagePage.classList.add('active');
+}
+window.addEventListener('resize', positionMusicStartArrow);
+
 function loadMusic(i) {
   if (i < 0 || i >= lib.music.length) return;
   currentIndex = i;
@@ -697,7 +777,7 @@ function loadMusic(i) {
   $('song-name').textContent = lib.music[i].name;
 }
 async function safePlay() {
-  await libraryReady;
+  if (!libraryLoaded) await libraryReady;
   if (!lib.music.length || !audio.paused) return;
   if (currentIndex === -1) {
     loadMusic(0);
@@ -733,6 +813,7 @@ function step(delta) {
   if (wasPlaying || audio.ended) safePlay();
 }
 playBtn.addEventListener('click', () => {
+  dismissMusicIntro();
   if (!lib.music.length) { alert('还没有音乐哦!请先在「管理菜单」添加音乐。'); return; }
   if (currentIndex === -1) loadMusic(0);
   if (audio.paused) safePlay(); else audio.pause();
@@ -882,7 +963,14 @@ showPage('page-language');
 libraryReady = loadLibrary();
 renderMessages();
 libraryReady.then(() => {
-  if (lib.music.length) safePlay();
+  libraryLoaded = true;
+  playBtn.disabled = false;
+  positionMusicStartArrow();
+}, e => {
+  console.warn('音乐库加载失败', e);
+  libraryLoaded = true;
+  playBtn.disabled = false;
+  positionMusicStartArrow();
 });
 </script>
 </body>
