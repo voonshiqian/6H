@@ -29,40 +29,40 @@
     main {
       width: min(760px, 100%);
       padding: clamp(36px, 8vw, 76px) clamp(24px, 7vw, 68px);
-      border: 1px solid rgba(255, 255, 255, .18);
-      border-radius: 28px;
-      background: #000;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .7);
       text-align: center;
     }
 
     h1 {
-      margin: 0 0 20px;
+      margin: 0;
       color: #fff;
       font-size: clamp(40px, 8vw, 68px);
       font-weight: 700;
-      letter-spacing: .08em;
+      letter-spacing: .1em;
       opacity: 0;
       animation: title-fade-in 1.1s ease-out .12s forwards;
     }
 
     h1 span {
       display: block;
-      margin-top: 10px;
-      font-size: .42em;
+      margin-top: 12px;
+      font-size: .34em;
       font-weight: 500;
-      letter-spacing: .1em;
+      letter-spacing: .18em;
     }
 
     p {
       max-width: 560px;
       margin: 0 auto;
       color: #fff;
-      font-size: clamp(16px, 2.8vw, 19px);
-      line-height: 1.9;
-      letter-spacing: .04em;
+      font-size: clamp(16px, 2.5vw, 18px);
+      line-height: 2;
+      letter-spacing: .025em;
       opacity: 0;
       animation: copy-fade-in .9s ease-out .55s forwards;
+    }
+
+    .introduction {
+      margin-top: 38px;
     }
 
     p + p {
@@ -71,17 +71,31 @@
 
     .english-copy {
       font-size: clamp(15px, 2.5vw, 17px);
+      opacity: .8;
     }
 
     a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 34px;
+      padding: 13px 22px;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 999px;
+      background: transparent;
       color: #fff;
       font-weight: 700;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
+      letter-spacing: .025em;
+      text-decoration: none;
+      transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
     }
 
-    a:hover {
+    a:hover,
+    a:focus-visible {
+      border-color: #fff;
+      background: rgba(255, 255, 255, .1);
       color: #fff;
+      transform: translateY(-2px);
     }
 
     @keyframes title-fade-in {
@@ -118,8 +132,11 @@
 <body>
   <main>
     <h1>照片授权<span>Photo Authorization</span></h1>
-    <p>这几天我会自己做一个毕业小网站。如果你有任何一年级时的照片，欢迎通过 WhatsApp 联系我（温世谦）：<a href="https://wa.me/60116459921" target="_blank" rel="noopener noreferrer">+60 11-6459 9921</a>。</p>
-    <p class="english-copy">I'm putting together a small graduation website over the next few days. If you have any photos from Grade 1, please contact me on WhatsApp: <a href="https://wa.me/60116459921" target="_blank" rel="noopener noreferrer">+60 11-6459 9921</a>. — VSQian.</p>
+    <section class="introduction" aria-label="简介 Introduction">
+      <p>这几天我会自己做一个毕业小网站。如果你有任何一年级时的照片，欢迎联系我（温世谦）。</p>
+      <p class="english-copy">I'm putting together a small graduation website over the next few days. If you have any photos from Grade 1, please get in touch. — VSQian.</p>
+    </section>
+    <a href="https://wa.me/60116459921" target="_blank" rel="noopener noreferrer" aria-label="通过 WhatsApp 联系温世谦">WhatsApp · +60 11-6459 9921</a>
   </main>
 </body>
 </html>
