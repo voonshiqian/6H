@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f2ff">
+  <title>照片授权 | 毕业纪念</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "字由点字-倔强黑", "字由点字倔强黑", "Microsoft YaHei", sans-serif;
+      color: #37334a;
+      background: #f6f2ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(201, 188, 255, .36), transparent 42%),
+        radial-gradient(ellipse at 82% 78%, rgba(255, 216, 233, .42), transparent 40%),
+        #f6f2ff;
+    }
+
+    main {
+      width: min(760px, 100%);
+      padding: clamp(36px, 8vw, 76px) clamp(24px, 7vw, 68px);
+      border: 1px solid rgba(112, 91, 178, .12);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .84);
+      box-shadow: 0 24px 70px rgba(76, 57, 127, .12);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      color: #5742a6;
+      font-size: clamp(40px, 8vw, 68px);
+      font-weight: 700;
+      letter-spacing: .08em;
+      opacity: 0;
+      animation: title-fade-in 1.1s ease-out .12s forwards;
+    }
+
+    p {
+      max-width: 560px;
+      margin: 0 auto;
+      color: #6d687b;
+      font-size: clamp(16px, 2.8vw, 19px);
+      line-height: 1.9;
+      letter-spacing: .04em;
+      opacity: 0;
+      animation: copy-fade-in .9s ease-out .55s forwards;
+    }
+
+    @keyframes title-fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes copy-fade-in {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      h1,
+      p {
+        opacity: 1;
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>照片授权</h1>
+    <p>请确认是否同意将你的照片用于毕业纪念网页展示。授权仅用于本次毕业纪念；请根据自己的意愿填写授权表单。</p>
+  </main>
+</body>
+</html>
