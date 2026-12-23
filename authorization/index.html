@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f6f2ff">
-  <title>照片授权 | 毕业纪念</title>
+  <title>照片授权 Photo Authorization | 毕业纪念</title>
   <style>
     :root {
       color-scheme: light;
@@ -49,6 +49,14 @@
       animation: title-fade-in 1.1s ease-out .12s forwards;
     }
 
+    h1 span {
+      display: block;
+      margin-top: 10px;
+      font-size: .42em;
+      font-weight: 500;
+      letter-spacing: .1em;
+    }
+
     p {
       max-width: 560px;
       margin: 0 auto;
@@ -58,6 +66,14 @@
       letter-spacing: .04em;
       opacity: 0;
       animation: copy-fade-in .9s ease-out .55s forwards;
+    }
+
+    p + p {
+      margin-top: 16px;
+    }
+
+    .english-copy {
+      font-size: clamp(15px, 2.5vw, 17px);
     }
 
     @keyframes title-fade-in {
@@ -93,8 +109,9 @@
 </head>
 <body>
   <main>
-    <h1>照片授权</h1>
-    <p>请确认是否同意将你的照片用于毕业纪念网页展示。授权仅用于本次毕业纪念；请根据自己的意愿填写授权表单。</p>
+    <h1>照片授权<span>Photo Authorization</span></h1>
+    <p>这几天我会自己做一个毕业小网站。如果你有任何一年级时的照片，欢迎通过 WhatsApp 联系我（温世谦）。</p>
+    <p class="english-copy">I'm putting together a small graduation website over the next few days. If you have any photos from Grade 1, please contact me on WhatsApp. — Wen Shiqian.</p>
   </main>
 </body>
 </html>
