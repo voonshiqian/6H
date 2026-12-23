@@ -27,7 +27,7 @@
     }
 
     main {
-      width: min(760px, 100%);
+      width: min(920px, 100%);
       padding: clamp(36px, 8vw, 76px) clamp(24px, 7vw, 68px);
       text-align: center;
     }
@@ -75,27 +75,73 @@
     }
 
     a {
+      color: #fff;
+      font-weight: 700;
+      text-underline-offset: 3px;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: #fff;
+    }
+
+    .scroll-prompt {
+      margin-top: 30px;
+      font-size: 15px;
+    }
+
+    .scroll-arrow {
+      display: block;
+      margin-top: 6px;
+      font-size: 28px;
+      line-height: 1;
+      animation: scroll-nudge 1.3s ease-in-out infinite;
+    }
+
+    .form-section {
+      margin: 42px auto 0;
+      scroll-margin-top: 24px;
+    }
+
+    .form-section iframe {
+      display: block;
+      width: 100%;
+      height: 1000px;
+      border: 0;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .form-fallback {
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    .contact-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 34px;
+      margin-top: 32px;
       padding: 13px 22px;
       border: 1px solid rgba(255, 255, 255, .6);
       border-radius: 999px;
       background: transparent;
-      color: #fff;
-      font-weight: 700;
       letter-spacing: .025em;
       text-decoration: none;
       transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
     }
 
-    a:hover,
-    a:focus-visible {
+    .contact-link:hover,
+    .contact-link:focus-visible {
       border-color: #fff;
       background: rgba(255, 255, 255, .1);
-      color: #fff;
       transform: translateY(-2px);
+    }
+
+    @keyframes scroll-nudge {
+      50% {
+        transform: translateY(5px);
+      }
     }
 
     @keyframes title-fade-in {
@@ -122,7 +168,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       h1,
-      p {
+      p,
+      .scroll-arrow {
         opacity: 1;
         animation: none;
       }
@@ -136,7 +183,17 @@
       <p>这几天我会自己做一个毕业小网站。如果你有任何一年级时的照片，欢迎联系我（温世谦）。</p>
       <p class="english-copy">I'm putting together a small graduation website over the next few days. If you have any photos from Grade 1, please get in touch. — VSQian.</p>
     </section>
-    <a href="https://wa.me/60116459921" target="_blank" rel="noopener noreferrer" aria-label="通过 WhatsApp 联系温世谦">WhatsApp · +60 11-6459 9921</a>
+    <p class="scroll-prompt">请向下滑动，填写下方表单。<br>Scroll down to complete the form below.<span class="scroll-arrow" aria-hidden="true">↓</span></p>
+    <section class="form-section" aria-label="照片授权表单 Photo Authorization Form">
+      <iframe
+        title="照片授权表单 Photo Authorization Form"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfuhVmxEEBw8bkRIhuSBjs4EKLHlsC-PmKuaeB2KUbkQ-J-qA/viewform?embedded=true"
+        loading="lazy">
+        此浏览器不支持内嵌表单。请<a href="https://docs.google.com/forms/d/e/1FAIpQLSfuhVmxEEBw8bkRIhuSBjs4EKLHlsC-PmKuaeB2KUbkQ-J-qA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">点击这里打开表单</a>。
+      </iframe>
+      <p class="form-fallback">如果表单无法显示，<a href="https://docs.google.com/forms/d/e/1FAIpQLSfuhVmxEEBw8bkRIhuSBjs4EKLHlsC-PmKuaeB2KUbkQ-J-qA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">点此打开表单</a>。</p>
+    </section>
+    <a class="contact-link" href="https://wa.me/60116459921" target="_blank" rel="noopener noreferrer" aria-label="通过 WhatsApp 联系温世谦">WhatsApp · +60 11-6459 9921</a>
   </main>
 </body>
 </html>
