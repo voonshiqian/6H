@@ -112,8 +112,8 @@
 </head>
 <body>
   <form id="photo-form">
-    <h2>提交照片 / Submit photos</h2>
-    <p class="intro">填写姓名并选择照片。照片会存入网站管理员的 Google Drive，提交时间和文件链接会记录在 Google 表格中。<br>Enter your name and choose photos. Files are stored in the site owner's Google Drive; the submission time and file links are saved in Google Sheets.</p>
+    <h2>提交照片和视频 / Submit photos and videos</h2>
+    <p class="intro">填写姓名并选择照片或视频。文件会存入网站管理员的 Google Drive，提交时间和文件链接会记录在 Google 表格中。<br>Enter your name and choose photos or videos. Files are stored in the site owner's Google Drive; the submission time and file links are saved in Google Sheets.</p>
 
     <label>
       姓名 / Name
@@ -121,26 +121,26 @@
     </label>
 
     <label>
-      照片 1 / Photo 1
-      <input type="file" name="photo1" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif">
+      照片或视频 1 / Photo or video 1
+      <input type="file" name="photo1" accept="image/*,video/*">
     </label>
     <label>
-      照片 2 / Photo 2
-      <input type="file" name="photo2" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif">
+      照片或视频 2 / Photo or video 2
+      <input type="file" name="photo2" accept="image/*,video/*">
     </label>
     <label>
-      照片 3 / Photo 3
-      <input type="file" name="photo3" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif">
+      照片或视频 3 / Photo or video 3
+      <input type="file" name="photo3" accept="image/*,video/*">
     </label>
     <label>
-      照片 4 / Photo 4
-      <input type="file" name="photo4" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif">
+      照片或视频 4 / Photo or video 4
+      <input type="file" name="photo4" accept="image/*,video/*">
     </label>
     <label>
-      照片 5 / Photo 5
-      <input type="file" name="photo5" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif">
+      照片或视频 5 / Photo or video 5
+      <input type="file" name="photo5" accept="image/*,video/*">
     </label>
-    <p class="hint">最多 5 张，每张不超过 5 MB，合计不超过 20 MB。 / Up to 5 photos, 5 MB each, 20 MB total.</p>
+    <p class="hint">最多 5 个文件，每个不超过 10 MB，合计不超过 30 MB。 / Up to 5 files, 10 MB each, 30 MB total.</p>
 
     <label>
       补充说明（选填） / Note (optional)
@@ -159,8 +159,8 @@
     const form = document.getElementById("photo-form");
     const button = document.getElementById("submit-button");
     const status = document.getElementById("status");
-    const maxFileBytes = 5 * 1024 * 1024;
-    const maxTotalBytes = 20 * 1024 * 1024;
+    const maxFileBytes = 10 * 1024 * 1024;
+    const maxTotalBytes = 30 * 1024 * 1024;
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -172,15 +172,15 @@
         return total + file.size;
       }, 0);
       if (files.length === 0) {
-        status.textContent = "请至少选择一张照片。 / Select at least one photo.";
+        status.textContent = "请至少选择一张照片或一个视频。 / Select at least one photo or video.";
         return;
       }
       if (files.some(function (file) { return file.size > maxFileBytes; })) {
-        status.textContent = "每张照片不能超过 5 MB。 / Each photo must be 5 MB or less.";
+        status.textContent = "每个文件不能超过 10 MB。 / Each file must be 10 MB or less.";
         return;
       }
       if (totalBytes > maxTotalBytes) {
-        status.textContent = "照片合计不能超过 20 MB。 / Photos must total 20 MB or less.";
+        status.textContent = "所有文件合计不能超过 30 MB。 / All files must total 30 MB or less.";
         return;
       }
       if (!window.google || !google.script || !google.script.run) {
@@ -201,7 +201,7 @@
             });
           };
           reader.onerror = function () {
-            reject(new Error("照片读取失败，请重试。"));
+            reject(new Error("文件读取失败，请重试。"));
           };
           reader.readAsDataURL(file);
         });
@@ -215,8 +215,8 @@
         google.script.run
           .withSuccessHandler(function (result) {
             form.reset();
-            status.textContent = "已收到 " + result.fileCount + " 张照片，谢谢！ / Received " +
-              result.fileCount + " photo(s). Thank you!";
+            status.textContent = "已收到 " + result.fileCount + " 个文件，谢谢！ / Received " +
+              result.fileCount + " file(s). Thank you!";
             button.disabled = false;
           })
           .withFailureHandler(function (error) {
@@ -227,7 +227,7 @@
           })
           .submitPhotoForm(payload);
       }).catch(function (error) {
-        status.textContent = error.message || "照片读取失败，请重试。";
+        status.textContent = error.message || "文件读取失败，请重试。";
         button.disabled = false;
       });
     });

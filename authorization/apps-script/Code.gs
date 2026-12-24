@@ -1,9 +1,9 @@
 const CONFIG = {
   sheetName: "提交记录",
-  folderName: "毕业网页照片",
+  folderName: "毕业网页照片和视频",
   maxFiles: 5,
-  maxFileBytes: 5 * 1024 * 1024,
-  maxTotalBytes: 20 * 1024 * 1024,
+  maxFileBytes: 10 * 1024 * 1024,
+  maxTotalBytes: 30 * 1024 * 1024,
   maxNameLength: 80,
   maxNoteLength: 1000,
   allowedTypes: [
@@ -12,19 +12,24 @@ const CONFIG = {
     "image/webp",
     "image/gif",
     "image/heic",
-    "image/heif"
+    "image/heif",
+    "video/mp4",
+    "video/quicktime",
+    "video/webm",
+    "video/x-msvideo",
+    "video/x-m4v"
   ]
 };
 
 function doGet() {
   return HtmlService.createHtmlOutputFromFile("form")
-    .setTitle("毕业照片提交")
+    .setTitle("毕业照片和视频提交")
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function setup() {
   ensureStorage();
-  return "设置完成。表格已准备好，照片会保存在你的 Google Drive 文件夹中。";
+  return "设置完成。表格已准备好，照片和视频会保存在你的 Google Drive 文件夹中。";
 }
 
 function ensureStorage() {
@@ -38,7 +43,7 @@ function ensureStorage() {
     sheet = spreadsheet.insertSheet(CONFIG.sheetName);
   }
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["提交时间", "姓名", "说明", "照片名称", "照片链接"]);
+    sheet.appendRow(["提交时间", "姓名", "说明", "媒体名称", "媒体链接"]);
   }
 
   const properties = PropertiesService.getScriptProperties();
@@ -81,12 +86,12 @@ function submitPhotoForm(payload) {
       return;
     }
     if (size > CONFIG.maxFileBytes) {
-      throw new Error("每张照片不能超过 5 MB。");
+      throw new Error("每个文件不能超过 10 MB。");
     }
 
     const contentType = String(photo.type || "").toLowerCase();
     if (CONFIG.allowedTypes.indexOf(contentType) === -1) {
-      throw new Error("请只上传 JPG、PNG、WEBP、GIF 或 HEIC 照片。");
+      throw new Error("请只上传照片或支持的视频文件。");
     }
 
     totalBytes += size;
@@ -98,10 +103,10 @@ function submitPhotoForm(payload) {
   });
 
   if (uploads.length === 0) {
-    throw new Error("请至少选择一张照片。");
+    throw new Error("请至少选择一张照片或一个视频。");
   }
   if (totalBytes > CONFIG.maxTotalBytes) {
-    throw new Error("所有照片合计不能超过 20 MB。");
+    throw new Error("所有文件合计不能超过 30 MB。");
   }
 
   const storage = ensureStorage();
