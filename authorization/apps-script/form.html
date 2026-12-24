@@ -54,7 +54,6 @@
     }
 
     input[type="text"],
-    textarea,
     input[type="file"] {
       display: block;
       width: 100%;
@@ -65,11 +64,6 @@
       background: #000;
       color: #fff;
       font: inherit;
-    }
-
-    textarea {
-      min-height: 90px;
-      resize: vertical;
     }
 
     .hint {
@@ -142,11 +136,6 @@
     </label>
     <p class="hint">最多 5 个文件，每个不超过 10 MB，合计不超过 30 MB。 / Up to 5 files, 10 MB each, 30 MB total.</p>
 
-    <label>
-      补充说明（选填） / Note (optional)
-      <textarea name="note" maxlength="1000"></textarea>
-    </label>
-
     <div class="trap" aria-hidden="true">
       <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     </div>
@@ -208,7 +197,6 @@
       })).then(function (photos) {
         const payload = {
           name: form.elements.name.value,
-          note: form.elements.note.value,
           website: form.elements.website.value,
           photos: photos
         };

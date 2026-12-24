@@ -5,7 +5,6 @@ const CONFIG = {
   maxFileBytes: 10 * 1024 * 1024,
   maxTotalBytes: 30 * 1024 * 1024,
   maxNameLength: 80,
-  maxNoteLength: 1000,
   allowedTypes: [
     "image/jpeg",
     "image/png",
@@ -43,7 +42,7 @@ function ensureStorage() {
     sheet = spreadsheet.insertSheet(CONFIG.sheetName);
   }
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["提交时间", "姓名", "说明", "媒体名称", "媒体链接"]);
+    sheet.appendRow(["提交时间", "姓名", "媒体名称", "媒体链接"]);
   }
 
   const properties = PropertiesService.getScriptProperties();
@@ -65,15 +64,10 @@ function submitPhotoForm(payload) {
   }
 
   const name = String(payload.name || "").trim();
-  const note = String(payload.note || "").trim();
   const photos = Array.isArray(payload.photos) ? payload.photos : [];
   if (!name || name.length > CONFIG.maxNameLength) {
     throw new Error("请填写姓名（最多 80 个字符）。");
   }
-  if (note.length > CONFIG.maxNoteLength) {
-    throw new Error("说明最多 1000 个字符。");
-  }
-
   const uploads = [];
   let totalBytes = 0;
   photos.slice(0, CONFIG.maxFiles).forEach(function (photo) {
@@ -132,7 +126,6 @@ function submitPhotoForm(payload) {
     storage.sheet.appendRow([
       new Date(),
       safeCell(name),
-      safeCell(note),
       savedFiles.map(function (file) { return safeCell(file.getName()); }).join("\n"),
       savedFiles.map(function (file) { return file.getUrl(); }).join("\n")
     ]);
