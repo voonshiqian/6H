@@ -1,0 +1,17 @@
+---
+---
+[
+{% assign photo_files = site.static_files | where_exp: "file", "file.path contains '/images/1H/' or file.path contains '/images/2H/' or file.path contains '/images/3H/' or file.path contains '/images/4H/' or file.path contains '/images/5H/' or file.path contains '/images/6H/' | where_exp: "file", "file.extname == '.avif' or file.extname == '.bmp' or file.extname == '.gif' or file.extname == '.jpg' or file.extname == '.jpeg' or file.extname == '.png' or file.extname == '.webp'" | sort: "path" %}
+{% for file in photo_files %}
+  {% assign normalized_path = file.path | remove_first: "/" %}
+  {% assign path_parts = normalized_path | split: "/" %}
+  {% assign grade = path_parts[1] %}
+  {% assign kind = "static" %}
+  {% if normalized_path contains "/action/" or path_parts[2] == "action" %}
+    {% assign kind = "action" %}
+  {% endif %}
+  {% assign file_name = path_parts | last %}
+  {% unless forloop.first %},{% endunless %}
+  {"grade":{{ grade | jsonify }},"kind":{{ kind | jsonify }},"name":{{ file_name | jsonify }},"url":{{ file.path | relative_url | jsonify }}}
+{% endfor %}
+]

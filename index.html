@@ -575,10 +575,12 @@ const lib = { photos: [], videos: [], music: [] };
 const SUPABASE_URL = 'https://bajjdevbrxspucypptpv.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_BU-NpmCjrvSi2iLzUdD4xw_gTxbSPEG';
 const STORAGE_BUCKET = 'graduation-files';
+const PHOTO_MANIFEST_URL = 'photo-manifest.json';
 const SUPABASE_SESSION_KEY = 'graduation-supabase-session';
 let supabaseSession = null;
 try { supabaseSession = JSON.parse(sessionStorage.getItem(SUPABASE_SESSION_KEY) || 'null'); }
 catch (error) { console.warn('读取 Supabase 会话失败', error); }
+let repositoryPhotoManifestPromise = null;
 let photoItems = [];
 let currentGalleryGrade = '';
 let galleryIndex = 0;
@@ -818,6 +820,22 @@ async function listClassPhotos(grade, kind) {
   });
 }
 
+async function listRepositoryClassPhotos(grade, kind) {
+  if (!repositoryPhotoManifestPromise) {
+    repositoryPhotoManifestPromise = fetch(PHOTO_MANIFEST_URL).then(async response => {
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || `Photo manifest returned ${response.status}`);
+      if (!Array.isArray(data)) throw new Error('Photo manifest has an invalid format');
+      return data;
+    }).catch(error => {
+      repositoryPhotoManifestPromise = null;
+      throw error;
+    });
+  }
+  const photos = await repositoryPhotoManifestPromise;
+  return photos.filter(photo => photo.grade === grade && photo.kind === kind);
+}
+
 async function chooseClass(grade) {
   currentGalleryGrade = grade;
   galleryRequest++;
@@ -840,12 +858,30 @@ async function chooseClass(grade) {
 
   setGalleryStatus(document.documentElement.lang === 'en' ? `Loading ${grade} photos…` : `正在加载 ${grade} 照片…`);
   try {
-    const [still, action] = await Promise.all([
-      listClassPhotos(grade, 'static'),
-      listClassPhotos(grade, 'action')
+    const [repositoryStill, repositoryAction] = await Promise.all([
+      listRepositoryClassPhotos(grade, 'static'),
+      listRepositoryClassPhotos(grade, 'action')
     ]);
     if (request !== galleryRequest) return;
-    photoItems = interleavePhotos(still, action);
+    let uploadedStill = [];
+    let uploadedAction = [];
+    let uploadWarning = '';
+    try {
+      [uploadedStill, uploadedAction] = await Promise.all([
+        listClassPhotos(grade, 'static'),
+        listClassPhotos(grade, 'action')
+      ]);
+    } catch (error) {
+      console.error('Supabase 照片加载失败', error);
+      uploadWarning = document.documentElement.lang === 'en'
+        ? ' Supabase uploads could not be loaded.'
+        : ' Supabase 上传照片暂时无法加载。';
+    }
+    if (request !== galleryRequest) return;
+    photoItems = interleavePhotos(
+      [...repositoryStill, ...uploadedStill],
+      [...repositoryAction, ...uploadedAction]
+    );
     if (!photoItems.length) {
       setGalleryStatus(document.documentElement.lang === 'en'
         ? `No photos in ${grade} yet.`
@@ -876,8 +912,8 @@ async function chooseClass(grade) {
     $('gallery-stage').hidden = false;
     selectGalleryPhoto(0);
     setGalleryStatus(document.documentElement.lang === 'en'
-      ? `${photoItems.length} photos · alternating still and action photos automatically`
-      : `${photoItems.length} 张照片 · 静态照与动作照自动交替展示`);
+      ? `${photoItems.length} photos · alternating still and action photos automatically.${uploadWarning}`
+      : `${photoItems.length} 张照片 · 静态照与动作照自动交替展示。${uploadWarning}`);
     if (photoItems.length > 1) photoTimer = window.setInterval(() => selectGalleryPhoto(galleryIndex + 1), 5000);
   } catch (error) {
     if (request !== galleryRequest) return;
