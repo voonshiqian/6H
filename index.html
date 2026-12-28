@@ -84,29 +84,75 @@
   figure video { cursor: default; }
   figcaption { padding: 10px; font-size: 14px; }
   .empty-box { grid-column: 1 / -1; padding: 50px 20px; color: #9ca3af; background: rgba(255,255,255,.6); border-radius: 14px; }
-  .photo-library-heading { margin: 4px 0 8px; }
-  .photo-library-heading h2 { margin-bottom: 0; }
-  .photo-library-heading p { margin-top: 6px; color: #6b7280; }
-  .film-symbol { margin: 8px 0 18px; font-size: clamp(54px, 10vw, 82px); }
-  .class-picker { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-  .class-btn, .gallery-nav {
-    border: 0; border-radius: 999px; padding: 10px 18px; color: #4f46e5;
-    background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.08); cursor: pointer;
+  #page-main { background: #000; color: #fff; }
+  #page-main .main-wrap { max-width: 1800px; }
+  #page-main .main-wrap h2, #page-main .photo-library-heading p { color: #fff; }
+  #page-main .photo-library-heading { margin: 4px 0 8px; }
+  #page-main .photo-library-heading h2 { margin-bottom: 0; }
+  #page-main .photo-library-heading p { margin-top: 6px; }
+  #page-main .tab-btn { color: #fff; background: #171717; }
+  #page-main .tab-btn.active { background: linear-gradient(135deg, #555, #999); }
+  #page-main .film-symbol { margin: 8px 0 18px; font-size: clamp(54px, 10vw, 82px); }
+  .class-carousel { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 24px auto 16px; }
+  .class-carousel-viewport { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .class-carousel-viewport::-webkit-scrollbar { display: none; }
+  .class-rail { display: flex; gap: 18px; }
+  .class-btn {
+    flex: 0 0 calc((100% - 36px) / 3); min-width: 0; padding: 0 0 12px; border: 0;
+    color: #fff; background: transparent; cursor: pointer; scroll-snap-align: start;
     font: inherit; font-weight: 700;
   }
-  .class-btn.active { color: #fff; background: linear-gradient(135deg, #4f46e5, #7c3aed); }
-  #photo-gallery-status { min-height: 24px; margin: 10px 0 18px; color: #6b7280; }
-  .gallery-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0 auto 20px; }
-  .gallery-stage[hidden] { display: none; }
-  .gallery-current { min-width: 0; }
-  .gallery-current img { display: block; width: 100%; max-height: 62vh; min-height: 220px; object-fit: contain; border-radius: 16px; background: rgba(31,41,55,.9); cursor: zoom-in; }
-  .gallery-current figcaption { color: #4b5563; }
-  .gallery-nav { width: 44px; height: 44px; padding: 0; font-size: 22px; }
-  .photo-thumbnails figure { cursor: pointer; }
-  .photo-thumbnails figure img { height: 150px; }
+  .class-photo-frame {
+    position: relative; display: block; aspect-ratio: 1.12; padding: 16px;
+    border: 1px solid #494741; background: repeating-linear-gradient(90deg, #25241f 0 18px, #2d2c26 18px 20px);
+    box-shadow: 0 5px 16px rgba(0,0,0,.45); transition: transform .2s, border-color .2s;
+  }
+  .class-photo-frame::before, .class-photo-frame::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 7px;
+    background: repeating-linear-gradient(90deg, transparent 0 32px, #000 32px 47px, transparent 47px 78px);
+  }
+  .class-photo-frame::before { top: 0; }
+  .class-photo-frame::after { bottom: 0; }
+  .class-photo-frame img, .class-photo-empty {
+    display: block; width: 100%; height: 100%; object-fit: cover; background: #fff;
+  }
+  .class-photo-frame img[hidden] { display: none; }
+  .class-photo-frame img { filter: grayscale(1); }
+  .class-photo-empty { color: #777; }
+  .class-name { display: block; padding-top: 12px; font-size: clamp(20px, 3vw, 30px); }
+  .class-btn:hover .class-photo-frame { transform: translateY(-4px); }
+  .class-btn.active .class-photo-frame { border: 3px solid #fff; }
+  .class-btn:focus-visible, .gallery-nav:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  #photo-gallery-status { min-height: 24px; margin: 10px 0 18px; color: #d1d5db; }
+  #page-main .gallery-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin: 0 auto 20px; }
+  #page-main .gallery-stage[hidden] { display: none; }
+  .gallery-current { min-width: 0; background: #111; }
+  .gallery-current img { display: block; width: 100%; max-height: 62vh; min-height: 220px; object-fit: contain; border-radius: 16px; background: #111; cursor: zoom-in; filter: grayscale(1); }
+  #page-main .gallery-current figcaption { color: #fff; }
+  .gallery-nav { width: 44px; height: 44px; padding: 0; font-size: 22px; color: #fff; border: 1px solid #777; border-radius: 50%; background: #171717; cursor: pointer; }
+  .gallery-nav:disabled { opacity: .35; cursor: default; }
+  #page-main .photo-thumbnails figure { cursor: pointer; color: #fff; background: #151515; }
+  .photo-thumbnails figure img { height: 150px; filter: grayscale(1); }
   .photo-thumbnails figure:hover { transform: translateY(-2px); }
+  #lightbox img { filter: grayscale(1); }
+  @media (max-width: 900px) {
+    .class-carousel { gap: 8px; }
+    .class-rail { gap: 12px; }
+    .class-btn { flex-basis: calc((100% - 24px) / 3); }
+    .class-photo-frame { padding: 12px; }
+  }
+  @media (max-width: 560px) {
+    .class-btn { flex-basis: calc((100% - 12px) / 2); }
+    .class-photo-frame { padding: 9px; }
+  }
+  @media (max-width: 380px) {
+    .class-btn { flex-basis: 100%; }
+  }
+  .class-btn, .gallery-nav {
+    font-family: inherit;
+  }
   @media (max-width: 520px) {
-    .gallery-stage { gap: 6px; }
+    #page-main .gallery-stage { gap: 6px; }
     .gallery-nav { width: 36px; height: 36px; }
     .gallery-current img { min-height: 180px; }
   }
@@ -434,13 +480,37 @@
 
     <div class="view active" id="view-photos">
       <div class="film-symbol" aria-hidden="true">🎞️</div>
-      <div class="class-picker" id="class-picker" aria-label="选择班级">
-        <button class="class-btn" type="button" data-grade="1H">1H</button>
-        <button class="class-btn" type="button" data-grade="2H">2H</button>
-        <button class="class-btn" type="button" data-grade="3H">3H</button>
-        <button class="class-btn" type="button" data-grade="4H">4H</button>
-        <button class="class-btn" type="button" data-grade="5H">5H</button>
-        <button class="class-btn" type="button" data-grade="6H">6H</button>
+      <div class="class-carousel" id="class-picker" aria-label="选择班级">
+        <button class="gallery-nav" id="class-prev" type="button" aria-label="上一页">‹</button>
+        <div class="class-carousel-viewport" id="class-carousel-viewport">
+          <div class="class-rail" id="class-rail">
+            <button class="class-btn" type="button" data-grade="1H" aria-pressed="false">
+              <span class="class-photo-frame"><span class="class-photo-empty"></span><img alt="" hidden></span>
+              <span class="class-name">1H</span>
+            </button>
+            <button class="class-btn" type="button" data-grade="2H" aria-pressed="false">
+              <span class="class-photo-frame"><span class="class-photo-empty"></span><img alt="" hidden></span>
+              <span class="class-name">2H</span>
+            </button>
+            <button class="class-btn" type="button" data-grade="3H" aria-pressed="false">
+              <span class="class-photo-frame"><span class="class-photo-empty"></span><img alt="" hidden></span>
+              <span class="class-name">3H</span>
+            </button>
+            <button class="class-btn" type="button" data-grade="4H" aria-pressed="false">
+              <span class="class-photo-frame"><span class="class-photo-empty"></span><img alt="" hidden></span>
+              <span class="class-name">4H</span>
+            </button>
+            <button class="class-btn" type="button" data-grade="5H" aria-pressed="false">
+              <span class="class-photo-frame"><span class="class-photo-empty"></span><img alt="" hidden></span>
+              <span class="class-name">5H</span>
+            </button>
+            <button class="class-btn" type="button" data-grade="6H" aria-pressed="false">
+              <span class="class-photo-frame"><span class="class-photo-empty"></span><img alt="" hidden></span>
+              <span class="class-name">6H</span>
+            </button>
+          </div>
+        </div>
+        <button class="gallery-nav" id="class-next" type="button" aria-label="下一页">›</button>
       </div>
       <p id="photo-gallery-status" role="status">请选择班级查看照片</p>
       <div class="gallery-stage" id="gallery-stage" hidden>
@@ -836,6 +906,26 @@ async function listRepositoryClassPhotos(grade, kind) {
   return photos.filter(photo => photo.grade === grade && photo.kind === kind);
 }
 
+async function loadClassPreviews() {
+  try {
+    const [stillPhotos, actionPhotos] = await Promise.all([
+      Promise.all(['1H', '2H', '3H', '4H', '5H', '6H'].map(grade => listRepositoryClassPhotos(grade, 'static'))),
+      Promise.all(['1H', '2H', '3H', '4H', '5H', '6H'].map(grade => listRepositoryClassPhotos(grade, 'action')))
+    ]);
+    document.querySelectorAll('.class-btn').forEach((button, index) => {
+      const photo = stillPhotos[index][0] || actionPhotos[index][0];
+      if (!photo) return;
+      const image = button.querySelector('.class-photo-frame img');
+      image.src = photo.url;
+      image.alt = `${button.dataset.grade} photo preview`;
+      image.hidden = false;
+      button.querySelector('.class-photo-empty').hidden = true;
+    });
+  } catch (error) {
+    console.error('班级照片预览加载失败', error);
+  }
+}
+
 async function chooseClass(grade) {
   currentGalleryGrade = grade;
   galleryRequest++;
@@ -848,14 +938,6 @@ async function chooseClass(grade) {
     button.classList.toggle('active', button.dataset.grade === grade);
     button.setAttribute('aria-pressed', button.dataset.grade === grade ? 'true' : 'false');
   });
-  if (grade === '1H') {
-    const message = document.documentElement.lang === 'en'
-      ? 'No photos for 1H yet. Please check back later.'
-      : '1H 目前还没有照片，请稍后再来看看。';
-    setGalleryStatus(message);
-    return;
-  }
-
   setGalleryStatus(document.documentElement.lang === 'en' ? `Loading ${grade} photos…` : `正在加载 ${grade} 照片…`);
   try {
     const [repositoryStill, repositoryAction] = await Promise.all([
@@ -924,6 +1006,21 @@ async function chooseClass(grade) {
 
 document.querySelectorAll('.class-btn').forEach(button =>
   button.addEventListener('click', () => chooseClass(button.dataset.grade)));
+$('class-prev').addEventListener('click', () => {
+  $('class-carousel-viewport').scrollBy({ left: -$('class-carousel-viewport').clientWidth, behavior: 'smooth' });
+});
+$('class-next').addEventListener('click', () => {
+  $('class-carousel-viewport').scrollBy({ left: $('class-carousel-viewport').clientWidth, behavior: 'smooth' });
+});
+function updateClassCarouselButtons() {
+  const viewport = $('class-carousel-viewport');
+  $('class-prev').disabled = viewport.scrollLeft <= 0;
+  $('class-next').disabled = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 1;
+}
+$('class-carousel-viewport').addEventListener('scroll', updateClassCarouselButtons, { passive: true });
+window.addEventListener('resize', updateClassCarouselButtons);
+updateClassCarouselButtons();
+loadClassPreviews();
 $('gallery-current-img').addEventListener('click', () => {
   if (photoItems[galleryIndex]) openLightbox(photoItems[galleryIndex]);
 });
@@ -1285,6 +1382,7 @@ function handleMusicRemoved(idx) {
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   $(id).classList.add('active');
+  if (id === 'page-main') requestAnimationFrame(updateClassCarouselButtons);
   if (id !== 'page-main') stopPhotoTimer();
   const onLanguagePage = id === 'page-language';
   $('admin-entry-wrap').classList.toggle('language-visible', onLanguagePage);
@@ -1306,9 +1404,11 @@ function applyLanguage(language) {
     document.querySelector('.tab-btn[data-view="photos"]').textContent = '🖼️ Photos';
     document.querySelector('.tab-btn[data-view="videos"]').textContent = '🎬 Videos';
     document.querySelector('.tab-btn[data-view="messages"]').textContent = '💬 Guestbook';
-    $('page-subtitle').textContent = 'Capturing the little moments';
+    $('page-subtitle').textContent = 'Class memories, captured together';
     if (!currentGalleryGrade) setGalleryStatus('Choose a class to view photos');
     $('class-picker').setAttribute('aria-label', 'Choose a class');
+    $('class-prev').setAttribute('aria-label', 'Previous classes');
+    $('class-next').setAttribute('aria-label', 'Next classes');
     $('lightbox-download').textContent = '⬇️ Download photo';
     $('admin-hint').textContent = 'Sign in with the Supabase administrator account';
     $('admin-enter-btn').textContent = 'Administrator sign in';
@@ -1325,9 +1425,11 @@ function applyLanguage(language) {
     document.querySelector('.tab-btn[data-view="photos"]').textContent = '🖼️ 照片';
     document.querySelector('.tab-btn[data-view="videos"]').textContent = '🎬 视频';
     document.querySelector('.tab-btn[data-view="messages"]').textContent = '💬 留言板';
-    $('page-subtitle').textContent = '记录我们的点点滴滴';
+    $('page-subtitle').textContent = '记录各班同学们的照片';
     if (!currentGalleryGrade) setGalleryStatus('请选择班级查看照片');
     $('class-picker').setAttribute('aria-label', '选择班级');
+    $('class-prev').setAttribute('aria-label', '上一页班级');
+    $('class-next').setAttribute('aria-label', '下一页班级');
     $('lightbox-download').textContent = '⬇️ 下载照片';
     $('admin-hint').textContent = '使用 Supabase 管理员账号登录';
     $('admin-enter-btn').textContent = '管理员登录';
