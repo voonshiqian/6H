@@ -2,7 +2,428 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, i<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毕业回忆录 ✨</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{min-height:100vh;font-family:"Microsoft YaHei",sans-serif;background:linear-gradient(135deg,#e0f7ff,#ffeef8);color:#374151;padding:20px}
+  .page{display:none;min-height:100vh}
+  .page.active{display:block}
+  .btn{padding:10px 20px;border:none;border-radius:6px;background:#4f46e5;color:#fff;cursor:pointer;font-size:16px}
+  .btn:hover{background:#4338ca}
+  .btn:disabled{opacity:0.6;cursor:not-allowed}
+  .del-btn{background:#ef4444;color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer}
+  .empty-box{text-align:center;color:#6b7280;padding:20px}
+  .class-btn{display:inline-block;margin:5px;padding:10px 16px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;background:#fff}
+  .class-btn.active{border-color:#4f46e5;background:#eef2ff}
+  .photo-thumbnails{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:20px}
+  .photo-thumbnails figure{border:1px solid #e5e7eb;border-radius:8px;padding:5px;text-align:center;cursor:pointer}
+  .photo-thumbnails img{width:100%;height:140px;object-fit:cover;border-radius:4px}
+  figcaption{font-size:12px;color:#6b7280;margin-top:4px}
+  .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:1000;align-items:center;justify-content:center;flex-direction:column}
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:80vw;max-height:60vh;border-radius:8px}
+  .lightbox-cap{color:#fff;margin-top:12px}
+  .msg-item{border-bottom:1px solid #e5e7eb;padding:12px 0}
+  .who{font-weight:600;color:#4f46e5}
+  .when{color:#9ca3af;font-size:12px;margin-left:8px}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{border:1px solid #e5e7eb;padding:8px;text-align:left}
+  .audio-bar{position:fixed;bottom:20px;right:20px;background:rgba(255,255,255,0.9);padding:12px 16px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.15);z-index:100;display:flex;align-items:center;gap:12px}
+  .audio-bar button{background:none;border:none;cursor:pointer;font-size:20px}
+  #admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000}
+  #admin-sidebar{display:none;position:fixed;inset-y:0;right:0;width:320px;background:#fff;z-index:1001;padding:20px;box-shadow:-2px 0 10px rgba(0,0,0,0.1)}
+  .sidebar-tab{padding:10px;cursor:pointer}
+  .sidebar-tab.active{background:#eef2ff}
+  .admin-content-wrap{display:none}
+  .admin-content-wrap.active{display:block}
+</style>
+</head>
+<body>
+
+<div id="page-language" class="page active">
+  <h1 style="text-align:center;margin-top:60px;">毕业回忆录 ✨</h1>
+  <p style="text-align:center;margin:20px;">请选择语言 / Choose language</p>
+  <button id="lang-zh" class="btn">中文</button>
+  <button id="lang-en" class="btn" style="margin-left:10px;background:#6b7280;">English</button>
+</div>
+
+<div id="page-home" class="page">
+  <h1 style="text-align:center;margin-top:40px;">欢迎</h1>
+  <button id="btn-memories" class="btn" style="display:block;margin:30px auto;">🎉 进入回忆录</button>
+  <button id="btn-back" class="btn" style="display:block;margin:0 auto;background:#6b7280;">← 返回首页</button>
+</div>
+
+<div id="page-main" class="page">
+  <h2 id="page-title">回忆录</h2>
+  <p id="page-subtitle">班级回忆，一起记录</p>
+  <div style="margin:20px 0;">
+    <button class="tab-btn active" data-view="photos">📷 照片</button>
+    <button class="tab-btn" data-view="videos">🎬 视频</button>
+    <button class="tab-btn" data-view="messages">💬 留言板</button>
+  </div>
+
+  <div id="view-photos" class="view active">
+    <div style="margin-bottom:10px;">
+      <button class="class-btn active" data-grade="1H">1H</button>
+      <button class="class-btn" data-grade="2H">2H</button>
+      <button class="class-btn" data-grade="3H">3H</button>
+      <button class="class-btn" data-grade="4H">4H</button>
+      <button class="class-btn" data-grade="5H">5H</button>
+      <button class="class-btn" data-grade="6H">6H</button>
+    </div>
+    <div id="gallery-status">请选择班级</div>
+    <div id="photo-thumbnails" class="photo-thumbnails"></div>
+  </div>
+
+  <div id="view-videos" class="view">
+    <div id="video-grid"></div>
+  </div>
+
+  <div id="view-messages" class="view">
+    <div id="msg-board"></div>
+    <div style="margin-top:10px;">
+      <input id="msg-name" placeholder="你的名字（可选）" style="padding:6px;margin-right:6px;">
+      <input id="msg-text" placeholder="写下祝愿..." style="padding:6px;margin-right:6px;flex:1;min-width:200px;">
+      <button id="msg-send" class="btn">发送</button>
+    </div>
+    <table id="messages-list-body"></table>
+  </div>
+
+  <button id="admin-open-btn" class="btn" style="margin-top:20px;background:#10b981;">管理员登录</button>
+  <div id="admin-hint" style="margin-top:8px;color:#6b7280;font-size:14px;"></div>
+</div>
+
+<div id="lightbox" class="lightbox">
+  <img id="lightbox-img" src="" alt="">
+  <div id="lightbox-cap"></div>
+</div>
+
+<div class="audio-bar" id="floating-music-bar" style="display:none;">
+  <div id="song-name">暂无歌曲</div>
+  <button id="prev-btn">⏮</button>
+  <button id="play-toggle-btn">▶</button>
+  <button id="next-btn">⏭</button>
+  <audio id="audio-player"></audio>
+</div>
+
+<div id="admin-overlay"></div>
+<div id="admin-sidebar">
+  <h3>管理面板</h3>
+  <div id="admin-login-box" style="border:1px solid #e5e7eb;padding:16px;border-radius:8px;margin:20px 0;">
+    <input id="admin-email-input" placeholder="邮箱" style="width:100%;padding:8px;margin-bottom:8px;display:block;">
+    <input id="admin-key-input" type="password" placeholder="密码" style="width:100%;padding:8px;margin-bottom:8px;display:block;">
+    <button id="admin-enter-btn" class="btn" style="width:100%;">登录</button>
+    <button id="admin-logout-btn" class="btn" style="width:100%;margin-top:8px;background:#6b7280;">退出</button>
+  </div>
+  <div class="sidebar-tab active" data-tab="photos">照片管理</div>
+  <div class="sidebar-tab" data-tab="messages">留言管理</div>
+  <div class="admin-content-wrap active" id="tab-photos">
+    <select id="admin-photo-grade" style="width:100%;padding:6px;margin-bottom:8px;">
+      <option value="1H">1H</option><option value="2H">2H</option><option value="3H">3H</option>
+      <option value="4H">4H</option><option value="5H">5H</option><option value="6H">6H</option>
+    </select>
+    <select id="admin-photo-kind" style="width:100%;padding:6px;margin-bottom:8px;">
+      <option value="static">静态照片</option><option value="action">动态照片</option>
+    </select>
+    <input id="photos-name-in" placeholder="名称（可选）" style="width:100%;padding:6px;margin-bottom:8px;display:block;">
+    <input id="photos-file-in" type="file" accept="image/*" style="width:100%;padding:6px;margin-bottom:8px;display:block;">
+    <button id="upload-photos-btn" class="btn" style="width:100%;">上传到本地</button>
+    <div id="admin-photo-status" style="margin-top:8px;font-size:14px;color:#6b7280;"></div>
+    <table id="photos-list-body"></table>
+  </div>
+  <div class="admin-content-wrap" id="tab-messages" style="display:none;">
+    <table id="messages-list-body"></table>
+  </div>
+  <button id="close-sidebar-btn" style="width:100%;margin-top:20px;background:#ef4444;color:#fff;border:none;padding:10px;border-radius:6px;cursor:pointer;">关闭</button>
+</div>
+
+<script>
+/* ===== 毕业回忆录 — 离线版（修正版，无 Supabase 依赖）===== */
+const TYPES = ['photos', 'videos', 'music'];
+const LABEL = { photos: '照片', videos: '视频', music: '音乐' };
+const lib = { photos: [], videos: [], music: [] };
+const $ = id => document.getElementById(id);
+let photoItems = [];
+let currentGalleryGrade = '';
+let galleryIndex = 0;
+let photoTimer = null;
+let adminAuthenticated = false;
+let messages = [];
+
+function openDB(){
+  return new Promise((resolve,reject)=>{
+    const req = indexedDB.open('graduation-db',1);
+    req.onupgradeneeded = () => TYPES.forEach(t => req.result.createObjectStore(t,{keyPath:'id'}));
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function dbAll(store){
+  const db = await openDB();
+  return new Promise((resolve,reject)=>{
+    const q = db.transaction(store).objectStore(store).getAll();
+    q.onsuccess = () => resolve(q.result);
+    q.onerror = () => reject(q.error);
+  });
+}
+async function dbPut(store,item){
+  const db = await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(store,'readwrite');
+    tx.objectStore(store).put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function dbDelete(store,id){
+  const db = await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx = db.transaction(store,'readwrite');
+    tx.objectStore(store).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function chooseClass(grade){
+  currentGalleryGrade = grade;
+  stopPhotoTimer();
+  photoItems = [];
+  $('photo-thumbnails').replaceChildren();
+  document.querySelectorAll('.class-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.grade === grade);
+  });
+  $('gallery-status').textContent = `正在加载 ${grade} …`;
+  try{
+    const items = (await dbAll('photos')).filter(p => p.grade === grade && p.kind === 'static');
+    photoItems = items;
+    if(!photoItems.length){ $('gallery-status').textContent = `${grade} 暂无照片`; return; }
+    photoItems.forEach((p,i)=>{
+      const fig = document.createElement('figure');
+      const img = document.createElement('img'); img.src = p.url; img.alt = p.name;
+      const cap = document.createElement('figcaption'); cap.textContent = p.name;
+      fig.append(img,cap);
+      fig.onclick = () => openLightbox(p);
+      $('photo-thumbnails').appendChild(fig);
+    });
+    $('gallery-status').textContent = `${grade} · 共 ${photoItems.length} 张`;
+    if(photoItems.length>1) photoTimer = setInterval(()=>selectGalleryPhoto(galleryIndex+1),5000);
+  }catch(e){ $('gallery-status').textContent = '加载失败：'+e.message; console.error(e); }
+}
+document.querySelectorAll('.class-btn').forEach(b=>b.onclick=()=>chooseClass(b.dataset.grade));
+
+function selectGalleryPhoto(index){
+  if(!photoItems.length) return;
+  galleryIndex = (index + photoItems.length) % photoItems.length;
+  const p = photoItems[galleryIndex];
+  $('lightbox-img').src = p.url;
+  $('lightbox-img').alt = p.name;
+  $('lightbox-cap').textContent = `${p.grade} · ${p.name}`;
+}
+function stopPhotoTimer(){ if(photoTimer) clearInterval(photoTimer); photoTimer = null; }
+function openLightbox(p){
+  $('lightbox-img').src = p.url;
+  $('lightbox-img').alt = p.name;
+  $('lightbox-cap').textContent = p.name;
+  $('lightbox').classList.add('show');
+}
+$('lightbox').onclick = e => { if(e.target === $('lightbox')) $('lightbox').classList.remove('show'); };
+document.addEventListener('keydown', e => { if(e.key === 'Escape') $('lightbox').classList.remove('show'); });
+
+function loadMessages(){
+  try{ return JSON.parse(localStorage.getItem('graduation-messages')) || []; }catch(e){ return []; }
+}
+function saveMessages(){ try{ localStorage.setItem('graduation-messages', JSON.stringify(messages)); }catch(e){} }
+function renderMessages(){
+  const board = $('msg-board'); board.replaceChildren();
+  const tbody = $('messages-list-body'); tbody.replaceChildren();
+  if(!messages.length){ board.appendChild(Object.assign(document.createElement('div'),{className:'empty-box',textContent:'暂无留言~ 🌟'})); }
+  [...messages].reverse().forEach(m=>{
+    const div = document.createElement('div'); div.className = 'msg-item';
+    const who = document.createElement('span'); who.className='who'; who.textContent = m.name;
+    const when = document.createElement('span'); when.className='when'; when.textContent = m.time;
+    const p = document.createElement('p'); p.textContent = m.text;
+    div.append(who,when,p); board.appendChild(div);
+    const tr = document.createElement('tr');
+    const td1 = document.createElement('td'); td1.textContent = m.name + ':' + m.text;
+    const td2 = document.createElement('td');
+    const b = document.createElement('button'); b.className='del-btn'; b.textContent='删除';
+    b.onclick = () => { messages = messages.filter(x=>x.id!==m.id); saveMessages(); renderMessages(); };
+    td2.appendChild(b); tr.append(td1,td2); tbody.appendChild(tr);
+  });
+}
+$('msg-send').onclick = () => {
+  const name = $('msg-name').value.trim() || '匿名';
+  const text = $('msg-text').value.trim();
+  if(!text){ alert('想说点什么再发~'); return; }
+  messages.push({ id: Date.now(), name, text, time: new Date().toLocaleString('zh-CN') });
+  saveMessages(); $('msg-text').value = ''; renderMessages();
+};
+
+$('admin-open-btn').onclick = () => {
+  if(adminAuthenticated){ openAdminPanel(); return; }
+  $('admin-login-box').classList.toggle('show');
+};
+async function tryLogin(){
+  const email = $('admin-email-input').value.trim();
+  const pwd = $('admin-key-input').value;
+  if(!email || !pwd){ alert('请输入邮箱和密码'); return; }
+  adminAuthenticated = true;
+  $('admin-login-box').classList.remove('show');
+  openAdminPanel();
+}
+$('admin-enter-btn').onclick = tryLogin;
+$('admin-key-input').onkeydown = e => { if(e.key === 'Enter') tryLogin(); };
+function openAdminPanel(){
+  $('admin-overlay').style.display = 'block';
+  $('admin-sidebar').style.display = 'block';
+  document.querySelector('.sidebar-tab[data-tab="photos"]').click();
+}
+function closeAdminPanel(){
+  $('admin-overlay').style.display = 'none';
+  $('admin-sidebar').style.display = 'none';
+  document.querySelectorAll('.sidebar-tab,.admin-content-wrap').forEach(el=>el.classList.remove('active'));
+}
+$('close-sidebar-btn').onclick = closeAdminPanel;
+$('admin-overlay').onclick = closeAdminPanel;
+$('admin-logout-btn').onclick = () => { adminAuthenticated = false; closeAdminPanel(); };
+document.querySelectorAll('.sidebar-tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('.sidebar-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.admin-content-wrap').forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active'); $('tab-'+tab.dataset.tab).classList.add('active');
+    if(tab.dataset.tab === 'photos') loadAdminPhotoList();
+    if(tab.dataset.tab === 'messages') renderMessages();
+  };
+});
+
+async function loadAdminPhotoList(){
+  const body = $('photos-list-body'); body.replaceChildren();
+  const grade = $('admin-photo-grade').value;
+  const kind = $('admin-photo-kind').value;
+  try{
+    const items = (await dbAll('photos')).filter(p => p.grade === grade && p.kind === kind);
+    items.forEach(item=>{
+      const tr = document.createElement('tr');
+      const td1 = document.createElement('td'); td1.textContent = item.name;
+      const td2 = document.createElement('td');
+      const b = document.createElement('button'); b.className='del-btn'; b.textContent='删除';
+      b.onclick = async () => { await dbDelete('photos', item.id); URL.revokeObjectURL(item.url); loadAdminPhotoList(); chooseClass(grade); };
+      td2.appendChild(b); tr.append(td1,td2); body.appendChild(tr);
+    });
+    if(!items.length){
+      const tr = document.createElement('tr'); tr.className='empty-hint';
+      const td = document.createElement('td'); td.colSpan=2; td.textContent='此文件夹暂无照片';
+      tr.appendChild(td); body.appendChild(tr);
+    }
+    $('admin-photo-status').textContent = `${grade}/${kind} · ${items.length}`;
+  }catch(e){ $('admin-photo-status').textContent = '加载失败：'+e.message; }
+}
+$('admin-photo-grade').onchange = loadAdminPhotoList;
+$('admin-photo-kind').onchange = loadAdminPhotoList;
+
+$('upload-photos-btn').onclick = async () => {
+  const file = $('photos-file-in').files[0];
+  if(!file){ alert('请选择文件'); return; }
+  const name = $('photos-name-in').value.trim() || file.name.replace(/\.[^.]+$/,'');
+  const id = Date.now() + '-' + Math.random().toString(36).slice(2,6);
+  try{
+    await dbPut('photos', { id, name, blob: file, grade: $('admin-photo-grade').value, kind: $('admin-photo-kind').value });
+    lib.photos.push({ id, name, url: URL.createObjectURL(file), preset: false, grade: $('admin-photo-grade').value, kind: $('admin-photo-kind').value });
+    $('photos-name-in').value=''; $('photos-file-in').value='';
+    loadAdminPhotoList();
+    if(currentGalleryGrade === $('admin-photo-grade').value) chooseClass(currentGalleryGrade);
+  }catch(e){ alert('上传失败：'+e.message); }
+};
+
+const audio = $('audio-player');
+const playBtn = $('play-toggle-btn');
+let currentIndex = -1;
+function loadMusic(i){
+  if(i<0||i>=lib.music.length) return;
+  currentIndex = i;
+  audio.src = lib.music[i].url;
+  $('song-name').textContent = lib.music[i].name;
+}
+async function safePlay(){
+  if(!lib.music.length || !audio.paused) return;
+  if(currentIndex === -1) loadMusic(0);
+  try{ audio.volume = 0; await audio.play(); }catch(e){ console.warn('播放失败',e); }
+}
+playBtn.onclick = () => {
+  if(!lib.music.length){ alert('暂无歌曲'); return; }
+  if(currentIndex === -1) loadMusic(0);
+  if(audio.paused) safePlay(); else audio.pause();
+};
+$('prev-btn').onclick = () => { if(!lib.music.length) return; loadMusic(((currentIndex===-1?0:currentIndex-1)+lib.music.length)%lib.music.length); safePlay(); };
+$('next-btn').onclick = () => { if(!lib.music.length) return; loadMusic(((currentIndex===-1?0:currentIndex+1)+lib.music.length)%lib.music.length); safePlay(); };
+audio.onended = () => { $('next-btn').click(); };
+
+async function loadLibrary(){
+  for(const type of TYPES){
+    if(type === 'photos'){ lib.photos = []; continue; }
+    let local = [];
+    try{ local = (await dbAll(type)).map(r=>({ id:r.id, name:r.name, url:URL.createObjectURL(r.blob), preset:false })); }
+    catch(e){ console.warn('读取本地库失败',e); }
+    lib[type] = [...local];
+    if(type === 'videos') renderVideoGrid();
+  }
+}
+function renderVideoGrid(){
+  const box = $('video-grid'); box.replaceChildren();
+  if(!lib.videos.length){ box.appendChild(Object.assign(document.createElement('div'),{className:'empty-box',textContent:'暂无视频~ 🎬'})); return; }
+  lib.videos.forEach(v=>{
+    const fig = document.createElement('figure');
+    const vid = document.createElement('video'); vid.src = v.url; vid.controls = true; vid.preload='metadata';
+    const cap = document.createElement('figcaption'); cap.textContent = v.name;
+    fig.append(vid,cap); box.appendChild(fig);
+  });
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  $(id).classList.add('active');
+  if(id === 'page-main') stopPhotoTimer();
+  window.scrollTo(0,0);
+}
+$('btn-memories').onclick = () => showPage('page-main');
+$('btn-back').onclick = () => showPage('page-home');
+
+function applyLanguage(lang){
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+}
+$('lang-zh').onclick = () => { applyLanguage('zh'); showPage('page-home'); };
+$('lang-en').onclick = () => { applyLanguage('en'); showPage('page-home'); };
+
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active'); $('view-'+btn.dataset.view).classList.add('active');
+    stopPhotoTimer();
+  };
+});
+
+showPage('page-language');
+loadLibrary().then(()=>{
+  renderMessages();
+  if(lib.music.length){ playBtn.disabled = false; loadMusic(0); }
+}).catch(e=>console.warn('库加载失败',e));
+
+window.addEventListener('beforeunload', ()=>{
+  for(const type of TYPES){
+    lib[type].forEach(item=>{ if(item.url && item.url.startsWith('blob:')) URL.revokeObjectURL(item.url); });
+  }
+});
+</script>
+
+</body>
+</html>nitial-scale=1.0">
 <title>毕业回忆录（离线版）</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
