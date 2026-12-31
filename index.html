@@ -137,8 +137,8 @@
   .music-icon-btn:hover { transform: scale(1.1); }
   .music-icon-btn img { width: 24px; height: 24px; object-fit: contain; }
 
-  /* 上一首 / 下一首：浅蓝圆角底 */
-  .music-skip { background: #6fb2d9; border-radius: 10px; }
+  /* 上一首 / 下一首：黑色圆角底 */
+  .music-skip { background: #000; border-radius: 10px; }
   .music-skip img { width: 22px; height: 22px; }
 
   #play-toggle-btn img { width: 26px; height: 26px; }
@@ -530,7 +530,7 @@
 
   .mem-card {
     width: clamp(190px, 26vw, 430px);
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 2 / 3;
     border-radius: clamp(18px, 2.2vw, 40px);
     overflow: hidden;
     box-shadow: 0 20px 55px rgba(30, 60, 90, .16);
@@ -539,7 +539,10 @@
     transition: opacity .9s ease .05s, transform .9s ease .05s;
   }
   body.mem-on .mem-card { opacity: 1; transform: translateY(0); }
-  .mem-card svg { display: block; width: 100%; height: 100%; }
+  .mem-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mem-card img.only-en { display: none; }
+  body.lang-en .mem-card img.only-zh { display: none; }
+  body.lang-en .mem-card img.only-en { display: block; }
 
   .mem-btn {
     font-family: inherit;
@@ -1005,22 +1008,8 @@
 <!-- ===== 第三页：进入回忆 ===== -->
 <div id="page-memory">
   <div class="mem-card">
-    <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="memSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#bfe3f4"></stop>
-          <stop offset="1" stop-color="#eaf7fd"></stop>
-        </linearGradient>
-      </defs>
-      <rect width="300" height="400" fill="url(#memSky)"></rect>
-      <g fill="#ffffff">
-        <circle cx="118" cy="92" r="44"></circle>
-        <circle cx="168" cy="104" r="34"></circle>
-        <rect x="95" y="104" width="105" height="44" rx="22"></rect>
-      </g>
-      <path d="M0 296 C 55 272, 118 292, 175 300 C 232 308, 268 300, 300 293 L300 400 L0 400 Z" fill="#bcdc84"></path>
-      <path d="M0 330 C 68 306, 138 336, 205 330 C 256 325, 280 335, 300 330 L300 400 L0 400 Z" fill="#7ba62a"></path>
-    </svg>
+    <img class="only-zh" src="images/poster(chinese).png" alt="回忆封面">
+    <img class="only-en" src="images/poster(english).png" alt="memory cover">
   </div>
   <button class="mem-btn" id="mem-enter" type="button">
     <span class="only-zh">进入回忆 ✨</span><span class="only-en">enter memory ✨</span>
@@ -1245,6 +1234,32 @@
     body.classList.add('intro-out');           // 灰色淡出 + 文字向右消失（音乐条保持）
     setTimeout(function () { body.classList.add('lang-on'); }, 520); // 第二页出现
   });
+
+  /* ---- 引导箭头：始终指向音乐条里的「播放」按钮 ---- */
+  function drawIntroArrow() {
+    var arrow = document.querySelector('.intro-arrow');
+    var play = document.getElementById('play-toggle-btn');
+    if (!arrow || !play || window.innerWidth <= 640) return;   // 手机端箭头隐藏
+    var pr = play.getBoundingClientRect();
+    var endX = pr.left - 10;
+    var endY = pr.bottom + 12;
+    var startX = Math.max(24, endX - Math.min(window.innerWidth * 0.44, 620));
+    var startY = Math.min(window.innerHeight * 0.8, endY + 520);
+    var W = endX - startX, H = startY - endY;
+    if (W <= 20 || H <= 20) return;
+    arrow.style.left = startX + 'px';
+    arrow.style.top = endY + 'px';
+    arrow.style.width = W + 'px';
+    arrow.style.height = H + 'px';
+    arrow.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    arrow.querySelector('.intro-line').setAttribute('d',
+      'M0 ' + H +
+      ' C ' + (W * .12) + ' ' + (H * .78) + ', ' + (W * .34) + ' ' + (H * .96) + ', ' + (W * .30) + ' ' + (H * .66) +
+      ' C ' + (W * .26) + ' ' + (H * .40) + ', ' + (W * .54) + ' ' + (H * .48) + ', ' + (W * .60) + ' ' + (H * .26) +
+      ' C ' + (W * .66) + ' ' + (H * .08) + ', ' + (W * .86) + ' ' + (H * .16) + ', ' + W + ' 0');
+  }
+  drawIntroArrow();
+  window.addEventListener('resize', drawIntroArrow);
 })();
 </script>
 
@@ -1474,6 +1489,11 @@
   var SCREENS = [['1H', '2H', '3H'], ['4H', '5H', '6H']];
   var screenIndex = 0;
 
+  /* 预加载所有班级照片：点进班级时不再「加载慢 / 先显示上一张」 */
+  Object.keys(CLASS_DATA).forEach(function (g) {
+    CLASS_DATA[g].forEach(function (src) { var im = new Image(); im.src = src; });
+  });
+
   /* ---- 电影片段：轮流切换照片 ---- */
   var movieTimers = [];
   function clearMovies() {
@@ -1556,7 +1576,7 @@
     clearMovies();
     strip.innerHTML = '';
     (SCREENS[screenIndex] || []).forEach(function (g) { strip.appendChild(photoCell(g)); });
-    strip.appendChild(nextCell());
+    if (screenIndex === SCREENS.length - 1) strip.appendChild(nextCell());  // 「下一页」卡片只留在最后一屏
     if (galPrev) galPrev.classList.toggle('hidden', screenIndex <= 0);
     if (galNext) galNext.classList.toggle('hidden', screenIndex >= SCREENS.length - 1);
   }
@@ -1612,11 +1632,13 @@
       clsHeroMsg.style.display = 'none';
       clsImgA.style.display = '';
       clsImgB.style.display = '';
-      clsImgA.classList.remove('on');
+      clsImgA.classList.remove('on');           // 先清空，避免残留上一个班级的图
       clsImgB.classList.remove('on');
-      heroActive = 0;
-      clsImgA.src = photos[0];
-      clsImgA.classList.add('on');
+      heroActive = 1;                            // 首帧放隐藏的 B，加载完再淡入
+      clsImgB.src = photos[0];
+      var showFirst = function () { clsImgB.classList.add('on'); };
+      if (clsImgB.complete && clsImgB.naturalWidth) showFirst();
+      else clsImgB.onload = showFirst;
       if (photos.length > 1) {
         var i = 0;
         heroTimer = setInterval(function () {
