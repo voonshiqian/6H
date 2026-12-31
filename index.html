@@ -228,7 +228,7 @@
   }
   body.text-on .intro-arrow { opacity: 1; }
   body.intro-out .intro-arrow { opacity: 0; transition: opacity .5s ease; }
-  .intro-arrow path { fill: none; stroke: #111; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .intro-arrow .intro-line { fill: none; stroke: #111; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 
   @media (max-width: 640px) {
     .intro-card { left: 50%; bottom: 16%; transform: translateX(-50%) translateX(-120px); }
@@ -546,14 +546,14 @@
 <div id="intro">
   <div class="intro-bg"></div>
 
-  <svg class="intro-arrow" viewBox="0 0 200 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <svg class="intro-arrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <defs>
-      <marker id="intro-arrowhead" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"
-              refX="7" refY="5" orient="auto">
-        <path d="M0 0 L10 5 L0 10 z" fill="#111"></path>
+      <marker id="intro-arrowhead" markerWidth="20" markerHeight="16" markerUnits="userSpaceOnUse"
+              refX="18" refY="8" orient="auto">
+        <path d="M0 0 L20 8 L0 16 z" fill="#111" stroke="none"></path>
       </marker>
     </defs>
-    <path d="M14 152 C 0 120, 52 132, 48 106 C 45 88, 18 96, 28 72 C 38 50, 78 64, 104 52 C 128 41, 146 28, 170 16"
+    <path class="intro-line" d="M58 292 C 26 266, 100 254, 78 224 C 58 196, 18 212, 52 184 C 120 150, 206 100, 286 42"
           marker-end="url(#intro-arrowhead)"></path>
   </svg>
 
