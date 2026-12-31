@@ -228,7 +228,7 @@
   }
   body.text-on .intro-arrow { opacity: 1; }
   body.intro-out .intro-arrow { opacity: 0; transition: opacity .5s ease; }
-  .intro-arrow path { fill: none; stroke: #111; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .intro-arrow .intro-line { fill: none; stroke: #111; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 
   @media (max-width: 640px) {
     .intro-card { left: 50%; bottom: 16%; transform: translateX(-50%) translateX(-120px); }
@@ -498,6 +498,445 @@
     #admin { --admin-w: 78vw; }
     .admin-content { padding-top: 82px; }
   }
+
+  /* ============================================================
+     语言切换：同一元素显示中/英文本
+     ============================================================ */
+  .only-en { display: none; }
+  .only-zh.is-block { display: block; }
+  body.lang-en .only-zh { display: none; }
+  body.lang-en .only-en { display: inline; }
+  body.lang-en .only-en.is-block { display: block; }
+
+  /* ============================================================
+     第三页：进入回忆
+     ============================================================ */
+  #page-memory {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(36px, 8vw, 150px);
+    padding: 60px clamp(22px, 6vw, 90px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .8s ease;
+  }
+  body.mem-on #page-memory { opacity: 1; pointer-events: auto; }
+  body.mem-on .admin-entry { display: none; }
+
+  .mem-card {
+    width: clamp(190px, 26vw, 430px);
+    aspect-ratio: 3 / 4;
+    border-radius: clamp(18px, 2.2vw, 40px);
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(30, 60, 90, .16);
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .9s ease .05s, transform .9s ease .05s;
+  }
+  body.mem-on .mem-card { opacity: 1; transform: translateY(0); }
+  .mem-card svg { display: block; width: 100%; height: 100%; }
+
+  .mem-btn {
+    font-family: inherit;
+    font-weight: 900;
+    font-size: clamp(28px, 4.6vw, 76px);
+    line-height: 1;
+    color: var(--ink);
+    background: linear-gradient(90deg, #4fd6e6 0%, #2f7fd6 55%, #1a4fc0 100%);
+    border: 0;
+    border-radius: clamp(16px, 1.8vw, 30px);
+    padding: clamp(20px, 3.2vh, 42px) clamp(30px, 3.6vw, 74px);
+    cursor: pointer;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(36px);
+    box-shadow: 0 18px 42px rgba(26, 79, 192, .3);
+    transition: opacity .9s ease .2s, transform .35s ease, filter .2s ease;
+  }
+  body.mem-on .mem-btn { opacity: 1; transform: translateX(0); }
+  .mem-btn:hover { filter: brightness(1.07); }
+  body.mem-on .mem-btn:hover { transform: translateX(0) translateY(-4px); }
+
+  /* ============================================================
+     第四页：看看照片（背景由白渐变到彩色）
+     ============================================================ */
+  #page-pintro {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px clamp(22px, 6vw, 80px);
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .8s ease, background 1.2s ease;
+  }
+  body.pintro-on #page-pintro { opacity: 1; pointer-events: auto; }
+  body.pintro-on.pintro-bg #page-pintro {
+    background: linear-gradient(105deg, #8fb0f0 0%, #b49cf0 52%, #e2a6ee 100%);
+  }
+  .pintro-head {
+    font-weight: 900;
+    font-size: clamp(30px, 6.2vw, 96px);
+    line-height: 1.25;
+    letter-spacing: .01em;
+    color: #111;
+  }
+  .pintro-btn {
+    position: absolute;
+    right: clamp(22px, 5vw, 80px);
+    bottom: clamp(24px, 7vh, 80px);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: clamp(22px, 3.4vw, 54px);
+    line-height: 1;
+    color: var(--ink);
+    background: linear-gradient(90deg, #4fd6e6 0%, #2f7fd6 55%, #1a4fc0 100%);
+    border: 0;
+    border-radius: 999px;
+    padding: clamp(18px, 2.6vh, 32px) clamp(28px, 3.4vw, 66px);
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 18px 42px rgba(26, 79, 192, .3);
+    transition: transform .25s ease, filter .2s ease;
+  }
+  .pintro-btn:hover { filter: brightness(1.07); transform: translateY(-4px); }
+
+  /* ============================================================
+     第五页：照片库（黑底胶片）
+     ============================================================ */
+  #page-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(70px, 12vh, 130px) clamp(16px, 3vw, 60px) clamp(26px, 6vh, 70px);
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity .9s ease;
+  }
+  body.gallery-on #page-gallery { opacity: 1; pointer-events: auto; }
+
+  .gal-title { color: #fff; font-weight: 900; font-size: clamp(40px, 8vw, 118px); line-height: 1; }
+  .gal-subtitle { color: #fff; font-weight: 900; font-size: clamp(15px, 2.2vw, 36px); margin-top: clamp(8px, 1.6vh, 20px); }
+
+  .gal-strip-wrap {
+    position: relative;
+    width: min(1560px, 94vw);
+    margin-top: clamp(28px, 6vh, 80px);
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1vw, 20px);
+  }
+  .gal-strip {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: clamp(8px, 1.2vw, 22px);
+    background: #141414;
+    padding: clamp(10px, 1.4vh, 20px) clamp(12px, 1.6vw, 30px);
+  }
+  .gal-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .gal-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #f4f4f4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gal-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gal-perf {
+    position: absolute;
+    top: clamp(3px, .5vh, 7px);
+    left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 clamp(4px, .6vw, 10px);
+    font-size: clamp(6px, .72vw, 12px);
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: #111;
+  }
+  .gal-grade {
+    margin-top: clamp(6px, 1vh, 14px);
+    text-align: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(16px, 2.4vw, 40px);
+  }
+  .gal-next-frame {
+    font-family: inherit;
+    font-weight: 900;
+    color: var(--ink);
+    background: #f4f4f4;
+    font-size: clamp(26px, 4.2vw, 74px);
+    cursor: pointer;
+  }
+  .gal-next-frame:hover { background: #e6e6e6; }
+
+  .gal-chev {
+    flex: 0 0 auto;
+    width: clamp(24px, 3vw, 58px);
+    height: clamp(80px, 20vh, 240px);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .25s ease;
+  }
+  .gal-chev svg { width: 100%; height: 100%; }
+  .gal-chev svg polyline {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .gal-chev.hidden { opacity: 0; pointer-events: none; }
+  .gal-chev:hover:not(.hidden) { opacity: .7; }
+
+  .gal-frame.clickable { cursor: pointer; }
+  .gal-frame-msg {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10%;
+    font-weight: 900;
+    font-size: clamp(10px, 1.05vw, 19px);
+    line-height: 1.3;
+    color: #666;
+    white-space: pre-line;
+  }
+
+  /* ============================================================
+     第六页：班级详情页（照片像电影片段一样轮流切换）
+     ============================================================ */
+  #page-class {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    background: #000;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .7s ease;
+  }
+  body.class-on #page-class { opacity: 1; pointer-events: auto; }
+
+  .cls-hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #cfe9f6;
+  }
+  .cls-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cls-hero-bg svg { width: 100%; height: 100%; display: block; }
+  .cls-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .7s ease;
+  }
+  .cls-hero-img.on { opacity: 1; }
+  .cls-name-bar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    background: #000;
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(48px, 11vw, 190px);
+    line-height: 1;
+    padding: clamp(4px, 1.2vh, 18px) clamp(20px, 4vw, 70px);
+    text-align: center;
+  }
+  .cls-hero-msg {
+    position: absolute;
+    left: 50%; top: 44%;
+    transform: translate(-50%, -50%);
+    width: min(760px, 84vw);
+    text-align: center;
+    color: #111;
+    font-weight: 900;
+    font-size: clamp(22px, 3.2vw, 50px);
+    line-height: 1.4;
+  }
+  .cls-down {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(24vh, 30vh, 38vh);
+    transform: translateX(-50%);
+    width: clamp(44px, 6vw, 84px);
+    opacity: 0;
+    transition: opacity .6s ease;
+    pointer-events: none;
+  }
+  .cls-hero.down-show .cls-down { opacity: 1; animation: clsBounce 1.5s ease-in-out infinite; }
+  .cls-down svg { width: 100%; height: auto; display: block; }
+  .cls-down svg polyline { fill: none; stroke: #111; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes clsBounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(16px); }
+  }
+
+  .cls-grid-section {
+    background: #000;
+    padding: clamp(14px, 3vh, 40px) clamp(12px, 2.5vw, 44px) clamp(60px, 12vh, 120px);
+  }
+  .cls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(6px, .9vw, 14px);
+  }
+  .cls-grid .g-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #1a1a1a;
+    cursor: pointer;
+    border-radius: clamp(4px, .6vw, 10px);
+  }
+  .cls-grid .g-item.wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+  .cls-grid .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .cls-grid .g-item:hover img { transform: scale(1.05); }
+  .cls-grid-empty {
+    color: #bbb;
+    font-weight: 900;
+    text-align: center;
+    font-size: clamp(18px, 2.4vw, 36px);
+    padding: clamp(30px, 8vh, 90px) 20px;
+  }
+
+  .cls-back {
+    position: fixed;
+    top: clamp(14px, 2.4vh, 28px);
+    left: clamp(14px, 2vw, 30px);
+    z-index: 12;
+    width: clamp(42px, 5vw, 66px);
+    height: clamp(42px, 5vw, 66px);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .85);
+    background: rgba(0, 0, 0, .35);
+    color: #fff;
+    font-family: inherit;
+    font-size: clamp(20px, 2.6vw, 30px);
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .cls-back:hover { background: rgba(0, 0, 0, .6); }
+
+  /* ============================================================
+     照片查看器（背景有被雾盖着的感觉）
+     ============================================================ */
+  #page-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(38, 42, 48, .55);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .32s ease;
+  }
+  #page-viewer.show { opacity: 1; pointer-events: auto; }
+  .vw-photo {
+    max-width: 68vw;
+    max-height: 76vh;
+    border-radius: clamp(10px, 1.4vw, 22px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+    object-fit: contain;
+  }
+  .vw-name {
+    position: absolute;
+    top: clamp(18px, 3vh, 34px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(20px, 2.8vw, 44px);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .4);
+    white-space: nowrap;
+  }
+  .vw-close {
+    position: absolute;
+    top: clamp(16px, 3vh, 34px);
+    right: clamp(16px, 3vw, 40px);
+    width: clamp(48px, 6vw, 76px);
+    height: clamp(48px, 6vw, 76px);
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: transparent;
+    color: #fff;
+    font-family: inherit;
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vw-close:hover { background: rgba(255, 255, 255, .18); }
+  .vw-dl {
+    position: absolute;
+    bottom: clamp(18px, 4vh, 44px);
+    right: clamp(18px, 3vw, 44px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: clamp(15px, 1.8vw, 26px);
+  }
+  .vw-dl-icon {
+    width: clamp(52px, 6.4vw, 84px);
+    height: clamp(52px, 6.4vw, 84px);
+    border-radius: 50%;
+    background: #5b9bf0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .vw-dl-icon svg { width: 52%; height: 52%; }
+  .vw-dl:hover .vw-dl-icon { filter: brightness(1.08); }
 </style>
 </head>
 <body>
@@ -546,14 +985,14 @@
 <div id="intro">
   <div class="intro-bg"></div>
 
-  <svg class="intro-arrow" viewBox="0 0 200 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <svg class="intro-arrow" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <defs>
-      <marker id="intro-arrowhead" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse"
-              refX="7" refY="5" orient="auto">
-        <path d="M0 0 L10 5 L0 10 z" fill="#111"></path>
+      <marker id="intro-arrowhead" markerWidth="20" markerHeight="16" markerUnits="userSpaceOnUse"
+              refX="18" refY="8" orient="auto">
+        <path d="M0 0 L20 8 L0 16 z" fill="#111" stroke="none"></path>
       </marker>
     </defs>
-    <path d="M14 152 C 0 120, 52 132, 48 106 C 45 88, 18 96, 28 72 C 38 50, 78 64, 104 52 C 128 41, 146 28, 170 16"
+    <path class="intro-line" d="M58 292 C 26 266, 100 254, 78 224 C 58 196, 18 212, 52 184 C 120 150, 206 100, 286 42"
           marker-end="url(#intro-arrowhead)"></path>
   </svg>
 
@@ -561,6 +1000,105 @@
     <div class="zh">获得最好的体验请打开音乐 ▶</div>
     <div class="en">For the best<br>experience, please<br>turn on the music ▶</div>
   </div>
+</div>
+
+<!-- ===== 第三页：进入回忆 ===== -->
+<div id="page-memory">
+  <div class="mem-card">
+    <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="memSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bfe3f4"></stop>
+          <stop offset="1" stop-color="#eaf7fd"></stop>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="400" fill="url(#memSky)"></rect>
+      <g fill="#ffffff">
+        <circle cx="118" cy="92" r="44"></circle>
+        <circle cx="168" cy="104" r="34"></circle>
+        <rect x="95" y="104" width="105" height="44" rx="22"></rect>
+      </g>
+      <path d="M0 296 C 55 272, 118 292, 175 300 C 232 308, 268 300, 300 293 L300 400 L0 400 Z" fill="#bcdc84"></path>
+      <path d="M0 330 C 68 306, 138 336, 205 330 C 256 325, 280 335, 300 330 L300 400 L0 400 Z" fill="#7ba62a"></path>
+    </svg>
+  </div>
+  <button class="mem-btn" id="mem-enter" type="button">
+    <span class="only-zh">进入回忆 ✨</span><span class="only-en">enter memory ✨</span>
+  </button>
+</div>
+
+<!-- ===== 第四页：看看照片 ===== -->
+<div id="page-pintro">
+  <div class="pintro-head">
+    <div class="only-zh is-block">时间过得太快<br>我们来看看<br>我们的照片吧！！！</div>
+    <div class="only-en is-block">Time flies so fast<br>let's look at<br>our photos!!!</div>
+  </div>
+  <button class="pintro-btn" id="pintro-go" type="button">
+    <span class="only-zh">看看照片 ✨</span><span class="only-en">view photos ✨</span>
+  </button>
+</div>
+
+<!-- ===== 第五页：照片库 ===== -->
+<div id="page-gallery">
+  <div class="gal-title"><span class="only-zh">照片库</span><span class="only-en">Photo Library</span></div>
+  <div class="gal-subtitle"><span class="only-zh">记录我们这六年的照片</span><span class="only-en">Photos of our six years</span></div>
+  <div class="gal-strip-wrap">
+    <button class="gal-chev gal-chev-left hidden" id="gal-prev" type="button" aria-label="上一页">
+      <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="34,6 8,60 34,114"></polyline></svg>
+    </button>
+    <div class="gal-strip" id="gal-strip"></div>
+    <button class="gal-chev gal-chev-right" id="gal-next" type="button" aria-label="下一页">
+      <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="6,6 32,60 6,114"></polyline></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ===== 第六页：班级详情页 ===== -->
+<div id="page-class" aria-hidden="true">
+  <button class="cls-back" id="cls-back" type="button" aria-label="返回">✕</button>
+  <div class="cls-hero" id="cls-hero">
+    <div class="cls-hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="clsSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a9def5"></stop>
+            <stop offset="1" stop-color="#eaf7fd"></stop>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="400" fill="url(#clsSky)"></rect>
+        <g fill="#ffffff">
+          <circle cx="120" cy="86" r="46"></circle>
+          <circle cx="172" cy="100" r="36"></circle>
+          <rect x="96" y="100" width="110" height="46" rx="23"></rect>
+        </g>
+        <path d="M0 290 C 55 266, 118 288, 175 296 C 232 304, 268 296, 300 289 L300 400 L0 400 Z" fill="#bcdc84"></path>
+        <path d="M0 328 C 68 304, 138 334, 205 328 C 256 323, 280 333, 300 328 L300 400 L0 400 Z" fill="#7ba62a"></path>
+      </svg>
+    </div>
+    <img class="cls-hero-img" id="cls-img-a" alt="">
+    <img class="cls-hero-img" id="cls-img-b" alt="">
+    <div class="cls-hero-msg" id="cls-hero-msg" style="display:none"></div>
+    <div class="cls-down" id="cls-down" aria-hidden="true">
+      <svg viewBox="0 0 44 30"><polyline points="6,8 22,24 38,8"></polyline></svg>
+    </div>
+    <div class="cls-name-bar" id="cls-name"></div>
+  </div>
+  <div class="cls-grid-section">
+    <div class="cls-grid" id="cls-grid"></div>
+  </div>
+</div>
+
+<!-- ===== 照片查看器 ===== -->
+<div id="page-viewer" aria-hidden="true">
+  <div class="vw-name" id="vw-name"></div>
+  <img class="vw-photo" id="vw-photo" alt="">
+  <button class="vw-close" id="vw-close" type="button" aria-label="关闭">✕</button>
+  <a class="vw-dl" id="vw-dl" href="#" download>
+    <span class="vw-dl-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 3 V14 M6 9 l6 6 6 -6 M5 20 h14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </span>
+    <span><span class="only-zh">下载</span><span class="only-en">download</span></span>
+  </a>
 </div>
 
 <!-- ===== 管理菜单 ===== -->
@@ -741,7 +1279,7 @@
   }
 
   /* ---- 管理菜单密码（前端校验，仅防误点） ---- */
-  var ADMIN_PASSWORD = '6H';   // ← 改成你要的密码
+  var ADMIN_PASSWORD = 'VSQian6H';   // ← 改成你要的密码
 
   /* ---- 打开 / 关闭 ---- */
   function openAdmin() {
@@ -771,7 +1309,7 @@
   }
   function tryPass() {
     if (passInput.value === ADMIN_PASSWORD) {
-      try { sessionStorage.setItem('gradAdminAuth', '1'); } catch (e) {}
+      try { localStorage.setItem('gradAdminAuth', '1'); } catch (e) {}
       hideAuth();
       openAdmin();
     } else {
@@ -785,7 +1323,7 @@
 
   openBtn.addEventListener('click', function () {
     var ok = false;
-    try { ok = sessionStorage.getItem('gradAdminAuth') === '1'; } catch (e) {}
+    try { ok = localStorage.getItem('gradAdminAuth') === '1'; } catch (e) {}
     if (ok) openAdmin(); else showAuth();
   });
   Array.prototype.forEach.call(admin.querySelectorAll('[data-admin-close]'), function (el) {
@@ -880,6 +1418,298 @@
       if (fileBox) { fileBox.textContent = ''; delete fileBox.dataset.fileName; fileBox.classList.remove('has-file'); }
       if (nameInput) nameInput.value = '';
     });
+  });
+})();
+</script>
+
+<script>
+/* ===== 选完语言后的页面流程：进入回忆 → 看看照片 → 照片库 → 班级详情 ===== */
+(function () {
+  var body = document.body;
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+  function isEn() { return body.classList.contains('lang-en'); }
+
+  /* ---- 语言选择 ---- */
+  var langZh = document.getElementById('lang-zh');
+  var langEn = document.getElementById('lang-en');
+  function chooseLang(en) {
+    if (en) body.classList.add('lang-en');
+    else body.classList.remove('lang-en');
+    body.classList.add('mem-on');            // 展开「进入回忆」页
+  }
+  if (langZh) langZh.addEventListener('click', function () { chooseLang(false); });
+  if (langEn) langEn.addEventListener('click', function () { chooseLang(true); });
+
+  /* ---- 进入回忆 → 看看照片 ---- */
+  var memEnter = document.getElementById('mem-enter');
+  if (memEnter) memEnter.addEventListener('click', function () {
+    body.classList.add('pintro-on');
+    setTimeout(function () { body.classList.add('pintro-bg'); }, 60);  // 背景由白渐变到彩色
+  });
+
+  /* ============================================================
+     班级数据：每个班级两类照片 → static（静态）+ action（动作），
+     像电影片段一样轮流切换。照片放进
+       images/<年级>/static/  和  images/<年级>/action/
+     后，把路径填到下面的数组里即可（可放多张）。
+     '1H' 因为疫情期间没有照片，所以留空。
+     ============================================================ */
+  var CLASS_DATA = {
+    '1H': [],
+    '2H': ['images/2H/static/6.png', 'images/2H/action/9.png'],
+    '3H': ['images/3H/static/7.png', 'images/3H/action/5.png'],
+    '4H': ['images/4H/static/9.png', 'images/4H/action/1.png'],
+    '5H': ['images/5H/static/4.png', 'images/5H/action/3.png'],
+    '6H': ['images/6H/static/10.png', 'images/6H/action/2.png']
+  };
+  var SCREENS = [['1H', '2H', '3H'], ['4H', '5H', '6H']];
+  var screenIndex = 0;
+
+  /* ---- 电影片段：轮流切换照片 ---- */
+  var movieTimers = [];
+  function clearMovies() {
+    movieTimers.forEach(function (t) { clearInterval(t); });
+    movieTimers = [];
+  }
+  function startMovie(imgEl, photos, interval) {
+    if (!photos || !photos.length) return;
+    imgEl.src = photos[0];
+    if (photos.length < 2) return;
+    var i = 0;
+    movieTimers.push(setInterval(function () {
+      i = (i + 1) % photos.length;
+      imgEl.src = photos[i];
+    }, interval || 1100));
+  }
+
+  /* ---- 照片库（胶片） ---- */
+  var strip = document.getElementById('gal-strip');
+  var galPrev = document.getElementById('gal-prev');
+  var galNext = document.getElementById('gal-next');
+  var pintroGo = document.getElementById('pintro-go');
+
+  function noPhotoText() {
+    return isEn() ? 'Sorry, there are no photos\nbecause of the pandemic.' : '因为疫情期间没有照片\n非常抱歉';
+  }
+
+  function photoCell(grade) {
+    var cell = document.createElement('div');
+    cell.className = 'gal-cell';
+
+    var frame = document.createElement('div');
+    frame.className = 'gal-frame clickable';
+
+    var perf = document.createElement('div');
+    perf.className = 'gal-perf';
+    perf.innerHTML = '<span>400TM</span><span>' + grade + '</span><span>400TM</span>';
+    frame.appendChild(perf);
+
+    var photos = CLASS_DATA[grade] || [];
+    if (photos.length) {
+      var img = document.createElement('img');
+      img.alt = grade;
+      startMovie(img, photos);
+      frame.appendChild(img);
+    } else {
+      var msg = document.createElement('div');
+      msg.className = 'gal-frame-msg';
+      msg.textContent = noPhotoText();
+      frame.appendChild(msg);
+    }
+
+    frame.addEventListener('click', function () { openClass(grade); });
+
+    var label = document.createElement('div');
+    label.className = 'gal-grade';
+    label.textContent = grade;
+
+    cell.appendChild(frame);
+    cell.appendChild(label);
+    return cell;
+  }
+
+  function nextCell() {
+    var cell = document.createElement('div');
+    cell.className = 'gal-cell';
+    var frame = document.createElement('div');
+    frame.className = 'gal-frame gal-next-frame';
+    frame.textContent = isEn() ? 'next' : '下一页';
+    frame.addEventListener('click', function () {
+      if (screenIndex >= SCREENS.length - 1) showToast('后面还有，等我加照片～');
+      else goScreen(screenIndex + 1);
+    });
+    cell.appendChild(frame);
+    return cell;
+  }
+
+  function renderScreen() {
+    if (!strip) return;
+    clearMovies();
+    strip.innerHTML = '';
+    (SCREENS[screenIndex] || []).forEach(function (g) { strip.appendChild(photoCell(g)); });
+    strip.appendChild(nextCell());
+    if (galPrev) galPrev.classList.toggle('hidden', screenIndex <= 0);
+    if (galNext) galNext.classList.toggle('hidden', screenIndex >= SCREENS.length - 1);
+  }
+
+  function goScreen(i) {
+    if (i < 0 || i >= SCREENS.length) return;
+    screenIndex = i;
+    renderScreen();
+  }
+  if (galPrev) galPrev.addEventListener('click', function () { goScreen(screenIndex - 1); });
+  if (galNext) galNext.addEventListener('click', function () { goScreen(screenIndex + 1); });
+
+  if (pintroGo) pintroGo.addEventListener('click', function () {
+    renderScreen();
+    body.classList.add('gallery-on');
+  });
+
+  /* ============================================================
+     班级详情页
+     ============================================================ */
+  var pageClass = document.getElementById('page-class');
+  var clsHero = document.getElementById('cls-hero');
+  var clsName = document.getElementById('cls-name');
+  var clsHeroMsg = document.getElementById('cls-hero-msg');
+  var clsGrid = document.getElementById('cls-grid');
+  var clsImgA = document.getElementById('cls-img-a');
+  var clsImgB = document.getElementById('cls-img-b');
+  var clsBack = document.getElementById('cls-back');
+  var clsDown = document.getElementById('cls-down');
+
+  var heroActive = 0;     // 0 = A 在前，1 = B 在前
+  var heroTimer = null;
+  var downTimer = null;
+
+  function heroSwap(src) {
+    var next = heroActive === 0 ? clsImgB : clsImgA;
+    var cur = heroActive === 0 ? clsImgA : clsImgB;
+    next.src = src;
+    next.classList.add('on');
+    cur.classList.remove('on');
+    heroActive = 1 - heroActive;
+  }
+
+  function openClass(grade) {
+    var photos = CLASS_DATA[grade] || [];
+    clsName.textContent = grade;
+
+    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+    if (downTimer) { clearTimeout(downTimer); downTimer = null; }
+    clsHero.classList.remove('down-show');
+
+    if (photos.length) {
+      clsHeroMsg.style.display = 'none';
+      clsImgA.style.display = '';
+      clsImgB.style.display = '';
+      clsImgA.classList.remove('on');
+      clsImgB.classList.remove('on');
+      heroActive = 0;
+      clsImgA.src = photos[0];
+      clsImgA.classList.add('on');
+      if (photos.length > 1) {
+        var i = 0;
+        heroTimer = setInterval(function () {
+          i = (i + 1) % photos.length;
+          heroSwap(photos[i]);
+        }, 1600);
+      }
+    } else {
+      clsImgA.classList.remove('on');
+      clsImgB.classList.remove('on');
+      clsImgA.style.display = 'none';
+      clsImgB.style.display = 'none';
+      clsHeroMsg.style.display = '';
+      clsHeroMsg.textContent = noPhotoText().replace('\n', '');
+    }
+
+    downTimer = setTimeout(function () { clsHero.classList.add('down-show'); }, 2600); // 几秒后出现下滑箭头
+
+    buildGrid(photos, grade);
+
+    pageClass.scrollTop = 0;
+    body.classList.add('class-on');
+    pageClass.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeClass() {
+    body.classList.remove('class-on');
+    pageClass.setAttribute('aria-hidden', 'true');
+    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+    if (downTimer) { clearTimeout(downTimer); downTimer = null; }
+    clsHero.classList.remove('down-show');
+  }
+
+  function buildGrid(photos, grade) {
+    clsGrid.innerHTML = '';
+    if (!photos.length) {
+      var empty = document.createElement('div');
+      empty.className = 'cls-grid-empty';
+      empty.textContent = noPhotoText().replace('\n', '');
+      clsGrid.style.gridTemplateColumns = '1fr';
+      clsGrid.appendChild(empty);
+      return;
+    }
+    clsGrid.style.gridTemplateColumns = 'repeat(' + Math.min(photos.length, 3) + ', 1fr)';
+    photos.forEach(function (src, idx) {
+      var item = document.createElement('div');
+      item.className = 'g-item';
+      if (photos.length > 3 && idx === 3) item.classList.add('wide');
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = grade + ' ' + (idx + 1);
+      item.appendChild(img);
+      item.addEventListener('click', function () { openViewer(src, grade + ' · ' + (idx + 1)); });
+      clsGrid.appendChild(item);
+    });
+  }
+
+  if (clsBack) clsBack.addEventListener('click', closeClass);
+  if (clsDown) clsDown.addEventListener('click', function () {
+    var gridSection = pageClass.querySelector('.cls-grid-section');
+    if (gridSection) gridSection.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* ============================================================
+     照片查看器（可下载）
+     ============================================================ */
+  var viewer = document.getElementById('page-viewer');
+  var vwPhoto = document.getElementById('vw-photo');
+  var vwName = document.getElementById('vw-name');
+  var vwClose = document.getElementById('vw-close');
+  var vwDl = document.getElementById('vw-dl');
+
+  function openViewer(src, name) {
+    vwPhoto.src = src;
+    vwName.textContent = name;
+    vwDl.href = src;
+    vwDl.setAttribute('download', src.split('/').pop() || 'photo.png');
+    viewer.classList.add('show');
+    viewer.setAttribute('aria-hidden', 'false');
+  }
+  function closeViewer() {
+    viewer.classList.remove('show');
+    viewer.setAttribute('aria-hidden', 'true');
+  }
+  if (vwClose) vwClose.addEventListener('click', closeViewer);
+  if (viewer) viewer.addEventListener('click', function (e) {
+    if (e.target === viewer) closeViewer();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (viewer && viewer.classList.contains('show')) { closeViewer(); return; }
+    if (body.classList.contains('class-on')) closeClass();
   });
 })();
 </script>
