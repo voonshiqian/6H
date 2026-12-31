@@ -498,6 +498,221 @@
     #admin { --admin-w: 78vw; }
     .admin-content { padding-top: 82px; }
   }
+
+  /* ============================================================
+     语言切换：同一元素显示中/英文本
+     ============================================================ */
+  .only-en { display: none; }
+  .only-zh.is-block { display: block; }
+  body.lang-en .only-zh { display: none; }
+  body.lang-en .only-en { display: inline; }
+  body.lang-en .only-en.is-block { display: block; }
+
+  /* ============================================================
+     第三页：进入回忆
+     ============================================================ */
+  #page-memory {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(36px, 8vw, 150px);
+    padding: 60px clamp(22px, 6vw, 90px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .8s ease;
+  }
+  body.mem-on #page-memory { opacity: 1; pointer-events: auto; }
+  body.mem-on .admin-entry { display: none; }
+
+  .mem-card {
+    width: clamp(190px, 26vw, 430px);
+    aspect-ratio: 3 / 4;
+    border-radius: clamp(18px, 2.2vw, 40px);
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(30, 60, 90, .16);
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .9s ease .05s, transform .9s ease .05s;
+  }
+  body.mem-on .mem-card { opacity: 1; transform: translateY(0); }
+  .mem-card svg { display: block; width: 100%; height: 100%; }
+
+  .mem-btn {
+    font-family: inherit;
+    font-weight: 900;
+    font-size: clamp(28px, 4.6vw, 76px);
+    line-height: 1;
+    color: var(--ink);
+    background: linear-gradient(90deg, #4fd6e6 0%, #2f7fd6 55%, #1a4fc0 100%);
+    border: 0;
+    border-radius: clamp(16px, 1.8vw, 30px);
+    padding: clamp(20px, 3.2vh, 42px) clamp(30px, 3.6vw, 74px);
+    cursor: pointer;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(36px);
+    box-shadow: 0 18px 42px rgba(26, 79, 192, .3);
+    transition: opacity .9s ease .2s, transform .35s ease, filter .2s ease;
+  }
+  body.mem-on .mem-btn { opacity: 1; transform: translateX(0); }
+  .mem-btn:hover { filter: brightness(1.07); }
+  body.mem-on .mem-btn:hover { transform: translateX(0) translateY(-4px); }
+
+  /* ============================================================
+     第四页：看看照片（背景由白渐变到彩色）
+     ============================================================ */
+  #page-pintro {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px clamp(22px, 6vw, 80px);
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .8s ease, background 1.2s ease;
+  }
+  body.pintro-on #page-pintro { opacity: 1; pointer-events: auto; }
+  body.pintro-on.pintro-bg #page-pintro {
+    background: linear-gradient(105deg, #8fb0f0 0%, #b49cf0 52%, #e2a6ee 100%);
+  }
+  .pintro-head {
+    font-weight: 900;
+    font-size: clamp(30px, 6.2vw, 96px);
+    line-height: 1.25;
+    letter-spacing: .01em;
+    color: #111;
+  }
+  .pintro-btn {
+    position: absolute;
+    right: clamp(22px, 5vw, 80px);
+    bottom: clamp(24px, 7vh, 80px);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: clamp(22px, 3.4vw, 54px);
+    line-height: 1;
+    color: var(--ink);
+    background: linear-gradient(90deg, #4fd6e6 0%, #2f7fd6 55%, #1a4fc0 100%);
+    border: 0;
+    border-radius: 999px;
+    padding: clamp(18px, 2.6vh, 32px) clamp(28px, 3.4vw, 66px);
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 18px 42px rgba(26, 79, 192, .3);
+    transition: transform .25s ease, filter .2s ease;
+  }
+  .pintro-btn:hover { filter: brightness(1.07); transform: translateY(-4px); }
+
+  /* ============================================================
+     第五页：照片库（黑底胶片）
+     ============================================================ */
+  #page-gallery {
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(70px, 12vh, 130px) clamp(16px, 3vw, 60px) clamp(26px, 6vh, 70px);
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity .9s ease;
+  }
+  body.gallery-on #page-gallery { opacity: 1; pointer-events: auto; }
+
+  .gal-title { color: #fff; font-weight: 900; font-size: clamp(40px, 8vw, 118px); line-height: 1; }
+  .gal-subtitle { color: #fff; font-weight: 900; font-size: clamp(15px, 2.2vw, 36px); margin-top: clamp(8px, 1.6vh, 20px); }
+
+  .gal-strip-wrap {
+    position: relative;
+    width: min(1560px, 94vw);
+    margin-top: clamp(28px, 6vh, 80px);
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1vw, 20px);
+  }
+  .gal-strip {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: clamp(8px, 1.2vw, 22px);
+    background: #141414;
+    padding: clamp(10px, 1.4vh, 20px) clamp(12px, 1.6vw, 30px);
+  }
+  .gal-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .gal-frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #f4f4f4;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .gal-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gal-perf {
+    position: absolute;
+    top: clamp(3px, .5vh, 7px);
+    left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 clamp(4px, .6vw, 10px);
+    font-size: clamp(6px, .72vw, 12px);
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: #111;
+  }
+  .gal-grade {
+    margin-top: clamp(6px, 1vh, 14px);
+    text-align: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(16px, 2.4vw, 40px);
+  }
+  .gal-next-frame {
+    font-family: inherit;
+    font-weight: 900;
+    color: var(--ink);
+    background: #f4f4f4;
+    font-size: clamp(26px, 4.2vw, 74px);
+    cursor: pointer;
+  }
+  .gal-next-frame:hover { background: #e6e6e6; }
+
+  .gal-chev {
+    flex: 0 0 auto;
+    width: clamp(24px, 3vw, 58px);
+    height: clamp(80px, 20vh, 240px);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .25s ease;
+  }
+  .gal-chev svg { width: 100%; height: 100%; }
+  .gal-chev svg polyline {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .gal-chev.hidden { opacity: 0; pointer-events: none; }
+  .gal-chev:hover:not(.hidden) { opacity: .7; }
 </style>
 </head>
 <body>
@@ -560,6 +775,57 @@
   <div class="intro-card">
     <div class="zh">获得最好的体验请打开音乐 ▶</div>
     <div class="en">For the best<br>experience, please<br>turn on the music ▶</div>
+  </div>
+</div>
+
+<!-- ===== 第三页：进入回忆 ===== -->
+<div id="page-memory">
+  <div class="mem-card">
+    <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="memSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#bfe3f4"></stop>
+          <stop offset="1" stop-color="#eaf7fd"></stop>
+        </linearGradient>
+      </defs>
+      <rect width="300" height="400" fill="url(#memSky)"></rect>
+      <g fill="#ffffff">
+        <circle cx="118" cy="92" r="44"></circle>
+        <circle cx="168" cy="104" r="34"></circle>
+        <rect x="95" y="104" width="105" height="44" rx="22"></rect>
+      </g>
+      <path d="M0 296 C 55 272, 118 292, 175 300 C 232 308, 268 300, 300 293 L300 400 L0 400 Z" fill="#bcdc84"></path>
+      <path d="M0 330 C 68 306, 138 336, 205 330 C 256 325, 280 335, 300 330 L300 400 L0 400 Z" fill="#7ba62a"></path>
+    </svg>
+  </div>
+  <button class="mem-btn" id="mem-enter" type="button">
+    <span class="only-zh">进入回忆 ✨</span><span class="only-en">enter memory ✨</span>
+  </button>
+</div>
+
+<!-- ===== 第四页：看看照片 ===== -->
+<div id="page-pintro">
+  <div class="pintro-head">
+    <div class="only-zh is-block">时间过得太快<br>我们来看看<br>我们的照片吧！！！</div>
+    <div class="only-en is-block">Time flies so fast<br>let's look at<br>our photos!!!</div>
+  </div>
+  <button class="pintro-btn" id="pintro-go" type="button">
+    <span class="only-zh">看看照片 ✨</span><span class="only-en">view photos ✨</span>
+  </button>
+</div>
+
+<!-- ===== 第五页：照片库 ===== -->
+<div id="page-gallery">
+  <div class="gal-title"><span class="only-zh">照片库</span><span class="only-en">Photo Library</span></div>
+  <div class="gal-subtitle"><span class="only-zh">记录我们这六年的照片</span><span class="only-en">Photos of our six years</span></div>
+  <div class="gal-strip-wrap">
+    <button class="gal-chev gal-chev-left hidden" id="gal-prev" type="button" aria-label="上一页">
+      <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="34,6 8,60 34,114"></polyline></svg>
+    </button>
+    <div class="gal-strip" id="gal-strip"></div>
+    <button class="gal-chev gal-chev-right" id="gal-next" type="button" aria-label="下一页">
+      <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="6,6 32,60 6,114"></polyline></svg>
+    </button>
   </div>
 </div>
 
@@ -880,6 +1146,127 @@
       if (fileBox) { fileBox.textContent = ''; delete fileBox.dataset.fileName; fileBox.classList.remove('has-file'); }
       if (nameInput) nameInput.value = '';
     });
+  });
+})();
+</script>
+
+<script>
+/* ===== 选完语言后的页面流程：进入回忆 → 看看照片 → 照片库 ===== */
+(function () {
+  var body = document.body;
+
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---- 语言选择 ---- */
+  var langZh = document.getElementById('lang-zh');
+  var langEn = document.getElementById('lang-en');
+  function chooseLang(en) {
+    if (en) body.classList.add('lang-en');
+    else body.classList.remove('lang-en');
+    body.classList.add('mem-on');            // 展开「进入回忆」页
+  }
+  if (langZh) langZh.addEventListener('click', function () { chooseLang(false); });
+  if (langEn) langEn.addEventListener('click', function () { chooseLang(true); });
+
+  /* ---- 进入回忆 → 看看照片 ---- */
+  var memEnter = document.getElementById('mem-enter');
+  if (memEnter) memEnter.addEventListener('click', function () {
+    body.classList.add('pintro-on');
+    setTimeout(function () { body.classList.add('pintro-bg'); }, 60);  // 背景由白渐变到彩色
+  });
+
+  /* ---- 照片库 ---- */
+  /* 把照片放进 images/<年级>/static/ 后，在下面填写路径，第一张会显示在胶片里 */
+  var GRADE_PHOTOS = {
+    '1H': [],
+    '2H': ['images/2H/static/6.png'],
+    '3H': ['images/3H/static/7.png'],
+    '4H': ['images/4H/static/9.png'],
+    '5H': ['images/5H/static/4.png'],
+    '6H': ['images/6H/static/10.png']
+  };
+  var SCREENS = [['1H', '2H', '3H'], ['4H', '5H', '6H']];
+  var screenIndex = 0;
+
+  var strip = document.getElementById('gal-strip');
+  var galPrev = document.getElementById('gal-prev');
+  var galNext = document.getElementById('gal-next');
+  var pintroGo = document.getElementById('pintro-go');
+
+  function isEn() { return body.classList.contains('lang-en'); }
+
+  function photoCell(grade) {
+    var cell = document.createElement('div');
+    cell.className = 'gal-cell';
+
+    var frame = document.createElement('div');
+    frame.className = 'gal-frame';
+
+    var perf = document.createElement('div');
+    perf.className = 'gal-perf';
+    perf.innerHTML = '<span>400TM</span><span>' + grade + '</span><span>400TM</span>';
+    frame.appendChild(perf);
+
+    var src = (GRADE_PHOTOS[grade] || [])[0];
+    if (src) {
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = grade;
+      img.addEventListener('error', function () { frame.removeChild(img); });
+      frame.appendChild(img);
+    }
+
+    var label = document.createElement('div');
+    label.className = 'gal-grade';
+    label.textContent = grade;
+
+    cell.appendChild(frame);
+    cell.appendChild(label);
+    return cell;
+  }
+
+  function nextCell() {
+    var cell = document.createElement('div');
+    cell.className = 'gal-cell';
+    var frame = document.createElement('div');
+    frame.className = 'gal-frame gal-next-frame';
+    frame.textContent = isEn() ? 'next' : '下一页';
+    frame.addEventListener('click', function () {
+      if (screenIndex >= SCREENS.length - 1) showToast('后面还有，等我加照片～');
+      else goScreen(screenIndex + 1);
+    });
+    cell.appendChild(frame);
+    return cell;
+  }
+
+  function renderScreen() {
+    if (!strip) return;
+    strip.innerHTML = '';
+    (SCREENS[screenIndex] || []).forEach(function (g) { strip.appendChild(photoCell(g)); });
+    strip.appendChild(nextCell());
+    if (galPrev) galPrev.classList.toggle('hidden', screenIndex <= 0);
+    if (galNext) galNext.classList.toggle('hidden', screenIndex >= SCREENS.length - 1);
+  }
+
+  function goScreen(i) {
+    if (i < 0 || i >= SCREENS.length) return;
+    screenIndex = i;
+    renderScreen();
+  }
+  if (galPrev) galPrev.addEventListener('click', function () { goScreen(screenIndex - 1); });
+  if (galNext) galNext.addEventListener('click', function () { goScreen(screenIndex + 1); });
+
+  if (pintroGo) pintroGo.addEventListener('click', function () {
+    renderScreen();
+    body.classList.add('gallery-on');
   });
 })();
 </script>
