@@ -528,7 +528,7 @@
      上一页（页面返回）：进入回忆 / 看看照片 / 照片库 三页左下角
      ============================================================ */
   .page-back {
-    position: absolute;
+    position: fixed;
     left: clamp(16px, 3vw, 40px);
     bottom: clamp(16px, 3vh, 36px);
     z-index: 12;
@@ -660,17 +660,24 @@
     inset: 0;
     z-index: 7;
     background: #000;
+    padding: clamp(70px, 12vh, 130px) clamp(16px, 3vw, 60px) clamp(90px, 14vh, 150px);
+    opacity: 0;
+    pointer-events: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    transition: opacity .9s ease;
+  }
+  body.gallery-on #page-gallery { opacity: 1; pointer-events: auto; }
+
+  /* 内容不足一屏时居中，超过一屏时可正常滚动（不裁切顶部） */
+  .gal-inner {
+    min-height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(70px, 12vh, 130px) clamp(16px, 3vw, 60px) clamp(26px, 6vh, 70px);
-    opacity: 0;
-    pointer-events: none;
-    overflow: hidden;
-    transition: opacity .9s ease;
   }
-  body.gallery-on #page-gallery { opacity: 1; pointer-events: auto; }
 
   .gal-title { color: #fff; font-weight: 900; font-size: clamp(40px, 8vw, 118px); line-height: 1; }
   .gal-subtitle { color: #fff; font-weight: 900; font-size: clamp(15px, 2.2vw, 36px); margin-top: clamp(8px, 1.6vh, 20px); }
@@ -770,6 +777,40 @@
     color: #666;
     white-space: pre-line;
   }
+
+  /* 回忆相册：自动读取云端照片 */
+  .cloud-album {
+    width: min(1560px, 94vw);
+    margin-top: clamp(20px, 4vh, 52px);
+    padding: clamp(12px, 1.6vh, 22px) clamp(12px, 1.6vw, 28px);
+    background: #141414;
+  }
+  .cloud-album[hidden] { display: none; }
+  .cloud-title {
+    color: #fff;
+    font-weight: 900;
+    font-size: clamp(18px, 2.6vw, 36px);
+    margin-bottom: clamp(10px, 1.4vh, 18px);
+  }
+  .cloud-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(84px, 11vw, 180px), 1fr));
+    gap: clamp(6px, .9vw, 14px);
+  }
+  .cloud-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #222;
+    cursor: pointer;
+  }
+  .cloud-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .55s ease;
+  }
+  .cloud-item:hover img { transform: scale(1.07); }
 
   /* ============================================================
      第六页：班级详情页（照片像电影片段一样轮流切换）
@@ -1073,16 +1114,23 @@
 
 <!-- ===== 第五页：照片库 ===== -->
 <div id="page-gallery">
-  <div class="gal-title"><span class="only-zh">照片库</span><span class="only-en">Photo Library</span></div>
-  <div class="gal-subtitle"><span class="only-zh">记录我们这六年的照片</span><span class="only-en">Photos of our six years</span></div>
-  <div class="gal-strip-wrap">
-    <button class="gal-chev gal-chev-left hidden" id="gal-prev" type="button" aria-label="上一页">
-      <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="34,6 8,60 34,114"></polyline></svg>
-    </button>
-    <div class="gal-strip" id="gal-strip"></div>
-    <button class="gal-chev gal-chev-right" id="gal-next" type="button" aria-label="下一页">
-      <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="6,6 32,60 6,114"></polyline></svg>
-    </button>
+  <div class="gal-inner">
+    <div class="gal-title"><span class="only-zh">照片库</span><span class="only-en">Photo Library</span></div>
+    <div class="gal-subtitle"><span class="only-zh">记录我们这六年的照片</span><span class="only-en">Photos of our six years</span></div>
+    <div class="gal-strip-wrap">
+      <button class="gal-chev gal-chev-left hidden" id="gal-prev" type="button" aria-label="上一页">
+        <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="34,6 8,60 34,114"></polyline></svg>
+      </button>
+      <div class="gal-strip" id="gal-strip"></div>
+      <button class="gal-chev gal-chev-right" id="gal-next" type="button" aria-label="下一页">
+        <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="6,6 32,60 6,114"></polyline></svg>
+      </button>
+    </div>
+    <!-- 回忆相册：自动读取云端（Supabase）photo/ 里的照片 -->
+    <div class="cloud-album" id="cloud-album" hidden>
+      <div class="cloud-title"><span class="only-zh">回忆相册</span><span class="only-en">Memory Album</span></div>
+      <div class="cloud-grid" id="cloud-grid"></div>
+    </div>
   </div>
   <button class="page-back" id="back-gallery" type="button">
     <span class="only-zh">← 上一页</span><span class="only-en">← previous</span>
@@ -1676,8 +1724,69 @@
 
   if (pintroGo) pintroGo.addEventListener('click', function () {
     renderScreen();
+    loadCloudAlbum();
     body.classList.add('gallery-on');
   });
+
+  /* ============================================================
+     回忆相册：自动读取 Supabase 存储 photo/ 里的照片
+     这里用的是「公开 key」，只能读取、不能上传；
+     上传只有管理员能在 Supabase 控制台做（陌生人传不了）。
+     ============================================================ */
+  var SB_URL = 'https://bajjdevbrxspucypptpv.supabase.co';
+  var SB_KEY = 'sb_publishable_BU-NpmCjrvSi2iLzUdD4xw_gTxbSPEG';
+  var SB_BUCKET = 'graduation-files';
+  var SB_DIR = 'photo';
+
+  var cloudAlbum = document.getElementById('cloud-album');
+  var cloudGrid = document.getElementById('cloud-grid');
+  var cloudLoaded = false;
+
+  function sbPublicUrl(path) {
+    return SB_URL + '/storage/v1/object/public/' + SB_BUCKET + '/' +
+           path.split('/').map(encodeURIComponent).join('/');
+  }
+  function isImageName(name) {
+    return /\.(jpe?g|png|gif|webp|avif|bmp)$/i.test(name);
+  }
+
+  function loadCloudAlbum() {
+    if (!cloudAlbum || !cloudGrid || cloudLoaded) return;
+    cloudLoaded = true;
+    fetch(SB_URL + '/storage/v1/object/list/' + SB_BUCKET, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        prefix: SB_DIR + '/',
+        limit: 1000,
+        sortBy: { column: 'name', order: 'asc' }
+      })
+    }).then(function (res) { return res.json(); }).then(function (files) {
+      var imgs = (files || []).filter(function (f) {
+        return f && f.name && f.name.charAt(0) !== '.' && isImageName(f.name);
+      });
+      if (!imgs.length) return;              /* 没照片就不显示这一块 */
+      imgs.forEach(function (f, idx) {
+        var src = sbPublicUrl(SB_DIR + '/' + f.name);
+        var item = document.createElement('div');
+        item.className = 'cloud-item';
+        var img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = '回忆照片 ' + (idx + 1);
+        img.src = src;
+        item.appendChild(img);
+        item.addEventListener('click', function () {
+          openViewer(src, (isEn() ? 'Photo ' : '回忆照片 ') + (idx + 1));
+        });
+        cloudGrid.appendChild(item);
+      });
+      cloudAlbum.hidden = false;
+    }).catch(function () { /* 读取失败就静默隐藏，不影响页面 */ });
+  }
 
   /* ============================================================
      班级详情页
