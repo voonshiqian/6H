@@ -32,6 +32,16 @@
 4. 点击 **"音乐条"** 播放背景音乐
 5. 底部右上角 🔒 为管理菜单（需 Supabase 账号）
 
+## 本地预览
+
+在项目根目录启动一个静态服务器即可预览：
+
+```bash
+python3 -m http.server 8000
+```
+
+然后浏览器打开 <http://localhost:8000>
+
 ## 技术栈
 
 HTML5 + CSS3 + JavaScript + Supabase
