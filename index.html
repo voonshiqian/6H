@@ -1571,6 +1571,9 @@
   var SCREENS = [['1H', '2H', '3H'], ['4H', '5H', '6H']];
   var screenIndex = 0;
 
+  /* 没有照片的班级：用一张展示照占位（1H 因疫情没有照片） */
+  var PLACEHOLDER = { '1H': 'images/1H/1H.svg' };
+
   /* 预加载所有班级照片：点进班级时不再「加载慢 / 先显示上一张」 */
   Object.keys(CLASS_DATA).forEach(function (g) {
     CLASS_DATA[g].forEach(function (src) { var im = new Image(); im.src = src; });
@@ -1621,6 +1624,11 @@
       img.alt = grade;
       startMovie(img, photos);
       frame.appendChild(img);
+    } else if (PLACEHOLDER[grade]) {
+      var ph = document.createElement('img');
+      ph.alt = grade;
+      ph.src = PLACEHOLDER[grade];
+      frame.appendChild(ph);
     } else {
       var msg = document.createElement('div');
       msg.className = 'gal-frame-msg';
