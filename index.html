@@ -771,7 +771,7 @@
   }
   function tryPass() {
     if (passInput.value === ADMIN_PASSWORD) {
-      try { sessionStorage.setItem('gradAdminAuth', '1'); } catch (e) {}
+      try { localStorage.setItem('gradAdminAuth', '1'); } catch (e) {}
       hideAuth();
       openAdmin();
     } else {
@@ -785,7 +785,7 @@
 
   openBtn.addEventListener('click', function () {
     var ok = false;
-    try { ok = sessionStorage.getItem('gradAdminAuth') === '1'; } catch (e) {}
+    try { ok = localStorage.getItem('gradAdminAuth') === '1'; } catch (e) {}
     if (ok) openAdmin(); else showAuth();
   });
   Array.prototype.forEach.call(admin.querySelectorAll('[data-admin-close]'), function (el) {
