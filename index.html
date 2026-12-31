@@ -385,6 +385,19 @@
     padding: clamp(12px, 1.6vh, 20px) clamp(14px, 1.4vw, 22px);
     outline: none;
   }
+  .admin-select {
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: clamp(17px, 1.8vw, 28px);
+    color: var(--ink);
+    background: #fff;
+    border: 3px solid var(--ink);
+    padding: clamp(12px, 1.6vh, 20px) clamp(14px, 1.4vw, 22px);
+    outline: none;
+    cursor: pointer;
+  }
   .admin-addbtn {
     font-family: inherit;
     font-weight: 900;
@@ -507,6 +520,28 @@
   body.lang-en .only-zh { display: none; }
   body.lang-en .only-en { display: inline; }
   body.lang-en .only-en.is-block { display: block; }
+
+  /* ============================================================
+     上一页（页面返回）：进入回忆 / 看看照片 / 照片库 三页左下角
+     ============================================================ */
+  .page-back {
+    position: absolute;
+    left: clamp(16px, 3vw, 40px);
+    bottom: clamp(16px, 3vh, 36px);
+    z-index: 12;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: clamp(15px, 2.2vw, 26px);
+    color: var(--ink);
+    background: rgba(255, 255, 255, .92);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    padding: clamp(9px, 1.4vh, 15px) clamp(16px, 2vw, 30px);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .page-back:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.14); }
 
   /* ============================================================
      第三页：进入回忆
@@ -1014,6 +1049,9 @@
   <button class="mem-btn" id="mem-enter" type="button">
     <span class="only-zh">进入回忆 ✨</span><span class="only-en">enter memory ✨</span>
   </button>
+  <button class="page-back" id="back-memory" type="button">
+    <span class="only-zh">← 上一页</span><span class="only-en">← previous</span>
+  </button>
 </div>
 
 <!-- ===== 第四页：看看照片 ===== -->
@@ -1024,6 +1062,9 @@
   </div>
   <button class="pintro-btn" id="pintro-go" type="button">
     <span class="only-zh">看看照片 ✨</span><span class="only-en">view photos ✨</span>
+  </button>
+  <button class="page-back" id="back-pintro" type="button">
+    <span class="only-zh">← 上一页</span><span class="only-en">← previous</span>
   </button>
 </div>
 
@@ -1040,6 +1081,9 @@
       <svg viewBox="0 0 40 120" preserveAspectRatio="none"><polyline points="6,6 32,60 6,114"></polyline></svg>
     </button>
   </div>
+  <button class="page-back" id="back-gallery" type="button">
+    <span class="only-zh">← 上一页</span><span class="only-en">← previous</span>
+  </button>
 </div>
 
 <!-- ===== 第六页：班级详情页 ===== -->
@@ -1112,6 +1156,16 @@
     <div class="admin-section" data-sec="photo">
       <div class="admin-sec-head">照片库 <span class="ico">📷</span></div>
       <div class="admin-form">
+        <div class="admin-field">
+          <span class="admin-label">放到文件夹</span>
+          <select class="admin-select admin-folder">
+            <option value="2H">2H</option>
+            <option value="3H">3H</option>
+            <option value="4H">4H</option>
+            <option value="5H">5H</option>
+            <option value="6H">6H</option>
+          </select>
+        </div>
         <div class="admin-field">
           <span class="admin-label">名称（可不填）</span>
           <input type="text" class="admin-name" autocomplete="off">
@@ -1394,7 +1448,7 @@
     list.forEach(function (item, idx) {
       var tr = document.createElement('tr');
       var nameTd = document.createElement('td');
-      nameTd.textContent = item.name;
+      nameTd.textContent = item.class ? item.name + '（' + item.class + '）' : item.name;
       var opTd = document.createElement('td');
       var del = document.createElement('button');
       del.type = 'button';
@@ -1419,6 +1473,7 @@
     var fileInput = sec.querySelector('.admin-file');
     var fileBox = sec.querySelector('.admin-filebox');
     var nameInput = sec.querySelector('.admin-name');
+    var folderSel = sec.querySelector('.admin-folder');
     var submit = sec.querySelector('.admin-submit');
     if (!submit) return; /* 留言库没有表单 */
 
@@ -1438,7 +1493,9 @@
       var custom = nameInput ? nameInput.value.trim() : '';
       var name = custom || fileName;
       if (!name) { showToast('请先添加文件'); return; }
-      store[tab].push({ name: name });
+      var item = { name: name };
+      if (folderSel && folderSel.value) item.class = folderSel.value;   // 记录放入哪个班级文件夹
+      store[tab].push(item);
       save();
       render(tab);
       if (fileInput) fileInput.value = '';
@@ -1482,6 +1539,19 @@
     body.classList.add('pintro-on');
     setTimeout(function () { body.classList.add('pintro-bg'); }, 60);  // 背景由白渐变到彩色
   });
+
+  /* ---- 上一页（页面返回）：进入回忆 / 看看照片 / 照片库 各退回上一页 ---- */
+  function goBackTo(step) {
+    if (step === 'language') body.classList.remove('mem-on');               // 进入回忆 → 语言选择
+    else if (step === 'memory') body.classList.remove('pintro-on', 'pintro-bg'); // 看看照片 → 进入回忆
+    else if (step === 'pintro') body.classList.remove('gallery-on');        // 照片库 → 看看照片
+  }
+  var backMemory = document.getElementById('back-memory');
+  var backPintro = document.getElementById('back-pintro');
+  var backGallery = document.getElementById('back-gallery');
+  if (backMemory) backMemory.addEventListener('click', function () { goBackTo('language'); });
+  if (backPintro) backPintro.addEventListener('click', function () { goBackTo('memory'); });
+  if (backGallery) backGallery.addEventListener('click', function () { goBackTo('pintro'); });
 
   /* ============================================================
      班级数据：每个班级两类照片 → static（静态）+ action（动作），
