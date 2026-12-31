@@ -1350,21 +1350,11 @@
   /* ---- 管理菜单密码（前端校验，仅防误点） ---- */
   var ADMIN_PASSWORD = 'VSQian6H';   // ← 改成你要的密码
 
-  /* ---- 登录态持久化：localStorage 为主，Cookie / 内存兜底 ----
-     隐私模式或预览沙箱里 localStorage 会抛异常，仅靠它会导致刷新后掉登录。 */
+  /* ---- 登录态：只在当前会话（页面）有效 ----
+     输一次密码后，不刷新就一直免密；刷新 / 重开页面即退出，需要重新输密码。 */
   var memAuth = false;
-  function isAuthed() {
-    try { if (localStorage.getItem('gradAdminAuth') === '1') return true; } catch (e) {}
-    try { if (/(?:^|;\s*)gradAdminAuth=1(?:;|$)/.test(document.cookie)) return true; } catch (e) {}
-    try { if (/(?:^|;)gradAuth=1(?:;|$)/.test(window.name || '')) return true; } catch (e) {} // 沙箱里 storage 全被禁时靠 window.name 兜底（刷新不丢）
-    return memAuth;
-  }
-  function setAuthed() {
-    memAuth = true;
-    try { localStorage.setItem('gradAdminAuth', '1'); } catch (e) {}
-    try { document.cookie = 'gradAdminAuth=1; max-age=31536000; path=/; SameSite=Lax'; } catch (e) {}
-    try { if (!/(?:^|;)gradAuth=1(?:;|$)/.test(window.name || '')) window.name = (window.name ? window.name + ';' : '') + 'gradAuth=1'; } catch (e) {}
-  }
+  function isAuthed() { return memAuth; }
+  function setAuthed() { memAuth = true; }
 
   /* ---- 打开 / 关闭 ---- */
   function openAdmin() {
