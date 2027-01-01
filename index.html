@@ -1633,14 +1633,54 @@
       del.className = 'admin-del';
       del.textContent = '删除';
       del.addEventListener('click', function () {
-        store[tab].splice(idx, 1);
-        save();
-        render(tab);
+        deleteItem(tab, idx);
       });
       opTd.appendChild(del);
       tr.appendChild(nameTd);
       tr.appendChild(opTd);
       tbody.appendChild(tr);
+    });
+  }
+
+  /* ---- 删除：照片/视频/音乐同时删除 Supabase 云端文件 ---- */
+  function cloudPathFor(tab, item) {
+    if (!item || !item.name) return null;
+    if (tab === 'photo') return item.class ? ('photo/' + item.class + '/' + item.name) : null;
+    if (tab === 'video') return 'video/' + item.name;
+    if (tab === 'music') return 'music/' + item.name;
+    return null;   /* 留言库只存本地，没有云端文件 */
+  }
+
+  function removeLocal(tab, idx) {
+    store[tab].splice(idx, 1);
+    save();
+    render(tab);
+  }
+
+  function deleteItem(tab, idx) {
+    var item = (store[tab] || [])[idx];
+    if (!item) return;
+    var path = cloudPathFor(tab, item);
+    if (!path) { removeLocal(tab, idx); return; }        /* 无云端文件，直接删本地 */
+    if (!isAuthed()) { showToast('登录已过期，请重新登录'); showAuth(); return; }
+
+    fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/'), {
+      method: 'DELETE',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + session.access_token }
+    }).then(function (r) {
+      return r.text().then(function (t) { return { ok: r.ok, status: r.status, body: t }; });
+    }).then(function (res) {
+      if (!res.ok) {
+        var msg = 'HTTP ' + res.status;
+        try { var j = JSON.parse(res.body); if (j && (j.message || j.error)) msg = j.message || j.error; } catch (e) {}
+        throw new Error(msg);
+      }
+      removeLocal(tab, idx);
+      showToast('已删除');
+    }).catch(function (err) {
+      var m = String(err.message);
+      if (m.indexOf('row-level security') >= 0 || m.indexOf('403') >= 0) showToast('没有删除权限：请在 Supabase 加 DELETE 策略');
+      else showToast('删除失败：' + m);
     });
   }
 
