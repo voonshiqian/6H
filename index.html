@@ -1595,9 +1595,15 @@
         },
         body: f
       }).then(function (r) {
+        return r.text().then(function (t) { return { ok: r.ok, status: r.status, body: t }; });
+      }).then(function (res) {
         submit.disabled = false;
         submit.textContent = oldText;
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (!res.ok) {
+          var msg = 'HTTP ' + res.status;
+          try { var j = JSON.parse(res.body); if (j && j.message) msg = j.message; } catch (e) {}
+          throw new Error(msg);
+        }
         var item = { name: rawName };
         if (grade) item.class = grade;
         store[tab].push(item);
@@ -1610,7 +1616,9 @@
       }).catch(function (err) {
         submit.disabled = false;
         submit.textContent = oldText;
-        showToast(String(err.message).indexOf('403') >= 0 ? '没有上传权限（请检查登录 / RLS）' : '上传失败：' + err.message);
+        var m = String(err.message);
+        if (m.indexOf('row-level security') >= 0) showToast('同名文件已存在，或没有覆盖权限');
+        else showToast('上传失败：' + m);
       });
     });
   });
