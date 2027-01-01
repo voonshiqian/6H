@@ -241,7 +241,6 @@
     .intro-card { left: 50%; bottom: 16%; transform: translateX(-50%) translateX(-120px); }
     body.text-on .intro-card { transform: translateX(-50%); }
     body.intro-out .intro-card { transform: translateX(-50%) translateX(140px); }
-    .intro-arrow { display: none; }
 
     /* 手机端：音乐条收紧，避免占满整屏并遮挡顶部文字 */
     #music-bar { top: 8px; right: 8px; gap: 6px; padding: 6px 12px 6px 8px; }
@@ -1433,14 +1432,31 @@
   function drawIntroArrow() {
     var arrow = document.querySelector('.intro-arrow');
     var play = document.getElementById('play-toggle-btn');
-    if (!arrow || !play || window.innerWidth <= 640) return;   // 手机端箭头隐藏
+    var card = document.querySelector('.intro-card');
+    if (!arrow || !play) return;
+
     var pr = play.getBoundingClientRect();
-    var endX = pr.left - 10;
-    var endY = pr.bottom + 12;
-    var startX = Math.max(24, endX - Math.min(window.innerWidth * 0.44, 620));
-    var startY = Math.min(window.innerHeight * 0.8, endY + 520);
+    var startX, startY, endX, endY;
+
+    if (window.innerWidth <= 640) {
+      /* 手机端（竖屏）：从提示卡左上方弯出一条箭头，指向右上角的 ▶ */
+      if (!card) return;
+      var cr = card.getBoundingClientRect();
+      var cardLeft = (window.innerWidth - cr.width) / 2;   // 手机端卡片始终水平居中（忽略入场位移）
+      startX = cardLeft + 26;
+      startY = cr.top - 6;
+      endX = pr.left + pr.width * 0.5;
+      endY = pr.bottom + 10;
+    } else {
+      endX = pr.left - 10;
+      endY = pr.bottom + 12;
+      startX = Math.max(24, endX - Math.min(window.innerWidth * 0.44, 620));
+      startY = Math.min(window.innerHeight * 0.8, endY + 520);
+    }
+
     var W = endX - startX, H = startY - endY;
-    if (W <= 20 || H <= 20) return;
+    if (W <= 16 || H <= 16) { arrow.style.opacity = 0; return; }
+    arrow.style.opacity = '';
     arrow.style.left = startX + 'px';
     arrow.style.top = endY + 'px';
     arrow.style.width = W + 'px';
@@ -1453,6 +1469,10 @@
       ' C ' + (W * .66) + ' ' + (H * .08) + ', ' + (W * .86) + ' ' + (H * .16) + ', ' + W + ' 0');
   }
   drawIntroArrow();
+  setTimeout(drawIntroArrow, 700);   // 字体/布局稳定后再算一次
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { drawIntroArrow(); });   // 自定义字体加载完再算
+  }
   window.addEventListener('resize', drawIntroArrow);
 })();
 </script>
