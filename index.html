@@ -1302,10 +1302,11 @@
 <!-- ===== 进入管理菜单的密码弹窗 ===== -->
 <div id="admin-auth" class="admin-auth" aria-hidden="true">
   <div class="admin-auth-box">
-    <div class="admin-auth-title">请输入密码</div>
-    <input type="password" id="admin-pass" class="admin-pass" autocomplete="off" inputmode="text">
+    <div class="admin-auth-title">管理员登录</div>
+    <input type="email" id="admin-email" class="admin-pass" autocomplete="username" inputmode="email" placeholder="邮箱">
+    <input type="password" id="admin-pass" class="admin-pass" autocomplete="current-password" inputmode="text" placeholder="密码">
     <div class="admin-auth-tip" id="admin-auth-tip"></div>
-    <button id="admin-pass-ok" class="admin-submit" type="button">确定</button>
+    <button id="admin-pass-ok" class="admin-submit" type="button">登录</button>
   </div>
 </div>
 
@@ -1410,14 +1411,16 @@
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
   }
 
-  /* ---- 管理菜单密码（前端校验，仅防误点） ---- */
-  var ADMIN_PASSWORD = 'VSQian6H';   // ← 改成你要的密码
+  /* ---- Supabase：网页里只放 public key（只能读），上传权限由 RLS 控制 ---- */
+  var SB_URL = 'https://bajjdevbrxspucypptpv.supabase.co';
+  var SB_KEY = 'sb_publishable_BU-NpmCjrvSi2iLzUdD4xw_gTxbSPEG';
+  var SB_BUCKET = 'graduation-files';
 
-  /* ---- 登录态：只在当前会话（页面）有效 ----
-     输一次密码后，不刷新就一直免密；刷新 / 重开页面即退出，需要重新输密码。 */
-  var memAuth = false;
-  function isAuthed() { return memAuth; }
-  function setAuthed() { memAuth = true; }
+  /* ---- 登录态：当前会话有效（存临时令牌，刷新 / 重开即退出） ---- */
+  var session = null;   // { access_token, expires_at }
+  function isAuthed() {
+    return !!session && !!session.access_token && session.expires_at * 1000 > Date.now() + 5000;
+  }
 
   /* ---- 打开 / 关闭 ---- */
   function openAdmin() {
@@ -1429,8 +1432,9 @@
     admin.setAttribute('aria-hidden', 'true');
   }
 
-  /* ---- 密码弹窗 ---- */
+  /* ---- 登录弹窗 ---- */
   var auth = document.getElementById('admin-auth');
+  var emailInput = document.getElementById('admin-email');
   var passInput = document.getElementById('admin-pass');
   var passOk = document.getElementById('admin-pass-ok');
   var authTip = document.getElementById('admin-auth-tip');
@@ -1439,25 +1443,46 @@
     auth.setAttribute('aria-hidden', 'false');
     passInput.value = '';
     authTip.textContent = '';
-    setTimeout(function () { passInput.focus(); }, 60);
+    setTimeout(function () { (emailInput.value ? passInput : emailInput).focus(); }, 60);
   }
   function hideAuth() {
     auth.classList.remove('show');
     auth.setAttribute('aria-hidden', 'true');
   }
-  function tryPass() {
-    if (passInput.value === ADMIN_PASSWORD) {
-      setAuthed();
+  function tryLogin() {
+    var email = emailInput.value.trim();
+    var pass = passInput.value;
+    if (!email || !pass) { authTip.textContent = '请输入邮箱和密码'; return; }
+    authTip.textContent = '登录中…';
+    passOk.disabled = true;
+    fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: pass })
+    }).then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, d: d }; });
+    }).then(function (res) {
+      passOk.disabled = false;
+      if (!res.ok || !res.d || !res.d.access_token) {
+        authTip.textContent = '邮箱或密码不正确';
+        passInput.value = '';
+        passInput.focus();
+        return;
+      }
+      session = {
+        access_token: res.d.access_token,
+        expires_at: res.d.expires_at || (Math.floor(Date.now() / 1000) + (res.d.expires_in || 3600))
+      };
       hideAuth();
       openAdmin();
-    } else {
-      authTip.textContent = '密码不正确';
-      passInput.value = '';
-      passInput.focus();
-    }
+    }).catch(function () {
+      passOk.disabled = false;
+      authTip.textContent = '网络错误，请重试';
+    });
   }
-  passOk.addEventListener('click', tryPass);
-  passInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryPass(); });
+  passOk.addEventListener('click', tryLogin);
+  passInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') tryLogin(); });
+  emailInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') passInput.focus(); });
 
   openBtn.addEventListener('click', function () {
     if (isAuthed()) openAdmin(); else showAuth();
@@ -1544,18 +1569,49 @@
     }
 
     submit.addEventListener('click', function () {
-      var fileName = fileBox ? fileBox.dataset.fileName : '';
+      var f = fileInput && fileInput.files && fileInput.files[0];
+      if (!f) { showToast('请先添加文件'); return; }
+      if (!isAuthed()) { showToast('登录已过期，请重新登录'); showAuth(); return; }
+
       var custom = nameInput ? nameInput.value.trim() : '';
-      var name = custom || fileName;
-      if (!name) { showToast('请先添加文件'); return; }
-      var item = { name: name };
-      if (folderSel && folderSel.value) item.class = folderSel.value;   // 记录放入哪个班级文件夹
-      store[tab].push(item);
-      save();
-      render(tab);
-      if (fileInput) fileInput.value = '';
-      if (fileBox) { fileBox.textContent = ''; delete fileBox.dataset.fileName; fileBox.classList.remove('has-file'); }
-      if (nameInput) nameInput.value = '';
+      var grade = folderSel ? folderSel.value : '';
+      /* 目录：照片进 photo/<班级>/，视频进 video/，音乐进 music/ */
+      var dir = tab === 'photo' ? 'photo/' + grade + '/' : tab + '/';
+      var ext = (f.name.match(/\.[A-Za-z0-9]+$/) || [''])[0];
+      var base = custom || f.name.replace(/\.[A-Za-z0-9]+$/, '');
+      var rawName = (ext && base.slice(-ext.length).toLowerCase() !== ext.toLowerCase()) ? base + ext : base;
+      var path = dir + rawName;
+
+      var oldText = submit.textContent;
+      submit.disabled = true;
+      submit.textContent = '上传中…';
+      fetch(SB_URL + '/storage/v1/object/' + SB_BUCKET + '/' + path.split('/').map(encodeURIComponent).join('/'), {
+        method: 'POST',
+        headers: {
+          'apikey': SB_KEY,
+          'Authorization': 'Bearer ' + session.access_token,
+          'Content-Type': f.type || 'application/octet-stream',
+          'x-upsert': 'true'
+        },
+        body: f
+      }).then(function (r) {
+        submit.disabled = false;
+        submit.textContent = oldText;
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        var item = { name: rawName };
+        if (grade) item.class = grade;
+        store[tab].push(item);
+        save();
+        render(tab);
+        if (fileInput) fileInput.value = '';
+        if (fileBox) { fileBox.textContent = ''; delete fileBox.dataset.fileName; fileBox.classList.remove('has-file'); }
+        if (nameInput) nameInput.value = '';
+        showToast(tab === 'photo' ? ('已上传到 ' + grade) : '已上传');
+      }).catch(function (err) {
+        submit.disabled = false;
+        submit.textContent = oldText;
+        showToast(String(err.message).indexOf('403') >= 0 ? '没有上传权限（请检查登录 / RLS）' : '上传失败：' + err.message);
+      });
     });
   });
 })();
@@ -1814,24 +1870,30 @@
   var clsDown = document.getElementById('cls-down');
 
   var downTimer = null;
+  var classLoadToken = 0;
 
-  function openClass(grade) {
-    var allPhotos = CLASS_DATA[grade] || [];
-    /* 文件夹里只放 static（静态照），且不轮播 */
-    var statics = allPhotos.filter(function (p) { return p.indexOf('/static/') >= 0; });
-    var photos = statics.length ? statics : allPhotos;
-    clsName.textContent = grade;
+  /* 云端照片：读取 storage 里 photo/<班级>/ 的照片 */
+  function loadCloudPhotos(grade) {
+    var prefix = 'photo/' + grade + '/';
+    return fetch(SB_URL + '/storage/v1/object/list/' + SB_BUCKET, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prefix: prefix, limit: 1000, sortBy: { column: 'name', order: 'asc' } })
+    }).then(function (r) { return r.json(); }).then(function (files) {
+      return (files || [])
+        .filter(function (f) { return f && f.name && f.name.charAt(0) !== '.' && isImageName(f.name); })
+        .map(function (f) { return sbPublicUrl(prefix + f.name); });
+    }).catch(function () { return []; });
+  }
 
-    if (downTimer) { clearTimeout(downTimer); downTimer = null; }
-    clsHero.classList.remove('down-show');
-
+  function showHero(photos) {
     if (photos.length) {
       clsHeroMsg.style.display = 'none';
       clsImgA.style.display = 'none';
       clsImgB.style.display = '';
       clsImgA.classList.remove('on');
       clsImgB.classList.remove('on');
-      clsImgB.src = photos[0];                    // 只显示第一张静态照，不再轮播
+      clsImgB.src = photos[0];                    // 只显示第一张，不再轮播
       var showFirst = function () { clsImgB.classList.add('on'); };
       if (clsImgB.complete && clsImgB.naturalWidth) showFirst();
       else clsImgB.onload = showFirst;
@@ -1843,14 +1905,35 @@
       clsHeroMsg.style.display = '';
       clsHeroMsg.textContent = noPhotoText().replace('\n', '');
     }
+  }
+
+  function openClass(grade) {
+    var allPhotos = CLASS_DATA[grade] || [];
+    /* 文件夹里只放 static（静态照），且不轮播 */
+    var statics = allPhotos.filter(function (p) { return p.indexOf('/static/') >= 0; });
+    var localPhotos = statics.length ? statics : allPhotos;
+    clsName.textContent = grade;
+
+    if (downTimer) { clearTimeout(downTimer); downTimer = null; }
+    clsHero.classList.remove('down-show');
+
+    showHero(localPhotos);
 
     downTimer = setTimeout(function () { clsHero.classList.add('down-show'); }, 2600); // 几秒后出现下滑箭头
 
-    buildGrid(photos, grade);
+    buildGrid(localPhotos, grade);
 
     pageClass.scrollTop = 0;
     body.classList.add('class-on');
     pageClass.setAttribute('aria-hidden', 'false');
+
+    /* 追加云端的照片（photo/<班级>/），本地没有照片时也用它 */
+    var token = ++classLoadToken;
+    loadCloudPhotos(grade).then(function (cloud) {
+      if (!cloud.length || token !== classLoadToken) return;
+      if (!localPhotos.length) showHero(cloud);
+      buildGrid(localPhotos.concat(cloud), grade);
+    });
   }
 
   function closeClass() {
