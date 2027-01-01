@@ -803,6 +803,20 @@
   }
   .gal-next-frame:hover { background: #e6e6e6; }
 
+  /* 视频库卡片：跟在「下一页」卡片后面 */
+  .gal-video-frame {
+    font-family: inherit;
+    font-weight: 900;
+    color: #fff;
+    background: #000;
+    font-size: clamp(18px, 2.6vw, 42px);
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .gal-video-frame:hover { background: #242424; }
+  .gal-video-frame .gv-ico { font-size: clamp(20px, 3vw, 48px); line-height: 1; }
+
   .gal-chev {
     flex: 0 0 auto;
     width: clamp(24px, 3vw, 58px);
@@ -876,6 +890,74 @@
     transition: transform .55s ease;
   }
   .cloud-item:hover img { transform: scale(1.07); }
+
+  /* 视频库：全屏浮层（层级低于照片查看器，播放时用查看器） */
+  #video-lib {
+    position: fixed;
+    inset: 0;
+    z-index: 38;
+    padding: clamp(18px, 4vh, 46px) clamp(16px, 4vw, 56px);
+    background: rgba(10, 10, 12, .94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  #video-lib.show { opacity: 1; pointer-events: auto; }
+  .vlib-inner { width: min(1560px, 94vw); margin: 0 auto; }
+  .vlib-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: clamp(14px, 3vh, 30px);
+  }
+  .vlib-title { color: #fff; font-weight: 900; font-size: clamp(24px, 3.6vw, 54px); }
+  .vlib-close {
+    font-family: inherit;
+    font-weight: 900;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    font-size: clamp(28px, 4vw, 52px);
+    line-height: 1;
+    cursor: pointer;
+  }
+  .vlib-empty {
+    color: rgba(255, 255, 255, .72);
+    font-weight: 900;
+    font-size: clamp(16px, 2.2vw, 30px);
+    text-align: center;
+    padding: 8vh 0;
+  }
+  .vlib-empty[hidden] { display: none; }
+  .vlib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(170px, 26vw, 380px), 1fr));
+    gap: clamp(10px, 1.4vw, 20px);
+  }
+  .vlib-item {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+  }
+  .vlib-item video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vlib-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: clamp(28px, 4vw, 60px);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .65);
+    pointer-events: none;
+  }
 
   /* 手机端：胶片改为横向滑动，避免每张照片被挤到只剩几十像素 */
   @media (max-width: 640px) {
@@ -1262,6 +1344,7 @@
 <div id="page-viewer" aria-hidden="true">
   <div class="vw-name" id="vw-name"></div>
   <img class="vw-photo" id="vw-photo" alt="">
+  <video class="vw-photo" id="vw-video" controls playsinline hidden></video>
   <button class="vw-close" id="vw-close" type="button" aria-label="关闭">✕</button>
   <a class="vw-dl" id="vw-dl" href="#" download>
     <span class="vw-dl-icon">
@@ -1269,6 +1352,20 @@
     </span>
     <span><span class="only-zh">下载</span><span class="only-en">download</span></span>
   </a>
+</div>
+
+<!-- ===== 视频库 ===== -->
+<div id="video-lib" aria-hidden="true">
+  <div class="vlib-inner">
+    <div class="vlib-head">
+      <div class="vlib-title"><span class="only-zh">视频库</span><span class="only-en">Video Library</span></div>
+      <button class="vlib-close" id="vlib-close" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="vlib-grid" id="video-grid"></div>
+    <div class="vlib-empty" id="vlib-empty" hidden>
+      <span class="only-zh">还没有视频</span><span class="only-en">No videos yet</span>
+    </div>
+  </div>
 </div>
 
 <!-- ===== 管理菜单 ===== -->
@@ -1918,12 +2015,26 @@
     return cell;
   }
 
+  function videoCell() {
+    var cell = document.createElement('div');
+    cell.className = 'gal-cell';
+    var frame = document.createElement('div');
+    frame.className = 'gal-frame gal-video-frame clickable';
+    frame.innerHTML = '<span class="gv-ico">▶</span><span>' + (isEn() ? 'Videos' : '视频库') + '</span>';
+    frame.addEventListener('click', openVideoLib);
+    cell.appendChild(frame);
+    return cell;
+  }
+
   function renderScreen() {
     if (!strip) return;
     clearMovies();
     strip.innerHTML = '';
     (SCREENS[screenIndex] || []).forEach(function (g) { strip.appendChild(photoCell(g)); });
-    if (screenIndex === SCREENS.length - 1) strip.appendChild(nextCell());  // 「下一页」卡片只留在最后一屏
+    if (screenIndex === SCREENS.length - 1) {   // 「下一页」+「视频库」卡片只留在最后一屏
+      strip.appendChild(nextCell());
+      strip.appendChild(videoCell());
+    }
     if (galPrev) galPrev.classList.toggle('hidden', screenIndex <= 0);
     if (galNext) galNext.classList.toggle('hidden', screenIndex >= SCREENS.length - 1);
   }
@@ -2001,6 +2112,69 @@
       cloudAlbum.hidden = false;
     }).catch(function () { /* 读取失败就静默隐藏，不影响页面 */ });
   }
+
+  /* ============================================================
+     视频库：自动读取 Supabase 存储 video/ 里的视频
+     ============================================================ */
+  var videoLib = document.getElementById('video-lib');
+  var videoGrid = document.getElementById('video-grid');
+  var vlibEmpty = document.getElementById('vlib-empty');
+  var vlibClose = document.getElementById('vlib-close');
+  var videoLoaded = false;
+
+  function isVideoName(name) {
+    return /\.(mp4|webm|ogv|mov|m4v)$/i.test(name);
+  }
+
+  function loadVideoLib() {
+    if (!videoGrid || videoLoaded) return;
+    videoLoaded = true;
+    fetch(SB_URL + '/storage/v1/object/list/' + SB_BUCKET, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prefix: 'video/', limit: 1000, sortBy: { column: 'name', order: 'asc' } })
+    }).then(function (r) { return r.json(); }).then(function (files) {
+      var vids = (files || []).filter(function (f) {
+        return f && f.name && f.name.charAt(0) !== '.' && isVideoName(f.name);
+      });
+      if (!vids.length) { if (vlibEmpty) vlibEmpty.hidden = false; return; }
+      vids.forEach(function (f, idx) {
+        var src = sbPublicUrl('video/' + f.name);
+        var item = document.createElement('div');
+        item.className = 'vlib-item';
+        var vid = document.createElement('video');
+        vid.preload = 'metadata';
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.src = src;
+        item.appendChild(vid);
+        var play = document.createElement('div');
+        play.className = 'vlib-play';
+        play.textContent = '▶';
+        item.appendChild(play);
+        item.addEventListener('click', function () {
+          openViewer(src, (isEn() ? 'Video ' : '视频 ') + (idx + 1), true);
+        });
+        videoGrid.appendChild(item);
+      });
+    }).catch(function () { if (vlibEmpty) vlibEmpty.hidden = false; });
+  }
+
+  function openVideoLib() {
+    if (!videoLib) return;
+    videoLib.classList.add('show');
+    videoLib.setAttribute('aria-hidden', 'false');
+    loadVideoLib();
+  }
+  function closeVideoLib() {
+    if (!videoLib) return;
+    videoLib.classList.remove('show');
+    videoLib.setAttribute('aria-hidden', 'true');
+  }
+  if (vlibClose) vlibClose.addEventListener('click', closeVideoLib);
+  if (videoLib) videoLib.addEventListener('click', function (e) {
+    if (e.target === videoLib) closeVideoLib();
+  });
 
   /* ============================================================
      班级详情页
@@ -2124,21 +2298,36 @@
      ============================================================ */
   var viewer = document.getElementById('page-viewer');
   var vwPhoto = document.getElementById('vw-photo');
+  var vwVideo = document.getElementById('vw-video');
   var vwName = document.getElementById('vw-name');
   var vwClose = document.getElementById('vw-close');
   var vwDl = document.getElementById('vw-dl');
 
-  function openViewer(src, name) {
-    vwPhoto.src = src;
+  function openViewer(src, name, isVideo) {
     vwName.textContent = name;
     vwDl.href = src;
-    vwDl.setAttribute('download', src.split('/').pop() || 'photo.png');
+    if (isVideo) {
+      vwPhoto.hidden = true;
+      vwPhoto.removeAttribute('src');
+      vwVideo.hidden = false;
+      vwVideo.src = src;
+      try { vwVideo.play(); } catch (e) {}
+      vwDl.setAttribute('download', src.split('/').pop() || 'video.mp4');
+    } else {
+      vwVideo.hidden = true;
+      try { vwVideo.pause(); } catch (e) {}
+      vwVideo.removeAttribute('src');
+      vwPhoto.hidden = false;
+      vwPhoto.src = src;
+      vwDl.setAttribute('download', src.split('/').pop() || 'photo.png');
+    }
     viewer.classList.add('show');
     viewer.setAttribute('aria-hidden', 'false');
   }
   function closeViewer() {
     viewer.classList.remove('show');
     viewer.setAttribute('aria-hidden', 'true');
+    try { vwVideo.pause(); } catch (e) {}
   }
   if (vwClose) vwClose.addEventListener('click', closeViewer);
   if (viewer) viewer.addEventListener('click', function (e) {
@@ -2148,6 +2337,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (viewer && viewer.classList.contains('show')) { closeViewer(); return; }
+    if (videoLib && videoLib.classList.contains('show')) { closeVideoLib(); return; }
     if (body.classList.contains('class-on')) closeClass();
   });
 })();
