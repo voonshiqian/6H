@@ -878,6 +878,18 @@
   }
   .cloud-item:hover img { transform: scale(1.07); }
 
+  /* 手机端：胶片改为横向滑动，避免每张照片被挤到只剩几十像素 */
+  @media (max-width: 640px) {
+    .gal-strip {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+    .gal-cell { flex: 0 0 auto; width: 46vw; scroll-snap-align: center; }
+    .gal-frame-msg { font-size: 12px; }
+    .gal-next-frame { font-size: 30px; }
+  }
+
   /* ============================================================
      第六页：班级详情页（照片像电影片段一样轮流切换）
      ============================================================ */
@@ -1005,6 +1017,15 @@
     backdrop-filter: blur(6px);
   }
   .cls-back:hover { background: rgba(0, 0, 0, .6); }
+
+  /* 手机端：竖屏下大合照改为完整显示（contain），避免两边同学被裁掉 */
+  @media (max-width: 640px) {
+    .cls-hero { background: #000; }
+    .cls-hero-bg { display: none; }
+    .cls-hero-img { object-fit: contain; }
+    .cls-hero-msg { color: #fff; }
+    .cls-down svg polyline { stroke: #fff; }
+  }
 
   /* ============================================================
      照片查看器（背景有被雾盖着的感觉）
