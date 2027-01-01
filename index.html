@@ -158,6 +158,10 @@
     text-overflow: ellipsis;
   }
 
+  /* 打开照片查看器 / 管理菜单时隐藏音乐条，避免遮住顶部标题和关闭按钮 */
+  body:has(#page-viewer.show) #music-bar,
+  body:has(#admin.open) #music-bar { opacity: 0; pointer-events: none; }
+
   /* 提示条（无音频等） */
   #toast {
     position: fixed;
@@ -238,7 +242,15 @@
     body.text-on .intro-card { transform: translateX(-50%); }
     body.intro-out .intro-card { transform: translateX(-50%) translateX(140px); }
     .intro-arrow { display: none; }
-    #song-name { max-width: 34vw; }
+
+    /* 手机端：音乐条收紧，避免占满整屏并遮挡顶部文字 */
+    #music-bar { top: 8px; right: 8px; gap: 6px; padding: 6px 12px 6px 8px; }
+    .music-icon-btn { width: 38px; height: 38px; }
+    .music-icon-btn img { width: 22px; height: 22px; }
+    .music-skip { border-radius: 9px; }
+    .music-skip img { width: 20px; height: 20px; }
+    #play-toggle-btn img { width: 24px; height: 24px; }
+    #song-name { font-size: 13px; max-width: 30vw; }
   }
 
   /* ============================================================
