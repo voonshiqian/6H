@@ -695,7 +695,13 @@
     font-size: clamp(30px, 6.2vw, 96px);
     line-height: 1.25;
     letter-spacing: .01em;
-    color: #111;
+    color: #000;
+  }
+  /* 毕业计时器：从 2026-12-04 起像秒表一样走 */
+  .pintro-timer {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
   }
   .pintro-btn {
     position: absolute;
@@ -1269,8 +1275,8 @@
 <!-- ===== 第四页：看看照片 ===== -->
 <div id="page-pintro">
   <div class="pintro-head">
-    <div class="only-zh is-block">时间过得太快<br>我们来看看<br>我们的照片吧！！！</div>
-    <div class="only-en is-block">Time flies so fast<br>let's look at<br>our photos!!!</div>
+    <div class="only-zh is-block">不知不觉我们已经毕业<br><span class="pintro-timer">—</span><br>看看我们这六年的照片吧</div>
+    <div class="only-en is-block">Without noticing, we've graduated<br><span class="pintro-timer">—</span><br>Let's look back on our six years of photos</div>
   </div>
   <button class="pintro-btn" id="pintro-go" type="button">
     <span class="only-zh">看看照片 ✨</span><span class="only-en">view photos ✨</span>
@@ -1894,6 +1900,24 @@
     setTimeout(function () { body.classList.add('pintro-bg'); }, 60);  // 背景由白渐变到彩色
   });
 
+  /* ---- 毕业计时器：从 2026-12-04 开始，像秒表一样每秒刷新 ---- */
+  var GRAD_START = new Date(2026, 11, 4, 0, 0, 0);
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function updateGradTimer() {
+    var diff = Date.now() - GRAD_START.getTime();
+    if (diff < 0) diff = 0;
+    var t = Math.floor(diff / 1000);
+    var d = Math.floor(t / 86400);
+    var h = Math.floor(t % 86400 / 3600);
+    var m = Math.floor(t % 3600 / 60);
+    var s = t % 60;
+    var txt = d + (isEn() ? ' days ' : '天 ') + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+    var els = document.querySelectorAll('.pintro-timer');
+    for (var i = 0; i < els.length; i++) els[i].textContent = txt;
+  }
+  updateGradTimer();
+  setInterval(updateGradTimer, 1000);
+
   /* ---- 上一页（页面返回）：进入回忆 / 看看照片 / 照片库 各退回上一页 ---- */
   function goBackTo(step) {
     if (step === 'language') body.classList.remove('mem-on');               // 进入回忆 → 语言选择
@@ -2001,6 +2025,39 @@
     return cell;
   }
 
+  /* ---- 更多照片：最后一屏点「下一页」切到这里（用户发来的照片，因人脸限制用风景占位图） ---- */
+  var MORE_PHOTOS = ['images/more/placeholder.svg', 'images/more/placeholder.svg', 'images/more/placeholder.svg'];
+
+  function moreCell(src, idx) {
+    var cell = document.createElement('div');
+    cell.className = 'gal-cell';
+
+    var frame = document.createElement('div');
+    frame.className = 'gal-frame clickable';
+
+    var perf = document.createElement('div');
+    perf.className = 'gal-perf';
+    perf.innerHTML = '<span>400TM</span><span>' + (idx + 1) + '</span><span>400TM</span>';
+    frame.appendChild(perf);
+
+    var img = document.createElement('img');
+    img.alt = isEn() ? 'Photo' : '照片';
+    img.src = src;
+    frame.appendChild(img);
+
+    frame.addEventListener('click', function () {
+      openViewer(src, (isEn() ? 'Photo ' : '照片 ') + (idx + 1), false);
+    });
+
+    var label = document.createElement('div');
+    label.className = 'gal-grade';
+    label.textContent = isEn() ? 'Memories' : '回忆';
+
+    cell.appendChild(frame);
+    cell.appendChild(label);
+    return cell;
+  }
+
   function nextCell() {
     var cell = document.createElement('div');
     cell.className = 'gal-cell';
@@ -2008,8 +2065,8 @@
     frame.className = 'gal-frame gal-next-frame';
     frame.textContent = isEn() ? 'next' : '下一页';
     frame.addEventListener('click', function () {
-      if (screenIndex >= SCREENS.length - 1) showToast('后面还有，等我加照片～');
-      else goScreen(screenIndex + 1);
+      // 最后一屏的「下一页」：切换去用户发来的照片（占位图屏）
+      goScreen(screenIndex >= SCREENS.length - 1 ? SCREENS.length : screenIndex + 1);
     });
     cell.appendChild(frame);
     return cell;
@@ -2030,17 +2087,22 @@
     if (!strip) return;
     clearMovies();
     strip.innerHTML = '';
-    (SCREENS[screenIndex] || []).forEach(function (g) { strip.appendChild(photoCell(g)); });
-    if (screenIndex === SCREENS.length - 1) {   // 「下一页」+「视频库」卡片只留在最后一屏
-      strip.appendChild(nextCell());
-      strip.appendChild(videoCell());
+    if (screenIndex < SCREENS.length) {
+      (SCREENS[screenIndex] || []).forEach(function (g) { strip.appendChild(photoCell(g)); });
+      if (screenIndex === SCREENS.length - 1) {   // 最后一屏：加「下一页」+「视频库」
+        strip.appendChild(nextCell());
+        strip.appendChild(videoCell());
+      }
+    } else {
+      // 更多照片屏：用户发来的照片（占位图）
+      MORE_PHOTOS.forEach(function (src, i) { strip.appendChild(moreCell(src, i)); });
     }
     if (galPrev) galPrev.classList.toggle('hidden', screenIndex <= 0);
     if (galNext) galNext.classList.toggle('hidden', screenIndex >= SCREENS.length - 1);
   }
 
   function goScreen(i) {
-    if (i < 0 || i >= SCREENS.length) return;
+    if (i < 0 || i > SCREENS.length) return;   // 允许到「更多照片」屏（= SCREENS.length）
     screenIndex = i;
     renderScreen();
   }

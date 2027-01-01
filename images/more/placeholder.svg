@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="更多照片">
+  <defs>
+    <clipPath id="ph-clip"><rect width="600" height="600" rx="46"/></clipPath>
+  </defs>
+  <g clip-path="url(#ph-clip)">
+    <rect width="600" height="600" fill="#d6ebfb"/>
+    <circle cx="300" cy="190" r="96" fill="#ffffff"/>
+    <circle cx="222" cy="216" r="62" fill="#ffffff"/>
+    <circle cx="378" cy="218" r="70" fill="#ffffff"/>
+    <path d="M0 372 Q 150 292 300 366 T 600 352 V600 H0 Z" fill="#c2e08c"/>
+    <path d="M0 452 Q 160 372 320 448 T 600 428 V600 H0 Z" fill="#8ec03e"/>
+  </g>
+</svg>
